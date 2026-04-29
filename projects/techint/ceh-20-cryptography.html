@@ -1,0 +1,534 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>20 Cryptography</title>
+<base href="../..">
+<meta name="pathname" content="projects/techint/ceh-20-cryptography.html">
+<meta name="description" content="CTI-Juniors - 20 Cryptography">
+<meta property="og:title" content="20 Cryptography">
+<meta property="og:description" content="CTI-Juniors - 20 Cryptography">
+<meta property="og:type" content="website">
+<meta property="og:url" content="projects/techint/ceh-20-cryptography.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"20 Cryptography"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"Inbox import"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/techint
+  <span class="token punctuation">-</span> topic/osint
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="20_Cryptography_0">20 Cryptography</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="20 Cryptography" dir="auto" class="heading" id="20_Cryptography_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>20 Cryptography</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Nota importada desde Inbox durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="20 - Cryptography" dir="auto" class="heading" id="20_-_Cryptography_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>20 - Cryptography</h1></div><div class="el-h3"><h3 data-heading="**1. Resumen Ejecutivo**" dir="auto" class="heading" id="**1._Resumen_Ejecutivo**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>1. Resumen Ejecutivo</strong></h3></div><div class="el-p"><p dir="auto">Este documento ofrece un análisis exhaustivo de la Criptografía, el arte y la ciencia de asegurar la información y las comunicaciones mediante el uso de códigos. Se exploran los conceptos fundamentales que sustentan la seguridad de los datos, incluyendo los objetivos de confidencialidad, integridad, autenticación y no repudio. El texto detalla una amplia gama de técnicas y algoritmos criptográficos, desde los cifrados simétricos como AES hasta los asimétricos como RSA, así como las funciones hash esenciales como SHA y MD5. Además, se presenta un catálogo de herramientas utilizadas para implementar estas técnicas, se describen las contramedidas necesarias para proteger los sistemas criptográficos contra diversos ataques y se explican los métodos de criptoanálisis empleados para detectar vulnerabilidades. El objetivo es proporcionar una comprensión integral de cómo la criptografía protege la infraestructura digital moderna y cuáles son las mejores prácticas para su implementación y defensa.</p></div><div class="el-h3"><h3 data-heading="**2. Conceptos de Criptografía**" dir="auto" class="heading" id="**2._Conceptos_de_Criptografía**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>2. Conceptos de Criptografía</strong></h3></div><div class="el-p"><p dir="auto">La criptografía es la práctica de ocultar información convirtiendo texto plano legible en un texto cifrado ilegible mediante un esquema de encriptación y una clave. Su propósito es proteger datos sensibles tanto en tránsito como en reposo.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Objetivos Fundamentales de la Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Confidencialidad:</strong> Asegura que la información solo sea accesible para las partes autorizadas.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Integridad:</strong> Garantiza que los datos no han sido alterados o modificados de forma no autorizada.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Autenticación:</strong> Confirma la identidad de las partes involucradas en la comunicación.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>No Repudio:</strong> Proporciona pruebas de que el emisor envió el mensaje y el receptor lo recibió, impidiendo que cualquiera de ellos niegue la transacción. (p. 5)<br>
+</li>
+</ul>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Tipos de Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Criptografía Simétrica (de Clave Secreta):</strong> Utiliza una única clave tanto para el cifrado como para el descifrado. Es un método rápido y eficiente, ideal para grandes volúmenes de datos. Sin embargo, su principal desafío es el intercambio seguro de la clave secreta entre las partes. Ejemplos de algoritmos incluyen DES, AES y Blowfish. (p. 6)<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Criptografía Asimétrica (de Clave Pública):</strong> Utiliza un par de claves matemáticamente relacionadas: una clave pública, que se distribuye libremente, y una clave privada, que se mantiene en secreto. Un mensaje cifrado con la clave pública solo puede ser descifrado con su clave privada correspondiente. Este método resuelve el problema de la distribución de claves y es la base de las firmas digitales y la infraestructura de clave pública (PKI). Ejemplos de algoritmos son RSA y ECC. (p. 6)<br>
+</li>
+</ul>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Conceptos Clave</strong>
+<ul class="has-list-bullet">
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Texto Plano (Plaintext):</strong> El mensaje original en formato legible.<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>Texto Cifrado (Ciphertext):</strong> El mensaje en formato codificado e ilegible.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>Clave (Key):</strong> Información secreta que determina la salida del algoritmo criptográfico.<br>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>Cifrado (Cipher):</strong> El algoritmo utilizado para realizar la encriptación y desencriptación.<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>Infraestructura de Clave Pública (PKI):</strong> "Un conjunto de hardware, software, personas, políticas y procedimientos necesarios para crear, gestionar, distribuir, usar, almacenar y revocar certificados digitales." (p. 70). La PKI es fundamental para vincular identidades con claves públicas a través de Autoridades de Certificación (CA).<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Firma Digital:</strong> Un esquema matemático que utiliza la criptografía asimétrica para verificar la autenticidad e integridad de un mensaje digital. Se crea cifrando un hash del mensaje con la clave privada del remitente. (p. 79)<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**3. Técnicas de Criptografía**" dir="auto" class="heading" id="**3._Técnicas_de_Criptografía**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>3. Técnicas de Criptografía</strong></h3></div><div class="el-p"><p dir="auto">Las técnicas criptográficas se basan en diferentes algoritmos matemáticos diseñados para cumplir con los objetivos de seguridad. Se pueden clasificar de la siguiente manera:</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Algoritmos de Cifrado Simétrico</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>AES (Advanced Encryption Standard):</strong> Es el estándar de cifrado actual utilizado por el gobierno de EE. UU. Es un cifrado por bloques con un tamaño de bloque de 128 bits y tamaños de clave de 128, 192 o 256 bits. Es altamente seguro y eficiente tanto en hardware como en software. (p. 16)<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>DES (Data Encryption Standard):</strong> Un antiguo estándar de cifrado por bloques con un tamaño de clave de 56 bits. Hoy en día se considera inseguro debido a su pequeña longitud de clave, siendo vulnerable a ataques de fuerza bruta. Su variante, 3DES, aplica el algoritmo DES tres veces con claves diferentes para aumentar la seguridad, pero es considerablemente más lenta. (p. 15)<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Blowfish y Twofish:</strong> Blowfish es un cifrado por bloques rápido y flexible con una longitud de clave variable de 32 a 448 bits. Twofish fue uno de los finalistas del concurso AES y opera con bloques de 128 bits y claves de hasta 256 bits. (p. 19-20)<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>RC4, RC5 y RC6:</strong> RC4 es un cifrado de flujo, mientras que RC5 y RC6 son cifrados por bloques. Son conocidos por su velocidad y simplicidad. RC4 se ha utilizado ampliamente en protocolos como SSL y WEP, pero se han descubierto vulnerabilidades significativas en él. (p. 17-18)<br>
+</li>
+</ul>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Algoritmos de Cifrado Asimétrico</strong>
+<ul class="has-list-bullet">
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>RSA (Rivest-Shamir-Adleman):</strong> Es el algoritmo asimétrico más utilizado. Su seguridad se basa en la dificultad de factorizar el producto de dos números primos grandes. Se utiliza para el cifrado, la firma digital y el intercambio de claves. (p. 28)<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Diffie-Hellman:</strong> Un protocolo de intercambio de claves que permite a dos partes establecer una clave secreta compartida a través de un canal de comunicación inseguro. No cifra ni autentica mensajes por sí mismo, pero es fundamental para crear canales seguros. (p. 33)<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Criptografía de Curva Elíptica (ECC):</strong> Una alternativa moderna a RSA que ofrece el mismo nivel de seguridad con claves mucho más cortas, lo que la hace ideal para dispositivos con recursos limitados, como los teléfonos móviles. (p. 45)<br>
+</li>
+</ul>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Funciones Hash (Message Digest)</strong>
+<ul class="has-list-bullet">
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>MD5 (Message Digest 5):</strong> Produce un valor hash de 128 bits. Es muy rápido, pero se ha demostrado que es vulnerable a colisiones, lo que significa que diferentes entradas pueden producir el mismo hash. Ya no se considera seguro para aplicaciones como las firmas digitales. (p. 38)<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>SHA (Secure Hash Algorithm):</strong> Una familia de funciones hash desarrollada por el NIST.
+<ul class="has-list-bullet">
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>SHA-1:</strong> Produce un hash de 160 bits. Al igual que MD5, también se ha demostrado que es vulnerable a colisiones y su uso está obsoleto.<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>SHA-2:</strong> Incluye variantes como SHA-256 y SHA-512, que producen hashes de 256 y 512 bits, respectivamente. Actualmente se consideran seguras y se utilizan ampliamente.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>SHA-3:</strong> Es el estándar más reciente, con un diseño interno diferente a SHA-2 para diversificar los algoritmos disponibles. (p. 40)<br>
+</li>
+</ul>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><strong>HMAC (Hash-based Message Authentication Code):</strong> Un mecanismo para verificar tanto la integridad como la autenticidad de un mensaje. Combina una función hash (como SHA-256) con una clave secreta. (p. 42)<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**4. Herramientas de Criptografía**" dir="auto" class="heading" id="**4._Herramientas_de_Criptografía**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>4. Herramientas de Criptografía</strong></h3></div><div class="el-p"><p dir="auto">El documento describe varias herramientas que permiten a los usuarios y profesionales implementar funciones criptográficas para proteger datos.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Herramientas de Cifrado de Archivos y Texto</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>BCTextEncoder:</strong> Una utilidad para cifrar texto confidencial utilizando algoritmos simétricos y de clave pública. El resultado es un bloque de texto que se puede enviar de forma segura. (p. 66)<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>AxCrypt:</strong> Herramienta popular para el cifrado de archivos en Windows, que se integra con el menú contextual para facilitar su uso.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Secret Space Encryptor:</strong> Una aplicación móvil que integra un gestor de contraseñas con cifrado de texto y archivos, utilizando algoritmos como AES, RC6 y Twofish. (p. 68)<br>
+</li>
+</ul>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Toolkits de Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>OpenSSL:</strong> Un robusto kit de herramientas de código abierto que implementa los protocolos SSL/TLS. Es una librería fundamental en la mayoría de los sistemas operativos tipo Unix y servidores web para gestionar certificados, claves y realizar operaciones criptográficas. (p. 87)<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>wolfSSL:</strong> Una librería ligera de SSL/TLS diseñada para sistemas embebidos y dispositivos IoT, priorizando la velocidad y un bajo consumo de recursos. (p. 87)<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>PyCrypto:</strong> Una librería para el lenguaje de programación Python que proporciona implementaciones de algoritmos de cifrado y hash. (p. 87)<br>
+</li>
+</ul>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Herramientas de Cifrado de Disco</strong>
+<ul class="has-list-bullet">
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>VeraCrypt:</strong> Software de código abierto para el cifrado de disco en tiempo real ("on-the-fly"). Permite crear volúmenes cifrados (contenedores) o cifrar particiones y discos duros completos. (p. 114)<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>BitLocker:</strong> La solución de cifrado de disco completo integrada en las versiones profesionales de Microsoft Windows. Utiliza el chip TPM (Trusted Platform Module) para proteger las claves de cifrado. (p. 116)<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>FileVault:</strong> La solución de cifrado de disco completo nativa de macOS de Apple. (p. 119)<br>
+</li>
+</ul>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Calculadoras de Hash</strong>
+<ul class="has-list-bullet">
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>HashMyFiles:</strong> Una utilidad que permite calcular los hashes MD5, SHA1, SHA-256 y otros para uno o más archivos, facilitando la verificación de su integridad. (p. 62)<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>MD5 &amp; SHA1 Hash Generator:</strong> Herramientas en línea o aplicaciones de escritorio que generan rápidamente el valor hash de un archivo o texto. (p. 39)<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**5. Contramedidas de Criptografía**" dir="auto" class="heading" id="**5._Contramedidas_de_Criptografía**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>5. Contramedidas de Criptografía</strong></h3></div><div class="el-p"><p dir="auto">La seguridad de un sistema criptográfico no solo depende de la fortaleza del algoritmo, sino también de su correcta implementación y de la protección contra ataques específicos. Las contramedidas se centran en prevenir el criptoanálisis exitoso.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa General contra Ataques a la Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Uso de Algoritmos Robustos y Estándares:</strong> Emplear algoritmos que hayan sido examinados públicamente y estandarizados por organismos como el NIST (ej. AES, SHA-2, SHA-3). Evitar algoritmos obsoletos (DES, MD5) o propietarios ("security through obscurity").<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Longitud de Clave Adecuada:</strong> Utilizar longitudes de clave que sean resistentes a los ataques de fuerza bruta con la tecnología actual. Por ejemplo, para RSA se recomiendan claves de 2048 bits o más, y para AES, 128 bits como mínimo.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Gestión Segura de Claves:</strong> Proteger las claves criptográficas durante todo su ciclo de vida (generación, almacenamiento, distribución, rotación y destrucción). El uso de Módulos de Seguridad de Hardware (HSM) es una práctica recomendada para almacenar claves críticas. (p. 1157)<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Implementación de Protocolos Seguros:</strong> Utilizar protocolos de alto nivel como TLS para asegurar la comunicación en tránsito, ya que gestionan la negociación de algoritmos, la autenticación y el intercambio de claves de manera segura.<br>
+</li>
+</ul>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa contra Criptoanálisis de Canal Lateral (Side-Channel)</strong>
+<ul class="has-list-bullet">
+<li data-line="12" dir="auto"><span class="list-bullet"></span>Este tipo de ataque explota la información filtrada por la implementación física de un criptosistema, en lugar de atacar el algoritmo directamente.<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Contramedidas:</strong>
+<ul class="has-list-bullet">
+<li data-line="16" dir="auto"><span class="list-bullet"></span>Implementar protocolos a prueba de Análisis de Potencia Diferencial (DPA) que eviten la correlación entre el consumo de energía y los datos procesados.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span>Añadir ruido o aleatoriedad temporal para ofuscar el tiempo de ejecución de las operaciones.<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span>Utilizar blindaje físico para bloquear las emisiones electromagnéticas.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span>Implementar técnicas de cegado (blinding) que aleatorizan los valores intermedios antes de una operación con clave privada. (p. 137)<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa contra Ataques de Colisión de Hash</strong>
+<ul class="has-list-bullet">
+<li data-line="26" dir="auto"><span class="list-bullet"></span>Estos ataques buscan encontrar dos entradas diferentes que produzcan el mismo valor hash, lo que puede utilizarse para falsificar firmas digitales.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Contramedidas:</strong> Utilizar funciones hash resistentes a colisiones, como SHA-256 o superiores. El documento establece que para MD5 y SHA-1, "se han encontrado colisiones". (p. 1077)<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**6. Técnicas de Detección de Criptografía**" dir="auto" class="heading" id="**6._Técnicas_de_Detección_de_Criptografía**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>6. Técnicas de Detección de Criptografía</strong></h3></div><div class="el-p"><p dir="auto">Las técnicas de detección en el contexto de la criptografía se enfocan en identificar debilidades en los algoritmos (criptoanálisis), detectar implementaciones vulnerables o reconocer el uso de criptografía en actividades maliciosas.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Criptoanálisis</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Es el estudio de los métodos para descifrar información sin acceso a la clave. Es la principal forma de "detectar" vulnerabilidades en un sistema criptográfico.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Criptoanálisis Lineal y Diferencial:</strong> Métodos avanzados utilizados para analizar cifrados por bloques. El análisis lineal utiliza una aproximación lineal para describir el comportamiento del cifrado, mientras que el análisis diferencial examina cómo las diferencias en la entrada afectan las diferencias resultantes en la salida. La detección de correlaciones estadísticas permite deducir la clave. (p. 122)<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Análisis de Frecuencia:</strong> Una técnica básica de criptoanálisis que funciona analizando la frecuencia de las letras o grupos de letras en un texto cifrado. Es eficaz contra cifrados de sustitución simples, pero ineficaz contra algoritmos modernos. (p. 124)<br>
+</li>
+</ul>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Análisis de Canal Lateral (Side-Channel Analysis)</strong>
+<ul class="has-list-bullet">
+<li data-line="10" dir="auto"><span class="list-bullet"></span>Más que un ataque, es una técnica de detección que consiste en monitorear factores físicos para obtener información sobre claves o datos secretos.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Métodos de Detección:</strong>
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Análisis de Consumo de Energía:</strong> Medir las fluctuaciones de energía de un dispositivo mientras realiza operaciones criptográficas.<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Análisis de Temporización (Timing Attack):</strong> Medir el tiempo que tarda un dispositivo en realizar diferentes cálculos. Las variaciones pueden filtrar información sobre la clave.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Análisis Electromagnético:</strong> Detectar las emisiones electromagnéticas de un dispositivo. (p. 136)<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Detección de Implementaciones Inseguras</strong>
+<ul class="has-list-bullet">
+<li data-line="22" dir="auto"><span class="list-bullet"></span>Consiste en escanear sistemas y aplicaciones para identificar el uso de protocolos y algoritmos criptográficos débiles o vulnerables.<br>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>Herramientas de Escaneo SSL/TLS:</strong> Herramientas como SSL Labs de Qualys o escáneres de vulnerabilidades pueden analizar un servidor web para detectar el uso de versiones obsoletas de SSL/TLS, cifrados débiles (como RC4), o longitudes de clave cortas.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**7. Conclusión**" dir="auto" class="heading" id="**7._Conclusión**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>7. Conclusión</strong></h3></div><div class="el-p"><p dir="auto">La criptografía es un pilar indispensable de la seguridad digital, proporcionando las herramientas esenciales para garantizar la confidencialidad, integridad y autenticidad en un mundo interconectado. Como se ha demostrado, su alcance abarca desde algoritmos simétricos rápidos y eficientes como AES hasta sistemas de clave pública robustos como RSA y ECC, cada uno con un propósito específico. Sin embargo, la seguridad no se logra simplemente eligiendo un algoritmo fuerte. Los riesgos asociados con una mala gestión de claves, implementaciones defectuosas y ataques sofisticados como el criptoanálisis de canal lateral son significativos. Por lo tanto, es crucial que los profesionales de la seguridad no solo comprendan los principios teóricos de la criptografía, sino que también apliquen rigurosamente las contramedidas y técnicas de detección para construir sistemas verdaderamente resilientes y proteger la información contra las amenazas en constante evolución.</p></div><div class="el-h1"><h1 data-heading="**Guía de Estudio: Principios de Criptografía y Seguridad de Datos**" dir="auto" class="heading" id="**Guía_de_Estudio_Principios_de_Criptografía_y_Seguridad_de_Datos**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Guía de Estudio: Principios de Criptografía y Seguridad de Datos</strong></h1></div><div class="el-p"><p dir="auto">Esta guía de estudio proporciona una visión estructurada y completa de los conceptos, técnicas y herramientas fundamentales de la criptografía. Su propósito es servir como un recurso de aprendizaje y repaso para estudiantes y profesionales que se preparan para certificaciones de seguridad o que desean consolidar su conocimiento en la protección de la información. Se cubrirán los objetivos de la criptografía, los diferentes tipos de algoritmos de cifrado, la infraestructura de clave pública (PKI), los métodos de ataque y las contramedidas esenciales para garantizar la seguridad de los datos en el mundo digital.</p></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**I. Resumen de Conceptos Fundamentales**" dir="auto" class="heading" id="**I._Resumen_de_Conceptos_Fundamentales**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>I. Resumen de Conceptos Fundamentales</strong></h4></div><div class="el-p"><p dir="auto">Esta sección define los pilares sobre los que se construye la criptografía moderna.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Es la práctica de ocultar información convirtiendo datos legibles (
+  <strong>plaintext</strong>) en un código ilegible (<strong>ciphertext</strong>) mediante el uso de algoritmos y claves. Su nombre proviene del griego
+  <em>kryptos</em> ("oculto") y <em>graphia</em> ("escritura"). Se utiliza para proteger datos confidenciales como correos electrónicos, transacciones web y datos corporativos.<br>
+</li>
+</ul>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Objetivos de la Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Confidencialidad</strong>: Garantiza que la información solo sea accesible para las personas autorizadas.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Integridad</strong>: Asegura que los datos no han sido alterados de forma no autorizada.<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Autenticación</strong>: Confirma que una comunicación, documento o dato es genuino y proviene de una fuente legítima.<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>No repudio</strong>: Proporciona una garantía de que el emisor no puede negar haber enviado un mensaje y el receptor no puede negar haberlo recibido.<br>
+</li>
+</ul>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Tipos de Cifrado</strong>
+<ul class="has-list-bullet">
+<li data-line="20" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cifrado Simétrico (de clave secreta)</strong>
+<ul class="has-list-bullet">
+<li data-line="22" dir="auto"><span class="list-bullet"></span>Utiliza una
+  <strong>única clave</strong> tanto para el proceso de cifrado como para el de descifrado. Esta clave debe ser compartida de forma segura entre el emisor y el receptor.<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>Fortalezas</strong>: Es más rápido y computacionalmente menos intensivo que el cifrado asimétrico.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Debilidades</strong>: La gestión y distribución segura de las claves es un desafío significativo, especialmente a gran escala.<br>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><strong>Ejemplos</strong>: <strong>DES</strong>, <strong>3DES</strong>, <strong>AES</strong>, <strong>Blowfish</strong>, <strong>RC5</strong>.<br>
+</li>
+</ul>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cifrado Asimétrico (de clave pública)</strong>
+<ul class="has-list-bullet">
+<li data-line="34" dir="auto"><span class="list-bullet"></span>Utiliza un
+  <strong>par de claves</strong> matemáticamente relacionadas: una <strong>clave pública</strong> (que se puede compartir libremente) para cifrar y una <strong>clave privada</strong> (que se mantiene en secreto) para descifrar.<br>
+</li>
+<li data-line="38" dir="auto"><span class="list-bullet"></span><strong>Fortalezas</strong>: Resuelve el problema de la distribución de claves y permite el uso de firmas digitales para garantizar la autenticidad y el no repudio.<br>
+</li>
+<li data-line="40" dir="auto"><span class="list-bullet"></span><strong>Debilidades</strong>: Es computacionalmente más lento y costoso que el cifrado simétrico.<br>
+</li>
+<li data-line="42" dir="auto"><span class="list-bullet"></span><strong>Ejemplos</strong>: <strong>RSA</strong>, <strong>Diffie-Hellman</strong>, <strong>Criptografía de Curva Elíptica (ECC)</strong>.<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-line="44" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Funciones Hash (Message Digest)</strong>
+<ul class="has-list-bullet">
+<li data-line="46" dir="auto"><span class="list-bullet"></span>Son algoritmos que calculan una representación de cadena de bits de tamaño fijo y único, llamada
+  <strong>message digest</strong> (resumen del mensaje), a partir de un bloque de información de cualquier tamaño.<br>
+</li>
+<li data-line="50" dir="auto"><span class="list-bullet"></span>Son funciones de
+  <strong>un solo sentido (one-way)</strong>, lo que significa que es computacionalmente inviable revertir el proceso para obtener la entrada original a partir del hash.<br>
+</li>
+<li data-line="54" dir="auto"><span class="list-bullet"></span>Su principal objetivo es garantizar la
+  <strong>integridad</strong> de los datos. Un cambio mínimo en la entrada produce un hash drásticamente diferente.<br>
+</li>
+</ul>
+</li>
+<li data-line="58" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cifrados (Ciphers)</strong>
+<ul class="has-list-bullet">
+<li data-line="60" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Un cifrado es un algoritmo utilizado para realizar el cifrado y descifrado. Se clasifican en:
+<ul class="has-list-bullet">
+<li data-line="62" dir="auto"><span class="list-bullet"></span><strong>Cifrados Clásicos</strong>: Operan sobre letras del alfabeto. Incluyen
+  <strong>cifrados de sustitución</strong> (reemplazan letras) y <strong>cifrados de transposición</strong> (reordenan letras).<br>
+</li>
+<li data-line="66" dir="auto"><span class="list-bullet"></span><strong>Cifrados Modernos</strong>: Se basan en el tipo de clave utilizada (<strong>clave privada</strong> o <strong>clave pública</strong>) y en el tipo de datos de entrada (<strong>cifrado de bloque</strong> o <strong>cifrado de flujo</strong>).<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**II. Técnicas / Métodos / Procesos Clave**" dir="auto" class="heading" id="**II._Técnicas_/_Métodos_/_Procesos_Clave**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>II. Técnicas / Métodos / Procesos Clave</strong></h4></div><div class="el-p"><p dir="auto">Esta sección detalla los algoritmos y marcos de trabajo más importantes en criptografía.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Algoritmos de Cifrado Simétrico Notables</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Data Encryption Standard (DES)</strong>: Un cifrado de bloque que procesa datos en bloques de 64 bits utilizando una clave de 56 bits. Hoy en día se considera inseguro debido a su pequeña longitud de clave, vulnerable a ataques de fuerza bruta.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Triple DES (3DES)</strong>: Una solución provisional que aplica el algoritmo DES tres veces con tres claves diferentes para aumentar la seguridad.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Advanced Encryption Standard (AES)</strong>: El estándar actual del gobierno de EE. UU. Es un cifrado de bloque con un tamaño de bloque de 128 bits y longitudes de clave de 128, 192 o 256 bits. Es eficiente tanto en software como en hardware.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Familia RC (RC4, RC5, RC6)</strong>: <strong>RC4</strong> es un cifrado de flujo, mientras que <strong>RC5</strong> y <strong>RC6</strong> son cifrados de bloque.
+  <strong>RC5</strong> es notable por su variabilidad en el tamaño del bloque, el tamaño de la clave y el número de rondas.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Blowfish</strong>: Un cifrado de bloque simétrico diseñado para ser rápido y una alternativa a DES. Opera en bloques de 64 bits y tiene una longitud de clave variable de 32 a 448 bits.<br>
+</li>
+</ul>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Algoritmos y Protocolos de Clave Pública</strong>
+<ul class="has-list-bullet">
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Rivest-Shamir-Adleman (RSA)</strong>: El criptosistema de clave pública más utilizado, tanto para cifrado como para firmas digitales. Su seguridad se basa en la dificultad computacional de factorizar dos números primos grandes.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Diffie-Hellman</strong>: Un protocolo de <strong>intercambio de claves</strong> que permite a dos partes establecer una clave secreta compartida a través de un canal inseguro. No cifra los datos directamente y es vulnerable a ataques
+  <em>Man-in-the-Middle</em> si no se utiliza con un método de autenticación.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>Criptografía de Curva Elíptica (ECC)</strong>: Un enfoque moderno de la criptografía de clave pública que puede proporcionar el mismo nivel de seguridad que RSA pero con claves mucho más cortas, lo que la hace más eficiente.<br>
+</li>
+</ul>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Funciones Hash Populares</strong>
+<ul class="has-list-bullet">
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>MD5 (Message Digest 5)</strong>: Produce un hash de 128 bits. Es rápido pero ya no se considera seguro para aplicaciones criptográficas debido a que se han encontrado colisiones, lo que compromete su resistencia.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>SHA (Secure Hash Algorithm)</strong>: Es una familia de funciones hash.
+<ul class="has-list-bullet">
+<li data-line="30" dir="auto"><span class="list-bullet"></span><strong>SHA-1</strong>: Produce un hash de 160 bits. Aunque fue muy popular, también se ha demostrado que es vulnerable a colisiones y su uso ha sido desaconsejado.<br>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span><strong>SHA-2</strong>: Incluye variantes como <strong>SHA-256</strong> (256 bits) y <strong>SHA-512</strong> (512 bits). Actualmente son los estándares recomendados para la mayoría de las aplicaciones.<br>
+</li>
+<li data-line="34" dir="auto"><span class="list-bullet"></span><strong>SHA-3</strong>: Es el estándar más reciente y utiliza una estructura interna diferente (construcción de esponja) para ofrecer una alternativa segura a SHA-2.<br>
+</li>
+</ul>
+</li>
+<li data-line="36" dir="auto"><span class="list-bullet"></span><strong>HMAC (Hash-based Message Authentication Code)</strong>: Un tipo de código de autenticación de mensajes que combina una función hash criptográfica con una clave secreta para verificar simultáneamente la integridad de los datos y la autenticación del mensaje.<br>
+</li>
+</ul>
+</li>
+<li data-line="38" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Infraestructura de Clave Pública (PKI)</strong>
+<ul class="has-list-bullet">
+<li data-line="40" dir="auto"><span class="list-bullet"></span>Es un sistema de hardware, software, políticas y procedimientos para crear, gestionar, distribuir y revocar
+  <strong>certificados digitales</strong>.<br>
+</li>
+<li data-line="44" dir="auto"><span class="list-bullet"></span>Su propósito es vincular de forma fiable las claves públicas a identidades específicas.<br>
+</li>
+<li data-line="46" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Componentes Clave</strong>:
+<ul class="has-list-bullet">
+<li data-line="48" dir="auto"><span class="list-bullet"></span><strong>Autoridad de Certificación (CA)</strong>: Emite y verifica los certificados digitales.<br>
+</li>
+<li data-line="50" dir="auto"><span class="list-bullet"></span><strong>Autoridad de Registro (RA)</strong>: Verifica la identidad de los solicitantes de certificados antes de que la CA los emita.<br>
+</li>
+<li data-line="52" dir="auto"><span class="list-bullet"></span><strong>Autoridad de Validación (VA)</strong>: Almacena y proporciona información sobre el estado de los certificados (validez o revocación).<br>
+</li>
+<li data-line="54" dir="auto"><span class="list-bullet"></span><strong>Certificado Digital</strong>: Un documento electrónico que utiliza una firma digital para vincular una clave pública con una identidad.<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**III. Herramientas / Recursos / Ejemplos Notables**" dir="auto" class="heading" id="**III._Herramientas_/_Recursos_/_Ejemplos_Notables**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>III. Herramientas / Recursos / Ejemplos Notables</strong></h4></div><div class="el-p"><p dir="auto">Esta sección enumera software, servicios y aplicaciones prácticas de la criptografía.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Herramientas y Toolkits de Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>OpenSSL</strong>: Un robusto toolkit de código abierto para implementar los protocolos SSL/TLS. Incluye una amplia biblioteca de funciones criptográficas y una herramienta de línea de comandos.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>HashMyFiles</strong>: Una utilidad que permite calcular los hashes MD5 y SHA1 de uno o más archivos para verificar su integridad.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>BCTextEncoder</strong>: Una herramienta para cifrar y codificar texto utilizando algoritmos simétricos y de clave pública.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>VeraCrypt</strong>: Un software de código abierto para el cifrado de discos sobre la marcha (on-the-fly) que permite crear volúmenes cifrados.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>GnuPG (GPG)</strong>: Una implementación libre del estándar OpenPGP que permite cifrar y firmar datos y comunicaciones. Es un reemplazo de PGP.<br>
+</li>
+</ul>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Aplicaciones de la Criptografía</strong>
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Pretty Good Privacy (PGP)</strong>: Un programa de software para el cifrado y la autenticación de correos electrónicos. Es un
+  <strong>criptosistema híbrido</strong> porque combina la velocidad del cifrado simétrico para los mensajes con la comodidad del cifrado de clave pública para la distribución de claves.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Secure Sockets Layer (SSL) y Transport Layer Security (TLS)</strong>: Protocolos criptográficos diseñados para proporcionar comunicaciones seguras a través de una red informática. Son la base de HTTPS. Utilizan un proceso de
+  <strong>handshake</strong> para autenticar al servidor (y opcionalmente al cliente) y negociar una clave de sesión simétrica.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>Blockchain</strong>: Una tecnología de registro distribuido que utiliza la criptografía de forma intensiva. Cada bloque está vinculado al anterior mediante el hash criptográfico del bloque previo, creando una cadena segura e inmutable. También utiliza firmas digitales para validar las transacciones.<br>
+</li>
+</ul>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Autoridades de Certificación (CAs) Comerciales</strong>
+<ul class="has-list-bullet">
+<li data-line="26" dir="auto"><span class="list-bullet"></span>Son entidades de confianza que emiten certificados digitales para sitios web, empresas e individuos.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Ejemplos</strong>: <strong>DigiCert</strong> ,
+  <strong>Comodo (ahora Sectigo)</strong> ,
+  <strong>IdenTrust</strong> ,
+  <strong>GoDaddy</strong>.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**IV. Contramedidas / Soluciones / Buenas Prácticas**" dir="auto" class="heading" id="**IV._Contramedidas_/_Soluciones_/_Buenas_Prácticas**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>IV. Contramedidas / Soluciones / Buenas Prácticas</strong></h4></div><div class="el-p"><p dir="auto">Esta sección aborda cómo se rompen los sistemas criptográficos y cómo defenderse.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Criptoanálisis</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Es el estudio de los métodos para obtener el significado de la información cifrada sin acceso a la clave secreta. Se enfoca en explotar vulnerabilidades en algoritmos, protocolos o implementaciones.<br>
+</li>
+</ul>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Tipos de Ataques Criptográficos</strong>
+<ul class="has-list-bullet">
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Ataque de solo texto cifrado (Ciphertext-only Attack)</strong>: El atacante solo tiene acceso a una colección de textos cifrados.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Ataque de texto plano conocido (Known-plaintext Attack)</strong>: El atacante posee muestras tanto del texto plano como de su correspondiente texto cifrado.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Ataque de texto plano elegido (Chosen-plaintext Attack)</strong>: El atacante puede elegir textos planos arbitrarios para ser cifrados y obtener los textos cifrados correspondientes. Este es un ataque muy potente.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Ataque de fuerza bruta (Brute-Force Attack)</strong>: Consiste en probar sistemáticamente todas las claves posibles hasta encontrar la correcta. Su viabilidad depende directamente de la longitud de la clave.<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Ataque Man-in-the-Middle (MITM)</strong>: El atacante se interpone secretamente en la comunicación entre dos partes, pudiendo interceptar, leer y modificar los mensajes sin que ninguna de las partes lo sepa.
+  <strong>Diffie-Hellman</strong> es vulnerable a este ataque si no se autentican los participantes.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Ataque de cumpleaños (Birthday Attack)</strong>: Un ataque basado en la probabilidad que se utiliza para encontrar colisiones en funciones hash. Requiere menos intentos de lo que se podría esperar para encontrar dos entradas que produzcan el mismo hash.<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>Ataque de canal lateral (Side-channel Attack)</strong>: No ataca el algoritmo directamente, sino su implementación física. Explota información como el consumo de energía, el tiempo de ejecución o las emisiones electromagnéticas del dispositivo que realiza el cifrado.<br>
+</li>
+</ul>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Buenas Prácticas y Contramedidas</strong>
+<ul class="has-list-bullet">
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>Usar algoritmos fuertes y modernos</strong>: Reemplazar algoritmos obsoletos como <strong>DES</strong>, <strong>MD5</strong> y <strong>SHA-1</strong> por estándares actuales como <strong>AES</strong>, <strong>SHA-256</strong> o <strong>SHA-3</strong>.<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>Utilizar longitudes de clave adecuadas</strong>: La seguridad de muchos algoritmos depende del tamaño de la clave. Claves más largas aumentan exponencialmente el tiempo necesario para un ataque de fuerza bruta.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Implementar correctamente los protocolos</strong>: Una implementación defectuosa de un protocolo seguro (como TLS) puede introducir vulnerabilidades graves.<br>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><strong>Utilizar modos de cifrado autenticado</strong>: Modos como <strong>Encrypt-then-MAC (EtM)</strong> proporcionan confidencialidad e integridad de forma conjunta, protegiendo contra ciertos tipos de ataques de manipulación de texto cifrado.<br>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span><strong>Proteger las claves privadas</strong>: La seguridad de los sistemas asimétricos y las firmas digitales depende del secreto absoluto de la clave privada. Deben almacenarse de forma segura, preferiblemente en hardware especializado como un
+  <strong>Hardware Security Module (HSM)</strong>.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**V. Resumen del Módulo**" dir="auto" class="heading" id="**V._Resumen_del_Módulo**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>V. Resumen del Módulo</strong></h4></div><div class="el-p"><p dir="auto">La criptografía es una disciplina esencial para la seguridad de la información en la era digital, proporcionando confidencialidad, integridad, autenticación y no repudio. Se basa en el uso de algoritmos de cifrado, que pueden ser <strong>simétricos</strong> (una clave) o <strong>asimétricos</strong> (un par de claves), cada uno con sus propias fortalezas y casos de uso. Las <strong>funciones hash</strong> son cruciales para verificar la integridad de los datos, mientras que la <strong>Infraestructura de Clave Pública (PKI)</strong> proporciona un marco de confianza para gestionar certificados digitales y autenticar identidades en línea. A pesar de la robustez de los algoritmos modernos, el <strong>criptoanálisis</strong> y diversos tipos de ataques demuestran que la seguridad criptográfica requiere una implementación cuidadosa, una gestión de claves adecuada y la adopción constante de buenas prácticas.</p></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**Cuestionario de Preguntas Cortas**" dir="auto" class="heading" id="**Cuestionario_de_Preguntas_Cortas**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cuestionario de Preguntas Cortas</strong></h4></div><div class="el-p"><p dir="auto"><em>Responde cada pregunta en 2-3 oraciones.</em></p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">¿Cuáles son los cuatro objetivos principales de la criptografía?</li>
+<li data-line="2" dir="auto">Explique la diferencia fundamental entre el cifrado simétrico y el asimétrico.</li>
+<li data-line="4" dir="auto">¿Qué es una función hash y cuál es su propósito principal en seguridad?</li>
+<li data-line="6" dir="auto">Describa el rol de una Autoridad de Certificación (CA) en una Infraestructura de Clave Pública (PKI).</li>
+<li data-line="8" dir="auto">¿Por qué el algoritmo DES ya no se considera seguro para la mayoría de las aplicaciones?</li>
+<li data-line="10" dir="auto">¿Qué es un ataque de canal lateral (Side-channel Attack)?</li>
+<li data-line="12" dir="auto">¿Cuál es la función principal del protocolo de intercambio de claves Diffie-Hellman?</li>
+<li data-line="14" dir="auto">¿Qué es PGP y por qué se considera un criptosistema híbrido?</li>
+<li data-line="16" dir="auto">Mencione dos tipos de cifrados modernos basados en cómo procesan los datos de entrada.</li>
+<li data-line="18" dir="auto">¿Qué es un ataque de cumpleaños (Birthday Attack) y contra qué tipo de primitiva criptográfica se usa comúnmente?</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**Clave de Respuestas del Cuestionario**" dir="auto" class="heading" id="**Clave_de_Respuestas_del_Cuestionario**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Clave de Respuestas del Cuestionario</strong></h4></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>Los cuatro objetivos principales de la criptografía son</p>
+<p><strong>confidencialidad</strong> (solo los autorizados pueden acceder a la información), <strong>integridad</strong> (la información no ha sido alterada), <strong>autenticación</strong> (se verifica la identidad del origen) y <strong>no repudio</strong> (el remitente no puede negar el envío).</p>
+</li>
+<li data-line="4" dir="auto">
+<p>El cifrado simétrico utiliza una sola clave compartida para cifrar y descifrar, lo que lo hace muy rápido. El cifrado asimétrico utiliza un par de claves (pública para cifrar, privada para descifrar), lo que resuelve el problema de la distribución de claves pero es más lento computacionalmente.</p>
+</li>
+<li data-line="6" dir="auto">
+<p>Una función hash es un algoritmo que convierte una entrada de cualquier tamaño en una salida de tamaño fijo llamada "hash" o "message digest". Su propósito principal es garantizar la integridad de los datos, ya que cualquier cambio en la entrada produce un hash completamente diferente.</p>
+</li>
+<li data-line="8" dir="auto">
+<p>Una Autoridad de Certificación (CA) es una entidad de confianza dentro de una PKI responsable de emitir certificados digitales. La CA verifica la identidad del solicitante y firma su certificado, vinculando así una clave pública a una entidad específica y creando una base de confianza.</p>
+</li>
+<li data-line="10" dir="auto">
+<p>DES ya no se considera seguro porque utiliza una longitud de clave de solo 56 bits. Esta longitud de clave es demasiado corta para resistir los ataques de fuerza bruta con la capacidad de cómputo moderna, lo que permite a un atacante encontrar la clave en un tiempo relativamente corto.</p>
+</li>
+<li data-line="12" dir="auto">
+<p>Un ataque de canal lateral es un método de criptoanálisis que no ataca el algoritmo criptográfico directamente, sino su implementación. El atacante explota información física que se filtra del dispositivo, como su consumo de energía, tiempo de procesamiento o emisiones electromagnéticas, para deducir información sobre la clave secreta.</p>
+</li>
+<li data-line="14" dir="auto">
+<p>La función principal de Diffie-Hellman es permitir que dos partes que no tienen conocimiento previo entre sí establezcan conjuntamente una clave secreta compartida a través de un canal de comunicación inseguro. Esta clave compartida se puede usar luego para el cifrado simétrico.</p>
+</li>
+<li data-line="16" dir="auto">
+<p>PGP (Pretty Good Privacy) es un software utilizado principalmente para cifrar y firmar correos electrónicos. Se considera un sistema híbrido porque combina el cifrado simétrico (rápido) para el cuerpo del mensaje y el cifrado asimétrico (seguro para la gestión de claves) para cifrar la clave de sesión simétrica.</p>
+</li>
+<li data-line="18" dir="auto">
+<p>Los cifrados modernos, según cómo procesan los datos, pueden ser</p>
+<p><strong>cifrados de bloque (Block Cipher)</strong>, que operan en bloques de datos de tamaño fijo, o <strong>cifrados de flujo (Stream Cipher)</strong>, que cifran los datos bit a bit o byte a byte de forma continua.</p>
+</li>
+<li data-line="22" dir="auto">
+<p>Un ataque de cumpleaños es una técnica de criptoanálisis que explota la matemática detrás de la paradoja del cumpleaños para encontrar colisiones en funciones hash. Es mucho más eficiente que un ataque de fuerza bruta para encontrar dos entradas diferentes que generen el mismo hash.</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**Preguntas de Ensayo**" dir="auto" class="heading" id="**Preguntas_de_Ensayo**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Preguntas de Ensayo</strong></h4></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">Compare y contraste las fortalezas y debilidades de los sistemas de cifrado simétrico y asimétrico. ¿En qué escenarios del mundo real preferiría utilizar uno sobre el otro y por qué es común utilizar ambos en un sistema híbrido como TLS o PGP?</li>
+<li data-line="2" dir="auto">Discuta la importancia de la Infraestructura de Clave Pública (PKI) para el comercio electrónico y las comunicaciones seguras en Internet. Describa el flujo de trabajo completo, desde que una empresa solicita un certificado SSL/TLS para su sitio web hasta que el navegador de un usuario final verifica dicho certificado para establecer una conexión HTTPS.</li>
+<li data-line="4" dir="auto">El criptoanálisis es una carrera armamentista constante contra la criptografía. Explique en detalle tres métodos de ataque criptográfico (por ejemplo, fuerza bruta, análisis de frecuencia en cifrados de sustitución, y Man-in-the-Middle) y describa los principios de diseño o contramedidas específicas que los criptógrafos han desarrollado para mitigar cada uno de estos ataques.</li>
+<li data-line="6" dir="auto">Los algoritmos de hash como MD5 y SHA-1 se consideran "rotos" o inseguros para propósitos como la firma de software o la emisión de certificados. Explique qué es una "colisión" en el contexto de las funciones hash, por qué una colisión es catastrófica para la seguridad y por qué algoritmos como SHA-256 son los recomendados actualmente.</li>
+<li data-line="8" dir="auto">Explique el concepto de "Web of Trust" (WoT) utilizado por PGP y cómo se diferencia fundamentalmente del modelo de confianza jerárquico y centralizado de una PKI tradicional. Discuta las ventajas y desventajas de cada modelo de confianza.</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h4"><h4 data-heading="**Glosario de Términos Clave**" dir="auto" class="heading" id="**Glosario_de_Términos_Clave**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Glosario de Términos Clave</strong></h4></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>AES (Advanced Encryption Standard)</strong>: El estándar de cifrado simétrico de bloque actual, utilizado a nivel mundial y aprobado por el gobierno de EE. UU..<br>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Algoritmo</strong>: Una serie de pasos o reglas bien definidas que se siguen para realizar un cálculo o resolver un problema, como cifrar datos.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Ataque de Canal Lateral (Side-channel Attack)</strong>: Un ataque que explota las características físicas de la implementación de un criptosistema en lugar de atacar el algoritmo en sí.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Autoridad de Certificación (CA)</strong>: Una entidad que emite certificados digitales que vinculan una clave pública a una identidad.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Certificado Digital</strong>: Un archivo electrónico utilizado para probar la propiedad de una clave pública.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Cifrado Asimétrico</strong>: Un sistema de cifrado que utiliza un par de claves: una clave pública para el cifrado y una clave privada para el descifrado.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Cifrado de Bloque (Block Cipher)</strong>: Un algoritmo que cifra un bloque de datos de tamaño fijo a la vez.<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Cifrado de Flujo (Stream Cipher)</strong>: Un algoritmo que cifra los datos de forma continua, generalmente bit a bit o byte a byte.<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Cifrado Simétrico</strong>: Un sistema de cifrado que utiliza la misma clave para cifrar y descifrar datos.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Ciphertext (Texto Cifrado)</strong>: Los datos después de haber sido cifrados, en un formato ilegible.<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>Criptoanálisis</strong>: La ciencia de analizar y descifrar comunicaciones cifradas sin conocer la clave.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>DES (Data Encryption Standard)</strong>: Un antiguo estándar de cifrado simétrico, ahora considerado inseguro debido a su corta longitud de clave.<br>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>Diffie-Hellman</strong>: Un protocolo de intercambio de claves que permite a dos partes establecer una clave secreta compartida.<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>Firma Digital</strong>: Un esquema matemático para verificar la autenticidad de mensajes o documentos digitales.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Función Hash</strong>: Un algoritmo que produce una cadena de bits de tamaño fijo (hash) a partir de datos de entrada de tamaño variable.<br>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><strong>HMAC (Hash-based Message Authentication Code)</strong>: Un código de autenticación de mensajes que utiliza una función hash y una clave secreta.<br>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span><strong>PKI (Public Key Infrastructure)</strong>: Un marco de políticas y tecnologías para gestionar el cifrado de clave pública y los certificados digitales.<br>
+</li>
+<li data-line="34" dir="auto"><span class="list-bullet"></span><strong>Plaintext (Texto Plano)</strong>: Los datos originales en formato legible, antes del cifrado.<br>
+</li>
+<li data-line="36" dir="auto"><span class="list-bullet"></span><strong>PGP (Pretty Good Privacy)</strong>: Un popular programa de software utilizado para cifrar y descifrar correos electrónicos.<br>
+</li>
+<li data-line="38" dir="auto"><span class="list-bullet"></span><strong>RSA (Rivest-Shamir-Adleman)</strong>: Un algoritmo de cifrado asimétrico ampliamente utilizado para la transmisión segura de datos y firmas digitales.<br>
+</li>
+<li data-line="40" dir="auto"><span class="list-bullet"></span><strong>SSL/TLS (Secure Sockets Layer / Transport Layer Security)</strong>: Protocolos para establecer enlaces cifrados entre un servidor web y un cliente.</li>
+</ul></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-curso-ceh-completo" href="themes/tema-curso-ceh-completo.html" class="internal-link" target="_self" rel="noopener nofollow">tema-curso-ceh-completo</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#20_Cryptography_0" data-path="#20_Cryptography_0"><div class="tree-item-inner heading-link" heading-name="20 Cryptography">20 Cryptography</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#20_Cryptography_1" data-path="#20_Cryptography_1"><div class="tree-item-inner heading-link" heading-name="20 Cryptography">20 Cryptography</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/ceh-20-cryptography.html#20_-_Cryptography_0" data-path="#20_-_Cryptography_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="20 - Cryptography">20 - Cryptography</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**1._Resumen_Ejecutivo**_0" data-path="#**1._Resumen_Ejecutivo**_0"><div class="tree-item-inner heading-link" heading-name="**1. Resumen Ejecutivo**"><strong>1. Resumen Ejecutivo</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**2._Conceptos_de_Criptografía**_0" data-path="#**2._Conceptos_de_Criptografía**_0"><div class="tree-item-inner heading-link" heading-name="**2. Conceptos de Criptografía**"><strong>2. Conceptos de Criptografía</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**3._Técnicas_de_Criptografía**_0" data-path="#**3._Técnicas_de_Criptografía**_0"><div class="tree-item-inner heading-link" heading-name="**3. Técnicas de Criptografía**"><strong>3. Técnicas de Criptografía</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**4._Herramientas_de_Criptografía**_0" data-path="#**4._Herramientas_de_Criptografía**_0"><div class="tree-item-inner heading-link" heading-name="**4. Herramientas de Criptografía**"><strong>4. Herramientas de Criptografía</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**5._Contramedidas_de_Criptografía**_0" data-path="#**5._Contramedidas_de_Criptografía**_0"><div class="tree-item-inner heading-link" heading-name="**5. Contramedidas de Criptografía**"><strong>5. Contramedidas de Criptografía</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**6._Técnicas_de_Detección_de_Criptografía**_0" data-path="#**6._Técnicas_de_Detección_de_Criptografía**_0"><div class="tree-item-inner heading-link" heading-name="**6. Técnicas de Detección de Criptografía**"><strong>6. Técnicas de Detección de Criptografía</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**7._Conclusión**_0" data-path="#**7._Conclusión**_0"><div class="tree-item-inner heading-link" heading-name="**7. Conclusión**"><strong>7. Conclusión</strong></div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/ceh-20-cryptography.html#**Guía_de_Estudio_Principios_de_Criptografía_y_Seguridad_de_Datos**_0" data-path="#**Guía_de_Estudio_Principios_de_Criptografía_y_Seguridad_de_Datos**_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="**Guía de Estudio: Principios de Criptografía y Seguridad de Datos**"><strong>Guía de Estudio: Principios de Criptografía y Seguridad de Datos</strong></div></a><div class="tree-item-children"><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**I._Resumen_de_Conceptos_Fundamentales**_0" data-path="#**I._Resumen_de_Conceptos_Fundamentales**_0"><div class="tree-item-inner heading-link" heading-name="**I. Resumen de Conceptos Fundamentales**"><strong>I. Resumen de Conceptos Fundamentales</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**II._Técnicas_/_Métodos_/_Procesos_Clave**_0" data-path="#**II._Técnicas_/_Métodos_/_Procesos_Clave**_0"><div class="tree-item-inner heading-link" heading-name="**II. Técnicas / Métodos / Procesos Clave**"><strong>II. Técnicas / Métodos / Procesos Clave</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**III._Herramientas_/_Recursos_/_Ejemplos_Notables**_0" data-path="#**III._Herramientas_/_Recursos_/_Ejemplos_Notables**_0"><div class="tree-item-inner heading-link" heading-name="**III. Herramientas / Recursos / Ejemplos Notables**"><strong>III. Herramientas / Recursos / Ejemplos Notables</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**IV._Contramedidas_/_Soluciones_/_Buenas_Prácticas**_0" data-path="#**IV._Contramedidas_/_Soluciones_/_Buenas_Prácticas**_0"><div class="tree-item-inner heading-link" heading-name="**IV. Contramedidas / Soluciones / Buenas Prácticas**"><strong>IV. Contramedidas / Soluciones / Buenas Prácticas</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**V._Resumen_del_Módulo**_0" data-path="#**V._Resumen_del_Módulo**_0"><div class="tree-item-inner heading-link" heading-name="**V. Resumen del Módulo**"><strong>V. Resumen del Módulo</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**Cuestionario_de_Preguntas_Cortas**_0" data-path="#**Cuestionario_de_Preguntas_Cortas**_0"><div class="tree-item-inner heading-link" heading-name="**Cuestionario de Preguntas Cortas**"><strong>Cuestionario de Preguntas Cortas</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**Clave_de_Respuestas_del_Cuestionario**_0" data-path="#**Clave_de_Respuestas_del_Cuestionario**_0"><div class="tree-item-inner heading-link" heading-name="**Clave de Respuestas del Cuestionario**"><strong>Clave de Respuestas del Cuestionario</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**Preguntas_de_Ensayo**_0" data-path="#**Preguntas_de_Ensayo**_0"><div class="tree-item-inner heading-link" heading-name="**Preguntas de Ensayo**"><strong>Preguntas de Ensayo</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#**Glosario_de_Términos_Clave**_0" data-path="#**Glosario_de_Términos_Clave**_0"><div class="tree-item-inner heading-link" heading-name="**Glosario de Términos Clave**"><strong>Glosario de Términos Clave</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/ceh-20-cryptography.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

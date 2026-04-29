@@ -1,0 +1,185 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>Evaluación de vulnerabilidades para Middleware</title>
+<base href="../..">
+<meta name="pathname" content="projects/techint/evaluacion-vulnerabilidades-middleware.html">
+<meta name="description" content="CTI-Juniors - Evaluación de vulnerabilidades para Middleware">
+<meta property="og:title" content="Evaluación de vulnerabilidades para Middleware">
+<meta property="og:description" content="CTI-Juniors - Evaluación de vulnerabilidades para Middleware">
+<meta property="og:type" content="website">
+<meta property="og:url" content="projects/techint/evaluacion-vulnerabilidades-middleware.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"Evaluación de vulnerabilidades para Middleware"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"Inbox import"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/techint
+  <span class="token punctuation">-</span> topic/osint
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="Evaluación_de_vulnerabilidades_para_Middleware_0">Evaluación de vulnerabilidades para Middleware</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="Evaluación de vulnerabilidades para Middleware" dir="auto" class="heading" id="Evaluación_de_vulnerabilidades_para_Middleware_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Evaluación de vulnerabilidades para Middleware</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Nota importada desde Inbox durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h2"><h2 data-heading="Resumen" dir="auto" class="heading" id="Resumen_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Resumen</h2></div><div class="el-p"><p dir="auto">Coleccion extensa de herramientas de seguridad enfocadas en la evaluacion de middleware y la fase de reconocimiento. Incluye fingerprinting de WAF y servicios web, escaneo SSL/TLS, recopilacion de informacion (FuzzScanner), y un catalogo amplio de 20+ herramientas de enumeracion de subdominios que van desde las clasicas (theHarvester, Sublist3r) hasta las mas modernas (Amass, aquatone, altdns).</p></div><div class="el-h2"><h2 data-heading="Contenido Principal" dir="auto" class="heading" id="Contenido_Principal_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Contenido Principal</h2></div><div class="el-h3"><h3 data-heading="Fingerprinting Web y Escaneo de Middleware" dir="auto" class="heading" id="Fingerprinting_Web_y_Escaneo_de_Middleware_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Fingerprinting Web y Escaneo de Middleware</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Herramienta</th>
+<th dir="ltr">URL</th>
+<th dir="ltr">Descripcion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><strong>wyportmap</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/ring04h/wyportmap" target="_self">https://github.com/ring04h/wyportmap</a></td>
+<td dir="ltr">Escaneo de puertos + fingerprinting de servicios del sistema</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>weakfilescan</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/ring04h/weakfilescan" target="_self">https://github.com/ring04h/weakfilescan</a></td>
+<td dir="ltr">Deteccion de fugas de informacion sensible multihilo</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>wafw00f</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/EnableSecurity/wafw00f" target="_self">https://github.com/EnableSecurity/wafw00f</a></td>
+<td dir="ltr">Identificacion y fingerprinting de Web Application Firewalls</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>sslscan</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/rbsec/sslscan" target="_self">https://github.com/rbsec/sslscan</a></td>
+<td dir="ltr">Prueba de servicios SSL/TLS para descubrir suites de cifrado</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>TideFinger</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/TideSec/TideFinger" target="_self">https://github.com/TideSec/TideFinger</a></td>
+<td dir="ltr">Identificacion de huellas digitales web con base de datos extensa</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>FuzzScanner</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/TideSec/FuzzScanner" target="_self">https://github.com/TideSec/FuzzScanner</a></td>
+<td dir="ltr">Plataforma integral de recopilacion de informacion web</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="Enumeracion de Subdominios" dir="auto" class="heading" id="Enumeracion_de_Subdominios_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Enumeracion de Subdominios</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Herramienta</th>
+<th dir="ltr">URL</th>
+<th dir="ltr">Descripcion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><strong>GSDF</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/We5ter/GSDF" target="_self">https://github.com/We5ter/GSDF</a></td>
+<td dir="ltr">Enumeracion mediante transparencia de certificados de Google</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>cloudflare_enum</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/mandatoryprogrammer/cloudflare_enum" target="_self">https://github.com/mandatoryprogrammer/cloudflare_enum</a></td>
+<td dir="ltr">Enumeracion via CloudFlare</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>knock</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/guelfoweb/knock" target="_self">https://github.com/guelfoweb/knock</a></td>
+<td dir="ltr">Escaneo de subdominios con Knock</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>DomainSeeker</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/exp-db/PythonPool/tree/master/Tools/DomainSeeker" target="_self">https://github.com/exp-db/PythonPool/tree/master/Tools/DomainSeeker</a></td>
+<td dir="ltr">Herramienta de enumeracion de subdominios en Python</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>BroDomain</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/code-scan/BroDomain" target="_self">https://github.com/code-scan/BroDomain</a></td>
+<td dir="ltr">Busqueda de subdominios relacionados</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>dnsbrute</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/chuhades/dnsbrute" target="_self">https://github.com/chuhades/dnsbrute</a></td>
+<td dir="ltr">Brute force rapido de dominios</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>subdomain3</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/yanxiu0614/subdomain3" target="_self">https://github.com/yanxiu0614/subdomain3</a></td>
+<td dir="ltr">Fuerza bruta rapida de subdominios</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>aquatone</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/michenriksen/aquatone" target="_self">https://github.com/michenriksen/aquatone</a></td>
+<td dir="ltr">Descubrimiento de subdominios y deteccion de domain takeover</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>dnssearch</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/evilsocket/dnssearch" target="_self">https://github.com/evilsocket/dnssearch</a></td>
+<td dir="ltr">Enumeracion de subdominios</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>domained</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/reconned/domained" target="_self">https://github.com/reconned/domained</a></td>
+<td dir="ltr">Herramienta de enumeracion para bug bounty</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Teemo</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/bit4woo/Teemo" target="_self">https://github.com/bit4woo/Teemo</a></td>
+<td dir="ltr">Coleccion de nombres de dominio y direcciones de correo</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>theHarvester</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/laramies/theHarvester" target="_self">https://github.com/laramies/theHarvester</a></td>
+<td dir="ltr">Recoleccion de emails, subdominios y nombres de personas</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Inventus</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/nmalcolm/Inventus" target="_self">https://github.com/nmalcolm/Inventus</a></td>
+<td dir="ltr">Busqueda de subdominios mediante crawling</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Sublist3r</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/aboul3la/Sublist3r" target="_self">https://github.com/aboul3la/Sublist3r</a></td>
+<td dir="ltr">Enumeracion rapida para pentesters</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Anubis</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/jonluca/Anubis" target="_self">https://github.com/jonluca/Anubis</a></td>
+<td dir="ltr">Enumeracion y recopilacion de informacion de subdominios</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>N4xD0rk</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/n4xh4ck5/N4xD0rk" target="_self">https://github.com/n4xh4ck5/N4xD0rk</a></td>
+<td dir="ltr">Enumeracion de subdominios sobre dominio principal</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>altdns</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/infosec-au/altdns" target="_self">https://github.com/infosec-au/altdns</a></td>
+<td dir="ltr">Descubrimiento de subdominios mediante alteraciones y permutaciones</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>ESD</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/FeeiCN/ESD" target="_self">https://github.com/FeeiCN/ESD</a></td>
+<td dir="ltr">Enumeracion basada en AsyncIO con diccionario no repetitivo</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>ctfr</strong></td>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/UnaPibaGeek/ctfr" target="_self">https://github.com/UnaPibaGeek/ctfr</a></td>
+<td dir="ltr">Obtencion de subdominios via transparencia de certificados HTTPS</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="Puntos Clave" dir="auto" class="heading" id="Puntos_Clave_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Puntos Clave</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>wafw00f</strong> es esencial como primer paso para identificar WAFs antes de lanzar escaneos</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>sslscan</strong> permite evaluar la configuracion SSL/TLS de servicios expuestos</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>theHarvester</strong> y <strong>Sublist3r</strong> son clasicos para reconocimiento rapido</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>aquatone</strong> combina descubrimiento con screenshotting para revisiones visuales rapidas</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>altdns</strong> genera mutaciones inteligentes de subdominios que los diccionarios estandar no cubren</li>
+</ul></div><div class="el-h2"><h2 data-heading="Aplicacion Practica" dir="auto" class="heading" id="Aplicacion_Practica_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Aplicacion Practica</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Fase 1 - Fingerprinting</strong>: wafw00f (WAF) + TideFinger (tech stack) + sslscan (SSL config)</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Fase 2 - Subdominios</strong>: theHarvester + Sublist3r + altdns para cobertura maxima</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Fase 3 - Validacion</strong>: aquatone para screenshots + deteccion de domain takeover</li>
+</ul></div><div class="el-h2"><h2 data-heading="Referencias" dir="auto" class="heading" id="Referencias_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Referencias</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="categorias-componentes-vulnerabilidades-escaneo" href="projects/techint/categorias-componentes-vulnerabilidades-escaneo.html" class="internal-link" target="_self" rel="noopener nofollow">categorias-componentes-vulnerabilidades-escaneo</a> -- Escaneadores de vulnerabilidades especificas</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><a data-href="deteccion-xss-multiples-tipos" href="projects/techint/deteccion-xss-multiples-tipos.html" class="internal-link" target="_self" rel="noopener nofollow">deteccion-xss-multiples-tipos</a> -- Herramientas de XSS y enumeracion complementaria</li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Evaluación_de_vulnerabilidades_para_Middleware_0" data-path="#Evaluación_de_vulnerabilidades_para_Middleware_0"><div class="tree-item-inner heading-link" heading-name="Evaluación de vulnerabilidades para Middleware">Evaluación de vulnerabilidades para Middleware</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Evaluación_de_vulnerabilidades_para_Middleware_1" data-path="#Evaluación_de_vulnerabilidades_para_Middleware_1"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Evaluación de vulnerabilidades para Middleware">Evaluación de vulnerabilidades para Middleware</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Resumen_0" data-path="#Resumen_0"><div class="tree-item-inner heading-link" heading-name="Resumen">Resumen</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Contenido_Principal_0" data-path="#Contenido_Principal_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Contenido Principal">Contenido Principal</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Fingerprinting_Web_y_Escaneo_de_Middleware_0" data-path="#Fingerprinting_Web_y_Escaneo_de_Middleware_0"><div class="tree-item-inner heading-link" heading-name="Fingerprinting Web y Escaneo de Middleware">Fingerprinting Web y Escaneo de Middleware</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Enumeracion_de_Subdominios_0" data-path="#Enumeracion_de_Subdominios_0"><div class="tree-item-inner heading-link" heading-name="Enumeracion de Subdominios">Enumeracion de Subdominios</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Puntos_Clave_0" data-path="#Puntos_Clave_0"><div class="tree-item-inner heading-link" heading-name="Puntos Clave">Puntos Clave</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Aplicacion_Practica_0" data-path="#Aplicacion_Practica_0"><div class="tree-item-inner heading-link" heading-name="Aplicacion Practica">Aplicacion Practica</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/evaluacion-vulnerabilidades-middleware.html#Referencias_0" data-path="#Referencias_0"><div class="tree-item-inner heading-link" heading-name="Referencias">Referencias</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

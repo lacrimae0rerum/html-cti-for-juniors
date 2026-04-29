@@ -1,0 +1,593 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>Plantilla Informe CTI - OSINT DATA LEAK</title>
+<base href="../..">
+<meta name="pathname" content="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html">
+<meta name="description" content="CTI-Juniors - Plantilla Informe CTI - OSINT DATA LEAK">
+<meta property="og:title" content="Plantilla Informe CTI - OSINT DATA LEAK">
+<meta property="og:description" content="CTI-Juniors - Plantilla Informe CTI - OSINT DATA LEAK">
+<meta property="og:type" content="website">
+<meta property="og:url" content="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"Plantilla Informe CTI - OSINT DATA LEAK"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"Inbox import"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/report<span class="token punctuation">-</span>writing
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="Plantilla_Informe_CTI_-_OSINT_DATA_LEAK_0">Plantilla Informe CTI - OSINT DATA LEAK</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="Plantilla Informe CTI - OSINT DATA LEAK" dir="auto" class="heading" id="Plantilla_Informe_CTI_-_OSINT_DATA_LEAK_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Plantilla Informe CTI - OSINT DATA LEAK</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Plantilla importada desde Inbox.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="PLANTILLA — INFORME DE AMENAZA: FILTRACIÓN DE DATOS" dir="auto" class="heading" id="PLANTILLA_—_INFORME_DE_AMENAZA_FILTRACIÓN_DE_DATOS_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>PLANTILLA — INFORME DE AMENAZA: FILTRACIÓN DE DATOS</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p><strong>Propósito</strong><br>
+Facilitar la redacción ágil y consistente de informes sobre fugas de datos que afectan a personas/empleados diferentes.<br>
+Para cada bloque se indica el <strong>tono</strong>, <strong>objetivo</strong>, <strong>formato de redacción</strong>, <strong>lenguaje</strong> y un set de <strong>preguntas‐guía</strong> que ayudan a preparar el contenido.</p>
+</blockquote></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="0. Portada" dir="auto" class="heading" id="0._Portada_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>0. Portada</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Institucional, conciso.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Identificar rápidamente el informe (empresa, tipo de amenaza), su autor, versión y fecha.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Título en mayúsculas; subtítulo en negrita; fecha ISO (DD/MM/AAAA); logotipo (opcional).</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Formal, español neutro.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Cuál es el título del informe?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Qué versión es (v1.0, borrador…)?</p>
+</li>
+<li data-line="14" dir="auto">
+<p>¿Cuál es la fecha de emisión?</p>
+</li>
+<li data-line="16" dir="auto">
+<p>¿Quién firma el informe (equipo/analista)?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-p"><p dir="auto"><strong>Ejemplo de portada</strong></p></div><div class="el-pre"><pre><code data-line="0">INFORME DE AMENAZA – FILTRACIÓN DE DATOS – [NOMBRE DE LA EMPRESA]
+v1.0 – [23/05/2025]
+Elaborado por: [Equipo de Threat Intelligence]
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="1. Nota de Protección de Datos de Menores _(opcional)_" dir="auto" class="heading" id="1._Nota_de_Protección_de_Datos_de_Menores_(opcional)__0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Nota de Protección de Datos de Menores <em>(opcional)</em></h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Normativo, preventivo.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Advertir que ciertos datos serán ofuscados al involucrar a menores.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Recuadro o párrafo destacado, encabezado como <strong>"Nota de Protección de Datos de Menores"</strong>.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Técnico‐legal sencillo, claro.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Existen datos relativos a menores en la filtración?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Qué tipo de datos serán ofuscados/anonimizados?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="2. Spoiler inicial – Identidad del sujeto" dir="auto" class="heading" id="2._Spoiler_inicial_–_Identidad_del_sujeto_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Spoiler inicial – Identidad del sujeto</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Revelador pero mesurado (evitar sensacionalismo).</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Explicar quién es la persona investigada y por qué es relevante.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Párrafo en negrita o recuadro al inicio; incluye nombre completo, cargo y acceso a sistemas.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Objetivo, con verbos en presente.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Nombre completo y alias?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Puesto/rol en la compañía?</p>
+</li>
+<li data-line="14" dir="auto">
+<p>¿Qué acceso le otorga visibilidad a información sensible?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="3. Resumen Ejecutivo" dir="auto" class="heading" id="3._Resumen_Ejecutivo_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Resumen Ejecutivo</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Ejecutivo, comprensible para directivos no técnicos.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Ofrecer visión de alto nivel: qué ocurrió, cuándo, impacto potencial.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Párrafo breve (150‑200 palabras) + viñetas clave.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Claro, libre de jerga técnica excesiva.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Qué tipo de filtración se detectó?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Cuándo se produjo y cuándo se descubrió?</p>
+</li>
+<li data-line="14" dir="auto">
+<p>¿Volumen/tipo de datos comprometidos?</p>
+</li>
+<li data-line="16" dir="auto">
+<p>¿Consecuencias inmediatas para negocio y reputación?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="4. Contexto y Metodología" dir="auto" class="heading" id="4._Contexto_y_Metodología_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Contexto y Metodología</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Técnico‐descriptivo.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Detallar cómo se obtuvo la información y las fuentes (OSINT, dark web, repos privados…).</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Secciones numeradas; tablas de fuentes si procede.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Técnico, referencial, con citas/capturas.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Qué metodología de inteligencia se empleó?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Cuáles fueron las fuentes principales?</p>
+</li>
+<li data-line="14" dir="auto">
+<p>¿Herramientas usadas (e.g., crawlers, scrapers)?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="5. Descripción Detallada de la Filtración" dir="auto" class="heading" id="5._Descripción_Detallada_de_la_Filtración_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Descripción Detallada de la Filtración</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Forense, paso a paso.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Explicar el vector de fuga, archivos implicados, tamaño, credenciales, etc.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Subapartados por hallazgo; usar listas códigos/hashes.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Preciso, con unidades y timestamps.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Cuál fue el punto de entrada o brecha inicial?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Qué datos específicos fueron expuestos?</p>
+</li>
+<li data-line="14" dir="auto">
+<p>¿Cuál es la cronología de eventos?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="5.1 Spoiler de Severidad (nivel de riesgo)" dir="auto" class="heading" id="5.1_Spoiler_de_Severidad_(nivel_de_riesgo)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5.1 Spoiler de Severidad (nivel de riesgo)</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Directo, contundente.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Resumir en una frase el nivel de riesgo (alto, medio, bajo).</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Frase destacada (negrita o etiqueta de color).</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Breve, categórico.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Qué scoring de riesgo asigna el equipo?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Cuál es la justificación principal?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="6. Impacto Potencial" dir="auto" class="heading" id="6._Impacto_Potencial_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Impacto Potencial</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Analítico, basado en escenarios.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Proyectar consecuencias sobre negocio, cliente, cumplimiento legal.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Lista de escenarios o tabla de impactos (financiero, reputacional, legal).</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Condicional ("podría", "puede resultar").</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Cómo afecta esta filtración a la continuidad operativa?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Existen multas/regulaciones aplicables (GDPR, LOPDGDD)?</p>
+</li>
+<li data-line="14" dir="auto">
+<p>¿Qué riesgos reputacionales se prevén?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="7. Recomendaciones y Plan de Acción" dir="auto" class="heading" id="7._Recomendaciones_y_Plan_de_Acción_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Recomendaciones y Plan de Acción</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Proactivo, orientado a soluciones.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Ofrecer mitigaciones concretas y priorizadas.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Lista numerada (acción, responsable, prioridad, plazo).</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Imperativo ("Implementar", "Revisar").</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Qué contramedidas técnicas son necesarias?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Qué acciones de comunicación interna/externa se requieren?</p>
+</li>
+<li data-line="14" dir="auto">
+<p>¿Qué plazos son realistas para cada acción?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="8. Evidencias Clave" dir="auto" class="heading" id="8._Evidencias_Clave_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. Evidencias Clave</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Objetivo, neutral.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Reunir capturas de pantalla, hashes, enlaces y logs que sustentan el análisis.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Tabla/galería con pie de foto y timestamp.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Descriptivo corto.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Qué evidencias confirman la autenticidad de los datos?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Se dispone de muestras originales/no modificadas?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="9. Conclusiones" dir="auto" class="heading" id="9._Conclusiones_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. Conclusiones</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Sintético y reflexivo.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Recordar los hallazgos clave y el siguiente paso crítico.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Párrafo breve + bullet de takeaways.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Claro, orientado a decisión.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Cuál es el mensaje principal que debe quedar?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Qué urgencia se asigna a la respuesta?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="10. Glosario y Referencias" dir="auto" class="heading" id="10._Glosario_y_Referencias_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10. Glosario y Referencias</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Didáctico.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Definir siglas/términos y citar fuentes documentales.</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Lista alfabética de términos + bibliografía estilo APA.</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Definiciones claras, sin ambigüedad.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">
+<p>¿Qué acrónimos requieren explicación?</p>
+</li>
+<li data-line="12" dir="auto">
+<p>¿Qué documentos externos respaldan el informe?</p>
+</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="11. Apéndices _(opcional)_" dir="auto" class="heading" id="11._Apéndices_(opcional)__0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>11. Apéndices <em>(opcional)</em></h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Tono:</strong> Complementario.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Objetivo:</strong> Incluir material extenso (scripts, tablas RAW, cronologías largas).</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p><strong>Formato:</strong> Secciones numeradas (Apéndice A, B, C…).</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p><strong>Lenguaje:</strong> Técnico.</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>
+<p><strong>Preguntas‐guía:</strong></p>
+<ol>
+<li data-line="10" dir="auto">¿Qué información adicional es útil pero sobrecarga el cuerpo principal?</li>
+</ol>
+</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-blockquote"><blockquote dir="auto">
+<p><strong>Uso de la plantilla</strong><br>
+Copia cada sección y sustituye los corchetes <em>[ ]</em> con la información específica del nuevo caso/persona. Mantén la estructura y los metadatos para acelerar la revisión y asegurar consistencia entre informes.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="Preguntas para hacer un audio y transcribirlo" dir="auto" class="heading" id="Preguntas_para_hacer_un_audio_y_transcribirlo_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas para hacer un audio y transcribirlo</h1></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Nombre completo del afectado/a?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Alias o usernames vinculados?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Organización/empresa a la que pertenece?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Fecha de detección de la fuga?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Fuente (foro, mercado, repositorio) donde se localizó la fuga?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Investigador/autores del informe?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="1. Resumen Ejecutivo" dir="auto" class="heading" id="1._Resumen_Ejecutivo_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Resumen Ejecutivo</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> ejecutivo, orientado a riesgo.<br>
+<strong>Objetivo:</strong> Ofrecer una visión rápida del incidente y su criticidad.<br>
+<strong>Formato:</strong> 3‑5 párrafos de ≤ 90 palabras cada uno + una tabla de "Semáforo de Riesgo".<br>
+<strong>Lenguaje:</strong> claro, no técnico, centrado en negocio.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Tipo de datos filtrados (credenciales, PII, financieros, etc.)?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Volumen aproximado de registros afectados?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Nivel de criticidad (alto/medio/bajo) y por qué?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Impacto potencial para la organización/persona (reputacional, legal, operativo)?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Fecha/hora en que se publicó la data?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Relación con incidentes previos?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="2. Metodología" dir="auto" class="heading" id="2._Metodología_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Metodología</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> técnico‑formal.<br>
+<strong>Objetivo:</strong> Validar el rigor del análisis.<br>
+<strong>Formato:</strong> lista numerada de pasos + descripción breve.<br>
+<strong>Lenguaje:</strong> preciso, utiliza primera persona del plural.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Herramientas empleadas para recolectar la filtración?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Criterios de autenticidad/verificación utilizados?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Fuentes OSINT consultadas?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿En qué fecha y hora se realizó la verificación?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Limitaciones o sesgos identificados?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="3. Identificación del Sujeto (Persona)" dir="auto" class="heading" id="3._Identificación_del_Sujeto_(Persona)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Identificación del Sujeto (Persona)</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> descriptivo, respetuoso de la privacidad.<br>
+<strong>Objetivo:</strong> Contextualizar al individuo afectado y su posible superficie de ataque.<br>
+<strong>Formato:</strong> párrafo seguido de tarjeta perfil (tabla).<br>
+<strong>Lenguaje:</strong> bios‑corporativo.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_3"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Nombre completo, cargo/rol y antigüedad en la empresa?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Ubicación geográfica (ciudad, país)?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Cuenta(s) de correo corporativo/personal encontradas?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Otras identidades (GitHub, LinkedIn, Telegram, etc.)?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Relación del sujeto con activos críticos (accesos privilegiados, llaves API, etc.)?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Historial de exposiciones anteriores?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="4. Descripción de la Fuga" dir="auto" class="heading" id="4._Descripción_de_la_Fuga_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Descripción de la Fuga</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> narrativo‑técnico.<br>
+<strong>Objetivo:</strong> Detallar qué se filtró, cómo, cuándo y dónde.<br>
+<strong>Formato:</strong> subsecciones "Origen", "Contenido", "Cronología".<br>
+<strong>Lenguaje:</strong> técnico pero comprensible.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_4"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Plataforma o foro exacto donde se publicó el dump?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Tamaño total de la filtración (MB/GB, número de archivos)?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Estructura de carpetas / nombres de archivo relevantes (listar rutas)?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Fechas de fichero más recientes (timestamp)?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Tipo de cifrado/compresión utilizado (si aplica)?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Se hallaron contraseñas en texto claro o hash? ¿Qué algoritmo?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="5. Evaluación del Riesgo" dir="auto" class="heading" id="5._Evaluación_del_Riesgo_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Evaluación del Riesgo</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> analítico, orientado a mitigación.<br>
+<strong>Objetivo:</strong> Valorar la probabilidad y el impacto.<br>
+<strong>Formato:</strong> matriz de riesgo + párrafos interpretativos.<br>
+<strong>Lenguaje:</strong> GER (Gobierno, Empresa, Riesgo) friendly.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_5"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Qué vectores de ataque posibilita la información filtrada (phishing, suplantación, fraude, etc.)?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Qué datos críticos (tarjetas, credenciales, PII menor) están presentes?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Existen evidencias de explotación activa?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Qué unidades de negocio/personas quedarían comprometidas?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Cumple con requisitos de notificación RGPD?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Existe riesgo para terceros (clientes, proveedores)?</p>
+</li>
+</ol></div><div class="el-h4"><h4 data-heading="5.1 Spoiler / TL;DR de Riesgo" dir="auto" class="heading" id="5.1_Spoiler_/_TL;DR_de_Riesgo_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5.1 Spoiler / TL;DR de Riesgo</h4></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> directo, casi coloquial.<br>
+<strong>Objetivo:</strong> Llamar la atención con una frase contundente.<br>
+<strong>Formato:</strong> una línea entre corchetes.</p></div><div class="el-h3"><h3 data-heading="Pregunta de extracción" dir="auto" class="heading" id="Pregunta_de_extracción_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pregunta de extracción</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Si tuvieras que resumir el riesgo en 10 palabras, ¿qué dirías?</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="6. Evidencias Técnicas" dir="auto" class="heading" id="6._Evidencias_Técnicas_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Evidencias Técnicas</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> forense.<br>
+<strong>Objetivo:</strong> Proporcionar pruebas irrefutables.<br>
+<strong>Formato:</strong> capturas de pantalla, hashes, tablas de SHA1/MD5, snippet de logs.<br>
+<strong>Lenguaje:</strong> técnico detallado.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_6"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Hashes de archivos comprimidos y su tamaño exacto?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Fragmentos de línea que demuestren presencia de PII?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Direcciones IP origen de la subida/descarga?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Indicadores de compromiso (IOC) adicionales (dominios, URLs)?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Metadatos EXIF u otro que revele herramienta de origen?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Evidencias de conversación de venta/negociación en el foro?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="7. Impacto Legal y de Cumplimiento" dir="auto" class="heading" id="7._Impacto_Legal_y_de_Cumplimiento_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Impacto Legal y de Cumplimiento</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> jurídico‑consultivo.<br>
+<strong>Objetivo:</strong> Indicar obligaciones y posibles sanciones.<br>
+<strong>Formato:</strong> tabla artículos RGPD + párrafos.<br>
+<strong>Lenguaje:</strong> normativo.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_7"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Datos sensibles de menores presentes?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Artículos RGPD aplicables (6, 9, 32, 33, 34)?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Plazo máximo de notificación a la AEPD?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Multas teóricas (cálculo % sobre facturación)?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Precedentes jurisprudenciales similares?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Requerimientos de notificación a afectados?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="8. Recomendaciones" dir="auto" class="heading" id="8._Recomendaciones_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. Recomendaciones</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> accionable, priorizado.<br>
+<strong>Objetivo:</strong> Ofrecer pasos concretos de mitigación y prevención.<br>
+<strong>Formato:</strong> lista priorizada (P0‑P3).<br>
+<strong>Lenguaje:</strong> directo, imperativo.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_8"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Contramedidas inmediatas (rotación de credenciales, bloqueo de cuentas)?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Controles de largo plazo (MFA, DLP, formación)?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Notificaciones a plataformas donde se publicó la fuga?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Procedimientos legales a iniciar?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Comunicación interna y externa sugerida?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Plan de seguimiento (monitorización continua, Leak‑hunting)?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="9. Anexos" dir="auto" class="heading" id="9._Anexos_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. Anexos</h2></div><div class="el-p"><p dir="auto"><strong>Tono:</strong> neutro, de referencia.<br>
+<strong>Objetivo:</strong> Agregar material que soporte el análisis (CSV, JSON, capturas, scripts).<br>
+<strong>Formato:</strong> índice + enlaces o referencias a archivos adjuntos.<br>
+<strong>Lenguaje:</strong> técnico.</p></div><div class="el-h3"><h3 data-heading="Preguntas de extracción" dir="auto" class="heading" id="Preguntas_de_extracción_9"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas de extracción</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Archivos completos de la fuga (ZIP) y su hash?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Scripts usados para parsing?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Bases de datos SQLite/CSV para consulta?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Logs de verificación?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Material visual (capturas) adicional?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Licencia o nota de restricción de uso?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-blockquote"><blockquote dir="auto">
+<p><strong>Nota de Protección de Datos de Menores</strong><br>
+<em>"Parte de la información contenida en este informe ha sido ofuscada por implicar datos personales de una menor, conforme a los artículos 6 y 8 RGPD y la LOPDGDD española."</em></p>
+</blockquote></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-report-writing-cti" href="themes/tema-report-writing-cti.html" class="internal-link" target="_self" rel="noopener nofollow">tema-report-writing-cti</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Plantilla_Informe_CTI_-_OSINT_DATA_LEAK_0" data-path="#Plantilla_Informe_CTI_-_OSINT_DATA_LEAK_0"><div class="tree-item-inner heading-link" heading-name="Plantilla Informe CTI - OSINT DATA LEAK">Plantilla Informe CTI - OSINT DATA LEAK</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Plantilla_Informe_CTI_-_OSINT_DATA_LEAK_1" data-path="#Plantilla_Informe_CTI_-_OSINT_DATA_LEAK_1"><div class="tree-item-inner heading-link" heading-name="Plantilla Informe CTI - OSINT DATA LEAK">Plantilla Informe CTI - OSINT DATA LEAK</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#PLANTILLA_—_INFORME_DE_AMENAZA_FILTRACIÓN_DE_DATOS_0" data-path="#PLANTILLA_—_INFORME_DE_AMENAZA_FILTRACIÓN_DE_DATOS_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="PLANTILLA — INFORME DE AMENAZA: FILTRACIÓN DE DATOS">PLANTILLA — INFORME DE AMENAZA: FILTRACIÓN DE DATOS</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#0._Portada_0" data-path="#0._Portada_0"><div class="tree-item-inner heading-link" heading-name="0. Portada">0. Portada</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#1._Nota_de_Protección_de_Datos_de_Menores_(opcional)__0" data-path="#1._Nota_de_Protección_de_Datos_de_Menores_(opcional)__0"><div class="tree-item-inner heading-link" heading-name="1. Nota de Protección de Datos de Menores _(opcional)_">1. Nota de Protección de Datos de Menores (opcional)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#2._Spoiler_inicial_–_Identidad_del_sujeto_0" data-path="#2._Spoiler_inicial_–_Identidad_del_sujeto_0"><div class="tree-item-inner heading-link" heading-name="2. Spoiler inicial – Identidad del sujeto">2. Spoiler inicial – Identidad del sujeto</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#3._Resumen_Ejecutivo_0" data-path="#3._Resumen_Ejecutivo_0"><div class="tree-item-inner heading-link" heading-name="3. Resumen Ejecutivo">3. Resumen Ejecutivo</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#4._Contexto_y_Metodología_0" data-path="#4._Contexto_y_Metodología_0"><div class="tree-item-inner heading-link" heading-name="4. Contexto y Metodología">4. Contexto y Metodología</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#5._Descripción_Detallada_de_la_Filtración_0" data-path="#5._Descripción_Detallada_de_la_Filtración_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="5. Descripción Detallada de la Filtración">5. Descripción Detallada de la Filtración</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#5.1_Spoiler_de_Severidad_(nivel_de_riesgo)_0" data-path="#5.1_Spoiler_de_Severidad_(nivel_de_riesgo)_0"><div class="tree-item-inner heading-link" heading-name="5.1 Spoiler de Severidad (nivel de riesgo)">5.1 Spoiler de Severidad (nivel de riesgo)</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#6._Impacto_Potencial_0" data-path="#6._Impacto_Potencial_0"><div class="tree-item-inner heading-link" heading-name="6. Impacto Potencial">6. Impacto Potencial</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#7._Recomendaciones_y_Plan_de_Acción_0" data-path="#7._Recomendaciones_y_Plan_de_Acción_0"><div class="tree-item-inner heading-link" heading-name="7. Recomendaciones y Plan de Acción">7. Recomendaciones y Plan de Acción</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#8._Evidencias_Clave_0" data-path="#8._Evidencias_Clave_0"><div class="tree-item-inner heading-link" heading-name="8. Evidencias Clave">8. Evidencias Clave</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#9._Conclusiones_0" data-path="#9._Conclusiones_0"><div class="tree-item-inner heading-link" heading-name="9. Conclusiones">9. Conclusiones</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#10._Glosario_y_Referencias_0" data-path="#10._Glosario_y_Referencias_0"><div class="tree-item-inner heading-link" heading-name="10. Glosario y Referencias">10. Glosario y Referencias</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#11._Apéndices_(opcional)__0" data-path="#11._Apéndices_(opcional)__0"><div class="tree-item-inner heading-link" heading-name="11. Apéndices _(opcional)_">11. Apéndices (opcional)</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_para_hacer_un_audio_y_transcribirlo_0" data-path="#Preguntas_para_hacer_un_audio_y_transcribirlo_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Preguntas para hacer un audio y transcribirlo">Preguntas para hacer un audio y transcribirlo</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_0" data-path="#Preguntas_de_extracción_0"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#1._Resumen_Ejecutivo_0" data-path="#1._Resumen_Ejecutivo_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="1. Resumen Ejecutivo">1. Resumen Ejecutivo</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_1" data-path="#Preguntas_de_extracción_1"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#2._Metodología_0" data-path="#2._Metodología_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="2. Metodología">2. Metodología</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_2" data-path="#Preguntas_de_extracción_2"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#3._Identificación_del_Sujeto_(Persona)_0" data-path="#3._Identificación_del_Sujeto_(Persona)_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="3. Identificación del Sujeto (Persona)">3. Identificación del Sujeto (Persona)</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_3" data-path="#Preguntas_de_extracción_3"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#4._Descripción_de_la_Fuga_0" data-path="#4._Descripción_de_la_Fuga_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="4. Descripción de la Fuga">4. Descripción de la Fuga</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_4" data-path="#Preguntas_de_extracción_4"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#5._Evaluación_del_Riesgo_0" data-path="#5._Evaluación_del_Riesgo_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="5. Evaluación del Riesgo">5. Evaluación del Riesgo</div></a><div class="tree-item-children"><div class="tree-item mod-collapsible" data-depth="3"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_5" data-path="#Preguntas_de_extracción_5"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#5.1_Spoiler_/_TL;DR_de_Riesgo_0" data-path="#5.1_Spoiler_/_TL;DR_de_Riesgo_0"><div class="tree-item-inner heading-link" heading-name="5.1 Spoiler / TL;DR de Riesgo">5.1 Spoiler / TL;DR de Riesgo</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Pregunta_de_extracción_0" data-path="#Pregunta_de_extracción_0"><div class="tree-item-inner heading-link" heading-name="Pregunta de extracción">Pregunta de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#6._Evidencias_Técnicas_0" data-path="#6._Evidencias_Técnicas_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="6. Evidencias Técnicas">6. Evidencias Técnicas</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_6" data-path="#Preguntas_de_extracción_6"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#7._Impacto_Legal_y_de_Cumplimiento_0" data-path="#7._Impacto_Legal_y_de_Cumplimiento_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="7. Impacto Legal y de Cumplimiento">7. Impacto Legal y de Cumplimiento</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_7" data-path="#Preguntas_de_extracción_7"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#8._Recomendaciones_0" data-path="#8._Recomendaciones_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="8. Recomendaciones">8. Recomendaciones</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_8" data-path="#Preguntas_de_extracción_8"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#9._Anexos_0" data-path="#9._Anexos_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="9. Anexos">9. Anexos</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Preguntas_de_extracción_9" data-path="#Preguntas_de_extracción_9"><div class="tree-item-inner heading-link" heading-name="Preguntas de extracción">Preguntas de extracción</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-informe-cti-osint-data-leak.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

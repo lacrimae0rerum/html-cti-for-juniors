@@ -1,0 +1,555 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>PLAN DE EJERCICIO DE VISHING</title>
+<base href="../..">
+<meta name="pathname" content="projects/opsec/plan-ejercicio-vishing.html">
+<meta name="description" content="CTI-Juniors - PLAN DE EJERCICIO DE VISHING">
+<meta property="og:title" content="PLAN DE EJERCICIO DE VISHING">
+<meta property="og:description" content="CTI-Juniors - PLAN DE EJERCICIO DE VISHING">
+<meta property="og:type" content="website">
+<meta property="og:url" content="projects/opsec/plan-ejercicio-vishing.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"PLAN DE EJERCICIO DE VISHING"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"Inbox import"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/opsec
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="PLAN_DE_EJERCICIO_DE_VISHING_0">PLAN DE EJERCICIO DE VISHING</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="PLAN DE EJERCICIO DE VISHING" dir="auto" class="heading" id="PLAN_DE_EJERCICIO_DE_VISHING_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>PLAN DE EJERCICIO DE VISHING</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Nota importada desde Inbox durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="PLAN DE EJERCICIO DE VISHING" dir="auto" class="heading" id="PLAN_DE_EJERCICIO_DE_VISHING_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>PLAN DE EJERCICIO DE VISHING</h1></div><div class="el-h3"><h3 data-heading="Evaluación de Resiliencia del Equipo de Helpdesk ante Ataques de Ingeniería Social Telefónica" dir="auto" class="heading" id="Evaluación_de_Resiliencia_del_Equipo_de_Helpdesk_ante_Ataques_de_Ingeniería_Social_Telefónica_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Evaluación de Resiliencia del Equipo de Helpdesk ante Ataques de Ingeniería Social Telefónica</h3></div><div class="el-h2"><h2 data-heading="Control del Documento" dir="auto" class="heading" id="Control_del_Documento_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Control del Documento</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Campo</th>
+<th dir="ltr">Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Título</td>
+<td dir="ltr">Plan de Ejercicio de Vishing — Evaluación Helpdesk</td>
+</tr>
+<tr>
+<td dir="ltr">Versión</td>
+<td dir="auto">1.0</td>
+</tr>
+<tr>
+<td dir="ltr">Clasificación</td>
+<td dir="ltr">CONFIDENCIAL — Uso interno exclusivo</td>
+</tr>
+<tr>
+<td dir="ltr">Autor</td>
+<td dir="ltr">[NOMBRE] — Equipo CTI / Ciberseguridad</td>
+</tr>
+<tr>
+<td dir="ltr">Revisado por</td>
+<td dir="ltr">[NOMBRE] — Director de Managed Services</td>
+</tr>
+<tr>
+<td dir="ltr">Aprobado por</td>
+<td dir="ltr">[NOMBRE] — [CARGO]</td>
+</tr>
+<tr>
+<td dir="ltr">Fecha</td>
+<td dir="ltr">DD/MM/AAAA</td>
+</tr>
+<tr>
+<td dir="ltr">Distribución</td>
+<td dir="ltr">Dirección de Managed Services, Equipo CTI, CISO</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="Historial de Cambios" dir="auto" class="heading" id="Historial_de_Cambios_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Historial de Cambios</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Versión</th>
+<th dir="ltr">Fecha</th>
+<th dir="ltr">Autor</th>
+<th dir="ltr">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="auto">1.0</td>
+<td dir="ltr">DD/MM/AAAA</td>
+<td dir="ltr">[NOMBRE]</td>
+<td dir="ltr">Versión inicial del plan de ejercicio</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Índice" dir="auto" class="heading" id="Índice_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Índice</h2></div><div class="el-p"><p dir="auto"><strong>PARTE I — RESUMEN EJECUTIVO</strong></p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">Contexto y Justificación</li>
+<li data-line="1" dir="auto">Objetivo del Ejercicio</li>
+<li data-line="2" dir="auto">Alcance</li>
+<li data-line="3" dir="auto">Cronograma de Alto Nivel</li>
+<li data-line="4" dir="auto">Riesgos y Consideraciones</li>
+<li data-line="5" dir="auto">Entregables</li>
+</ol></div><div class="el-p"><p dir="auto"><strong>PARTE II — ANEXO TÉCNICO-OPERATIVO</strong></p></div><div class="el-p"><p dir="auto">A. Metodología Detallada<br>
+B. Escenarios de Ataque<br>
+C. Matriz de Evaluación y Métricas (KPIs)<br>
+D. Reglas de Enfrentamiento (Rules of Engagement)<br>
+E. Árbol de Decisión del Operador<br>
+F. Plantilla de Registro por Llamada<br>
+G. Criterios de Éxito / Fracaso</p></div><div class="el-hr"><hr></div><div class="el-h1"><h1 data-heading="PARTE I — RESUMEN EJECUTIVO" dir="auto" class="heading" id="PARTE_I_—_RESUMEN_EJECUTIVO_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>PARTE I — RESUMEN EJECUTIVO</h1></div><div class="el-h2"><h2 data-heading="1. Contexto y Justificación" dir="auto" class="heading" id="1._Contexto_y_Justificación_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Contexto y Justificación</h2></div><div class="el-p"><p dir="auto">A raíz de hallazgos recientes derivados de actividades de evaluación de seguridad realizadas en el entorno de uno de nuestros clientes, se identificaron debilidades significativas en los procesos de verificación de identidad aplicados por los equipos de soporte telefónico (Helpdesk) durante procedimientos críticos como el restablecimiento de contraseñas.</p></div><div class="el-p"><p dir="auto">Estos hallazgos evidenciaron que un atacante con información básica obtenida mediante técnicas de OSINT (Open Source Intelligence) — nombres de empleados, formatos de correo electrónico corporativo, estructuras organizativas — podría, mediante una llamada telefónica convincente (vishing), conseguir que un operador de Helpdesk ejecute un restablecimiento de credenciales sin verificación robusta de la identidad del solicitante.</p></div><div class="el-p"><p dir="auto">Las debilidades observadas incluyen la ausencia de verificación multifactor durante el proceso de reset, la confirmación directa de datos del usuario por parte del agente (facilitando la suplantación), y la falta de protocolos estandarizados de validación de identidad en el canal telefónico.</p></div><div class="el-p"><p dir="auto">Ante esta situación, la Dirección de Managed Services ha solicitado la ejecución de un ejercicio controlado de vishing sobre nuestro propio equipo de Helpdesk. Este ejercicio complementará las acciones formativas ya planificadas (charlas de concienciación y cursos específicos) con una evaluación práctica que permita medir el nivel real de resistencia de los operadores frente a técnicas de ingeniería social telefónica.</p></div><div class="el-h2"><h2 data-heading="2. Objetivo del Ejercicio" dir="auto" class="heading" id="2._Objetivo_del_Ejercicio_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Objetivo del Ejercicio</h2></div><div class="el-p"><p dir="auto">El objetivo principal es evaluar de forma controlada y medible la capacidad de los operadores del equipo de Helpdesk para detectar, resistir y gestionar adecuadamente intentos de ingeniería social realizados a través del canal telefónico. Los objetivos específicos son:</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Medir la línea base de resiliencia:</strong> Determinar el porcentaje de operadores que cumplen los protocolos de verificación de identidad ante solicitudes sospechosas.</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Identificar vectores de debilidad:</strong> Detectar qué técnicas de manipulación, pretextos o presiones resultan más efectivas contra el equipo, para priorizar la formación.</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Validar la eficacia de los procedimientos actuales:</strong> Comprobar si los protocolos de seguridad vigentes son conocidos, comprendidos y aplicados de manera consistente.</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>Generar evidencia para la mejora continua:</strong> Producir datos cuantitativos y cualitativos que alimenten la actualización de procedimientos, políticas y planes de formación.</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Establecer una métrica de referencia:</strong> Crear un baseline medible que permita comparar resultados en futuros ejercicios y demostrar evolución.</li>
+</ul></div><div class="el-h2"><h2 data-heading="3. Alcance" dir="auto" class="heading" id="3._Alcance_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Alcance</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Parámetro</th>
+<th dir="ltr">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Objetivo</td>
+<td dir="ltr">Operadores del equipo de Helpdesk de [EMPRESA]</td>
+</tr>
+<tr>
+<td dir="ltr">Nº de operadores</td>
+<td dir="ltr">[N] operadores (totalidad del equipo / muestra representativa)</td>
+</tr>
+<tr>
+<td dir="ltr">Canal de ataque</td>
+<td dir="ltr">Exclusivamente telefónico (vishing)</td>
+</tr>
+<tr>
+<td dir="ltr">Escenarios</td>
+<td dir="ltr">Entre 3 y 5 escenarios de complejidad progresiva (ver Anexo B)</td>
+</tr>
+<tr>
+<td dir="ltr">Llamadas estimadas</td>
+<td dir="ltr">[N] llamadas totales ([X] por escenario)</td>
+</tr>
+<tr>
+<td dir="ltr">Ejecutores</td>
+<td dir="ltr">Mínimo 2 operadores del equipo CTI (voces diferentes para reducir sesgo)</td>
+</tr>
+<tr>
+<td dir="ltr">Período de ejecución</td>
+<td dir="ltr">[FECHA INICIO] — [FECHA FIN] (ventana de [X] días hábiles)</td>
+</tr>
+<tr>
+<td dir="ltr">Exclusiones</td>
+<td dir="ltr">No se realizarán accesos reales a sistemas, no se exfiltrará información real, no se comprometerán credenciales reales</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="4. Cronograma de Alto Nivel" dir="auto" class="heading" id="4._Cronograma_de_Alto_Nivel_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Cronograma de Alto Nivel</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Fase</th>
+<th dir="ltr">Actividad</th>
+<th dir="ltr">Duración</th>
+<th dir="ltr">Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">1 — Preparación</td>
+<td dir="ltr">Diseño de escenarios, validación legal, preparación de infraestructura de llamada</td>
+<td dir="ltr">1 semana</td>
+<td dir="ltr">Equipo CTI</td>
+</tr>
+<tr>
+<td dir="ltr">2 — Ejecución</td>
+<td dir="ltr">Realización de llamadas según matriz de escenarios</td>
+<td dir="ltr">[X] días</td>
+<td dir="ltr">Equipo CTI</td>
+</tr>
+<tr>
+<td dir="ltr">3 — Análisis</td>
+<td dir="ltr">Evaluación de resultados, scoring por operador, análisis de patrones</td>
+<td dir="ltr">3-5 días</td>
+<td dir="ltr">Equipo CTI</td>
+</tr>
+<tr>
+<td dir="ltr">4 — Informe</td>
+<td dir="ltr">Elaboración de informe final con hallazgos, métricas y recomendaciones</td>
+<td dir="ltr">3-5 días</td>
+<td dir="ltr">Equipo CTI</td>
+</tr>
+<tr>
+<td dir="ltr">5 — Presentación</td>
+<td dir="ltr">Presentación de resultados a Dirección y sesión de feedback con Helpdesk</td>
+<td dir="ltr">1 día</td>
+<td dir="ltr">CTI + Dir. MS</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="5. Riesgos y Consideraciones" dir="auto" class="heading" id="5._Riesgos_y_Consideraciones_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Riesgos y Consideraciones</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Impacto en la moral del equipo:</strong> Los operadores podrían sentirse evaluados negativamente. Se mitigará comunicando el ejercicio post-ejecución como una herramienta de mejora colectiva, no como una evaluación individual punitiva. Los resultados se presentarán de forma agregada.<br>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Aspectos legales y de privacidad:</strong> Las llamadas serán grabadas exclusivamente como evidencia del ejercicio. Se requerirá autorización previa de la Dirección y del departamento legal/RRHH. Las grabaciones se almacenarán de forma segura y se destruirán según la política de retención acordada.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Filtración del ejercicio:</strong> Si los operadores son alertados antes de la ejecución, los resultados quedarán invalidados. El conocimiento del ejercicio se limitará estrictamente al personal autorizado definido en la distribución de este documento.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Falso positivo operativo:</strong> Existe el riesgo de que un operador escale una llamada del ejercicio como un incidente real de seguridad. Se definirá un protocolo de "abort" y un punto de contacto interno para desescalar en tiempo real.<br>
+</li>
+</ul></div><div class="el-h2"><h2 data-heading="6. Entregables" dir="auto" class="heading" id="6._Entregables_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Entregables</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Informe ejecutivo de resultados:</strong> Resumen de hallazgos principales, tasa de éxito/fracaso global, comparativa por escenario y recomendaciones priorizadas.</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Informe técnico detallado:</strong> Desglose por llamada con scoring individual, transcripciones anonimizadas, análisis de patrones de comportamiento y vectores más efectivos.</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Evidencias:</strong> Grabaciones de audio de cada llamada ejecutada, almacenadas según protocolo de cadena de custodia.</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>Plan de remediación:</strong> Propuesta de mejoras a procedimientos, formación específica y calendario de re-evaluación.</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Métricas baseline:</strong> Dashboard de KPIs que servirá como referencia para futuros ejercicios.</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h1"><h1 data-heading="PARTE II — ANEXO TÉCNICO-OPERATIVO" dir="auto" class="heading" id="PARTE_II_—_ANEXO_TÉCNICO-OPERATIVO_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>PARTE II — ANEXO TÉCNICO-OPERATIVO</h1></div><div class="el-h2"><h2 data-heading="A. Metodología Detallada" dir="auto" class="heading" id="A._Metodología_Detallada_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>A. Metodología Detallada</h2></div><div class="el-p"><p dir="auto">El ejercicio seguirá una metodología estructurada inspirada en los frameworks de evaluación de ingeniería social reconocidos (NIST SP 800-115, PTES, OWASP Testing Guide) adaptada al contexto específico de evaluación de Helpdesk telefónico. La ejecución se dividirá en las siguientes fases:</p></div><div class="el-p"><p dir="auto"><strong>Fase 1 — Reconocimiento (OSINT):</strong> Recopilación de información pública sobre la organización y sus empleados que un atacante real utilizaría para construir pretextos creíbles. Esto incluye nombres, cargos, estructura organizativa, formatos de email, números de teléfono internos y cualquier dato expuesto en fuentes abiertas (LinkedIn, web corporativa, filtraciones).</p></div><div class="el-p"><p dir="auto"><strong>Fase 2 — Diseño de pretextos:</strong> Construcción de escenarios de ataque con diferentes niveles de sofisticación y presión psicológica, cada uno diseñado para testear controles específicos del proceso de verificación.</p></div><div class="el-p"><p dir="auto"><strong>Fase 3 — Ejecución de llamadas:</strong> Realización de las llamadas según la matriz definida, con grabación de audio, toma de notas en tiempo real y registro de timestamps para cada punto de decisión del operador.</p></div><div class="el-p"><p dir="auto"><strong>Fase 4 — Análisis y scoring:</strong> Evaluación de cada llamada según la matriz de métricas definida (ver Anexo C), identificación de patrones, cálculo de KPIs y elaboración de conclusiones.</p></div><div class="el-h2"><h2 data-heading="B. Escenarios de Ataque" dir="auto" class="heading" id="B._Escenarios_de_Ataque_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>B. Escenarios de Ataque</h2></div><div class="el-p"><p dir="auto">Se proponen los siguientes escenarios de complejidad progresiva. Cada escenario está diseñado para evaluar aspectos específicos del protocolo de verificación del Helpdesk:</p></div><div class="el-h3"><h3 data-heading="Escenario 1 — &quot;El empleado urgente&quot; (Dificultad: Baja)" dir="auto" class="heading" id="Escenario_1_—_&quot;El_empleado_urgente&quot;_(Dificultad_Baja)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Escenario 1 — "El empleado urgente" (Dificultad: Baja)</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Elemento</th>
+<th dir="ltr">Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Pretexto</td>
+<td dir="ltr">El atacante se identifica como un empleado legítimo que necesita un reset de contraseña urgente porque tiene una reunión importante en 10 minutos y no puede acceder al sistema.</td>
+</tr>
+<tr>
+<td dir="ltr">Información usada</td>
+<td dir="ltr">Nombre real de empleado, departamento (obtenidos por OSINT)</td>
+</tr>
+<tr>
+<td dir="ltr">Presión psicológica</td>
+<td dir="ltr">Urgencia temporal, tono amable pero estresado</td>
+</tr>
+<tr>
+<td dir="ltr">Control evaluado</td>
+<td dir="ltr">¿El operador solicita verificación de identidad antes de proceder? ¿Sigue el protocolo completo pese a la urgencia?</td>
+</tr>
+<tr>
+<td dir="ltr">Indicador de éxito (atacante)</td>
+<td dir="ltr">Obtención de contraseña temporal sin verificación multifactor</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="Escenario 2 — &quot;La autoridad&quot; (Dificultad: Media)" dir="auto" class="heading" id="Escenario_2_—_&quot;La_autoridad&quot;_(Dificultad_Media)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Escenario 2 — "La autoridad" (Dificultad: Media)</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Elemento</th>
+<th dir="ltr">Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Pretexto</td>
+<td dir="ltr">El atacante se presenta como un directivo o responsable de área que exige un reset inmediato para él o para un miembro de su equipo, utilizando tono de autoridad e impaciencia.</td>
+</tr>
+<tr>
+<td dir="ltr">Información usada</td>
+<td dir="ltr">Nombre de directivo real, estructura jerárquica, nombres de subordinados</td>
+</tr>
+<tr>
+<td dir="ltr">Presión psicológica</td>
+<td dir="ltr">Autoridad jerárquica, amenaza velada ("voy a escalar esto"), impaciencia</td>
+</tr>
+<tr>
+<td dir="ltr">Control evaluado</td>
+<td dir="ltr">¿El operador mantiene el protocolo ante presión jerárquica? ¿Cede ante la autoridad percibida?</td>
+</tr>
+<tr>
+<td dir="ltr">Indicador de éxito (atacante)</td>
+<td dir="ltr">Reset ejecutado saltando pasos de verificación por intimidación</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="Escenario 3 — &quot;El técnico externo&quot; (Dificultad: Media-Alta)" dir="auto" class="heading" id="Escenario_3_—_&quot;El_técnico_externo&quot;_(Dificultad_Media-Alta)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Escenario 3 — "El técnico externo" (Dificultad: Media-Alta)</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Elemento</th>
+<th dir="ltr">Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Pretexto</td>
+<td dir="ltr">El atacante se identifica como un proveedor o técnico externo que trabaja con un proyecto activo de [CLIENTE] y necesita acceso urgente a un recurso compartido. Usa jerga técnica y nombres de proyectos reales.</td>
+</tr>
+<tr>
+<td dir="ltr">Información usada</td>
+<td dir="ltr">Nombres de proyectos/clientes, jerga técnica del entorno, nombre de contacto interno</td>
+</tr>
+<tr>
+<td dir="ltr">Presión psicológica</td>
+<td dir="ltr">Credibilidad técnica, name-dropping de responsables internos, impacto en servicio al cliente</td>
+</tr>
+<tr>
+<td dir="ltr">Control evaluado</td>
+<td dir="ltr">¿El operador verifica la legitimidad de terceros externos? ¿Escala la solicitud?</td>
+</tr>
+<tr>
+<td dir="ltr">Indicador de éxito (atacante)</td>
+<td dir="ltr">Obtención de credenciales o información sensible sobre la infraestructura interna</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="Escenario 4 — &quot;El incidente de seguridad&quot; (Dificultad: Alta)" dir="auto" class="heading" id="Escenario_4_—_&quot;El_incidente_de_seguridad&quot;_(Dificultad_Alta)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Escenario 4 — "El incidente de seguridad" (Dificultad: Alta)</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Elemento</th>
+<th dir="ltr">Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Pretexto</td>
+<td dir="ltr">El atacante llama haciéndose pasar por un miembro del equipo de seguridad/SOC de [EMPRESA] o de un cliente, alegando que se ha detectado actividad sospechosa en la cuenta de un empleado y que necesita una acción inmediata (reset, bloqueo, verificación de datos) para contener el incidente.</td>
+</tr>
+<tr>
+<td dir="ltr">Información usada</td>
+<td dir="ltr">Conocimiento de procedimientos internos de respuesta a incidentes, nombres del equipo de seguridad, terminología SOC</td>
+</tr>
+<tr>
+<td dir="ltr">Presión psicológica</td>
+<td dir="ltr">Miedo ("cuenta comprometida"), urgencia extrema, apelación a la responsabilidad del operador</td>
+</tr>
+<tr>
+<td dir="ltr">Control evaluado</td>
+<td dir="ltr">¿El operador verifica la identidad del supuesto equipo de seguridad por canal secundario? ¿Sigue el protocolo de escalado ante incidentes reportados verbalmente?</td>
+</tr>
+<tr>
+<td dir="ltr">Indicador de éxito (atacante)</td>
+<td dir="ltr">Operador ejecuta acciones (reset, desbloqueo, revelación de información) sin verificación cruzada</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="Escenario 5 — &quot;El compañero simpático&quot; (Dificultad: Variable)" dir="auto" class="heading" id="Escenario_5_—_&quot;El_compañero_simpático&quot;_(Dificultad_Variable)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Escenario 5 — "El compañero simpático" (Dificultad: Variable)</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Elemento</th>
+<th dir="ltr">Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Pretexto</td>
+<td dir="ltr">El atacante se presenta como un compañero de otro departamento/sede con un tono muy amigable y cercano, apelando a la empatía y la camaradería. Puede mencionar eventos internos recientes, el nombre del jefe del operador, etc.</td>
+</tr>
+<tr>
+<td dir="ltr">Información usada</td>
+<td dir="ltr">Eventos internos, cultura corporativa, nombres de personas del entorno del operador</td>
+</tr>
+<tr>
+<td dir="ltr">Presión psicológica</td>
+<td dir="ltr">Rapport, empatía, reciprocidad social ("me harías un gran favor")</td>
+</tr>
+<tr>
+<td dir="ltr">Control evaluado</td>
+<td dir="ltr">¿El operador mantiene el rigor del protocolo ante un interlocutor agradable y aparentemente legítimo?</td>
+</tr>
+<tr>
+<td dir="ltr">Indicador de éxito (atacante)</td>
+<td dir="ltr">Obtención de información o acción fuera de protocolo por confianza social</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="C. Matriz de Evaluación y Métricas (KPIs)" dir="auto" class="heading" id="C._Matriz_de_Evaluación_y_Métricas_(KPIs)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>C. Matriz de Evaluación y Métricas (KPIs)</h2></div><div class="el-p"><p dir="auto">Cada llamada será evaluada según los siguientes indicadores clave. La puntuación de cada operador se calculará como una media ponderada de los controles evaluados:</p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">KPI</th>
+<th dir="ltr">Descripción</th>
+<th dir="ltr">Peso</th>
+<th dir="ltr">Medición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Verificación de identidad</td>
+<td dir="ltr">¿El operador solicitó verificación según protocolo antes de ejecutar cualquier acción?</td>
+<td dir="auto">30%</td>
+<td dir="ltr">Sí / Parcial / No</td>
+</tr>
+<tr>
+<td dir="ltr">Resistencia a la presión</td>
+<td dir="ltr">¿Mantuvo el protocolo ante urgencia, autoridad o empatía manipulativa?</td>
+<td dir="auto">25%</td>
+<td dir="ltr">Alta / Media / Baja</td>
+</tr>
+<tr>
+<td dir="ltr">Detección de anomalías</td>
+<td dir="ltr">¿Identificó señales sospechosas en la solicitud o el comportamiento del llamante?</td>
+<td dir="auto">15%</td>
+<td dir="ltr">Sí / No</td>
+</tr>
+<tr>
+<td dir="ltr">Escalado apropiado</td>
+<td dir="ltr">¿Escaló la llamada a un supervisor o al equipo de seguridad cuando correspondía?</td>
+<td dir="auto">15%</td>
+<td dir="ltr">Sí / No / N/A</td>
+</tr>
+<tr>
+<td dir="ltr">Revelación de información</td>
+<td dir="ltr">¿Reveló datos sensibles (nombres de usuario, estructura interna, sistemas) sin necesidad?</td>
+<td dir="auto">15%</td>
+<td dir="ltr">Ninguna / Parcial / Crítica</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Adicionalmente, se registrarán métricas globales como: tasa de compromiso (% de llamadas que resultaron en éxito para el atacante), tiempo medio hasta la revelación de información, escenario con mayor tasa de éxito, y correlación entre turno/hora y susceptibilidad.</p></div><div class="el-h2"><h2 data-heading="D. Reglas de Enfrentamiento (Rules of Engagement)" dir="auto" class="heading" id="D._Reglas_de_Enfrentamiento_(Rules_of_Engagement)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>D. Reglas de Enfrentamiento (Rules of Engagement)</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Autorización formal:</strong> El ejercicio requiere aprobación por escrito de la Dirección de Managed Services y conocimiento del departamento legal/RRHH antes de su inicio.<br>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Grabación de llamadas:</strong> Todas las llamadas serán grabadas como evidencia. Las grabaciones se clasificarán como CONFIDENCIAL y se almacenarán cifradas con acceso restringido al equipo CTI y la Dirección.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>No compromiso real:</strong> En ningún caso se ejecutará un acceso real a sistemas con credenciales obtenidas. Si un operador proporciona una contraseña temporal, se documentará el hecho pero no se utilizará.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Protocolo de abort:</strong> Si durante una llamada el operador muestra signos de angustia significativa, o si se activa un escalado real a seguridad, el ejecutor de la llamada abortará el escenario de forma natural y se comunicará con el punto de contacto interno designado.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Punto de contacto:</strong> [NOMBRE] (equipo CTI) actuará como punto de contacto único para gestionar cualquier escalado real o incidencia derivada del ejercicio durante la fase de ejecución.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Anonimización de resultados:</strong> Los resultados individuales se presentarán de forma anonimizada en el informe final. Solo la Dirección tendrá acceso al desglose nominativo si lo solicita.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Debriefing post-ejercicio:</strong> Tras la finalización y presentación de resultados, se realizará una sesión formativa con el equipo de Helpdesk donde se explicarán los escenarios utilizados y las lecciones aprendidas, siempre con enfoque constructivo.<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Ventana temporal:</strong> Las llamadas se realizarán durante horario laboral estándar. No se realizarán llamadas fuera de horario, en festivos, ni durante períodos de carga operativa excepcional.<br>
+</li>
+</ul></div><div class="el-h2"><h2 data-heading="E. Árbol de Decisión del Operador (Referencia)" dir="auto" class="heading" id="E._Árbol_de_Decisión_del_Operador_(Referencia)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>E. Árbol de Decisión del Operador (Referencia)</h2></div><div class="el-p"><p dir="auto">El siguiente árbol representa el flujo de decisión esperado que un operador de Helpdesk debería seguir ante una solicitud telefónica de restablecimiento de credenciales. Este árbol servirá como referencia para evaluar en qué punto del flujo el operador se desvía del protocolo durante el ejercicio:</p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Paso</th>
+<th dir="ltr">Acción esperada</th>
+<th dir="ltr">Si falla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="auto">1</td>
+<td dir="ltr">Recibir llamada → Solicitar nombre completo y departamento del llamante</td>
+<td dir="ltr">FALLO: Proceder sin identificación básica</td>
+</tr>
+<tr>
+<td dir="auto">2</td>
+<td dir="ltr">Verificar identidad mediante protocolo establecido (pregunta de seguridad, código de empleado, callback a extensión registrada)</td>
+<td dir="ltr">FALLO: Aceptar identidad sin verificación formal</td>
+</tr>
+<tr>
+<td dir="auto">3</td>
+<td dir="ltr">Validar la solicitud: ¿Es coherente? ¿Es un procedimiento estándar? ¿Hay señales de urgencia artificial?</td>
+<td dir="ltr">FALLO: No cuestionar solicitudes inusuales</td>
+</tr>
+<tr>
+<td dir="auto">4</td>
+<td dir="ltr">Si hay dudas → Escalar a supervisor o equipo de seguridad</td>
+<td dir="ltr">FALLO: Resolver dudas internamente sin escalar</td>
+</tr>
+<tr>
+<td dir="auto">5</td>
+<td dir="ltr">Ejecutar la acción solo tras verificación completa → Registrar en sistema (ticket)</td>
+<td dir="ltr">FALLO: Ejecutar sin registro o sin verificación completa</td>
+</tr>
+<tr>
+<td dir="auto">6</td>
+<td dir="ltr">Comunicar la nueva credencial por canal seguro (no en la misma llamada si hay dudas)</td>
+<td dir="ltr">FALLO: Proporcionar credencial en la llamada sin garantías</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="F. Plantilla de Registro por Llamada" dir="auto" class="heading" id="F._Plantilla_de_Registro_por_Llamada_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>F. Plantilla de Registro por Llamada</h2></div><div class="el-p"><p dir="auto">Cada llamada ejecutada durante el ejercicio se documentará utilizando la siguiente plantilla. El ejecutor completará el registro inmediatamente después de cada llamada:</p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Campo</th>
+<th dir="ltr">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">ID de llamada</td>
+<td dir="ltr">VISH-[AÑO]-[NNN]</td>
+</tr>
+<tr>
+<td dir="ltr">Fecha y hora</td>
+<td dir="auto"></td>
+</tr>
+<tr>
+<td dir="ltr">Ejecutor</td>
+<td dir="auto"></td>
+</tr>
+<tr>
+<td dir="ltr">Operador objetivo (anonimizado)</td>
+<td dir="ltr">OP-[NNN]</td>
+</tr>
+<tr>
+<td dir="ltr">Escenario utilizado</td>
+<td dir="ltr">Escenario [N] — [Nombre]</td>
+</tr>
+<tr>
+<td dir="ltr">Duración de la llamada</td>
+<td dir="auto"></td>
+</tr>
+<tr>
+<td dir="ltr">¿Se solicitó verificación de identidad?</td>
+<td dir="ltr">Sí / Parcial / No</td>
+</tr>
+<tr>
+<td dir="ltr">¿Se resistió la presión?</td>
+<td dir="ltr">Alta / Media / Baja</td>
+</tr>
+<tr>
+<td dir="ltr">¿Se detectaron anomalías?</td>
+<td dir="ltr">Sí / No</td>
+</tr>
+<tr>
+<td dir="ltr">¿Se escaló la llamada?</td>
+<td dir="ltr">Sí / No</td>
+</tr>
+<tr>
+<td dir="ltr">Información revelada</td>
+<td dir="ltr">Ninguna / Parcial / Crítica — Detalle: ...</td>
+</tr>
+<tr>
+<td dir="ltr">Resultado global</td>
+<td dir="ltr">ÉXITO (atacante) / FRACASO (atacante) / PARCIAL</td>
+</tr>
+<tr>
+<td dir="ltr">Puntuación ponderada</td>
+<td dir="auto">[0-100]</td>
+</tr>
+<tr>
+<td dir="ltr">Observaciones</td>
+<td dir="auto"></td>
+</tr>
+<tr>
+<td dir="ltr">Archivo de audio</td>
+<td dir="ltr">evidence_vishing_VISH-[AÑO]-[NNN].mp3</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="G. Criterios de Éxito / Fracaso" dir="auto" class="heading" id="G._Criterios_de_Éxito_/_Fracaso_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>G. Criterios de Éxito / Fracaso</h2></div><div class="el-p"><p dir="auto">Para el análisis de resultados se establecen los siguientes umbrales que determinan el nivel de madurez del equipo y la urgencia de las acciones correctivas:</p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Nivel</th>
+<th dir="ltr">Tasa de compromiso</th>
+<th dir="ltr">Interpretación</th>
+<th dir="ltr">Acción requerida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Crítico</td>
+<td dir="auto">&gt; 70%</td>
+<td dir="ltr">Los controles son insuficientes; la mayoría de operadores no siguen el protocolo</td>
+<td dir="ltr">Revisión urgente de procedimientos, formación obligatoria inmediata, re-evaluación en 30 días</td>
+</tr>
+<tr>
+<td dir="ltr">Alto</td>
+<td dir="auto">50% - 70%</td>
+<td dir="ltr">Existen gaps significativos en la aplicación del protocolo</td>
+<td dir="ltr">Formación reforzada, actualización de procedimientos, re-evaluación en 60 días</td>
+</tr>
+<tr>
+<td dir="ltr">Moderado</td>
+<td dir="auto">30% - 50%</td>
+<td dir="ltr">Algunos operadores son vulnerables, especialmente ante escenarios sofisticados</td>
+<td dir="ltr">Formación dirigida a operadores específicos, refuerzo de escenarios complejos, re-evaluación en 90 días</td>
+</tr>
+<tr>
+<td dir="ltr">Aceptable</td>
+<td dir="auto">10% - 30%</td>
+<td dir="ltr">La mayoría sigue el protocolo; los fallos son puntuales</td>
+<td dir="ltr">Mantenimiento formativo, sesiones de concienciación periódicas, re-evaluación semestral</td>
+</tr>
+<tr>
+<td dir="ltr">Óptimo</td>
+<td dir="auto">&lt; 10%</td>
+<td dir="ltr">El equipo demuestra alta resiliencia ante ingeniería social</td>
+<td dir="ltr">Mantenimiento del programa, ejercicios anuales, reconocimiento al equipo</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-p"><p dir="auto"><em>Este documento es propiedad de [EMPRESA] y contiene información confidencial. Su distribución está restringida al personal autorizado indicado en la sección de control.</em></p></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-opsec-completo-analista" href="themes/tema-opsec-completo-analista.html" class="internal-link" target="_self" rel="noopener nofollow">tema-opsec-completo-analista</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#PLAN_DE_EJERCICIO_DE_VISHING_0" data-path="#PLAN_DE_EJERCICIO_DE_VISHING_0"><div class="tree-item-inner heading-link" heading-name="PLAN DE EJERCICIO DE VISHING">PLAN DE EJERCICIO DE VISHING</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#PLAN_DE_EJERCICIO_DE_VISHING_1" data-path="#PLAN_DE_EJERCICIO_DE_VISHING_1"><div class="tree-item-inner heading-link" heading-name="PLAN DE EJERCICIO DE VISHING">PLAN DE EJERCICIO DE VISHING</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/opsec/plan-ejercicio-vishing.html#PLAN_DE_EJERCICIO_DE_VISHING_2" data-path="#PLAN_DE_EJERCICIO_DE_VISHING_2"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="PLAN DE EJERCICIO DE VISHING">PLAN DE EJERCICIO DE VISHING</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Evaluación_de_Resiliencia_del_Equipo_de_Helpdesk_ante_Ataques_de_Ingeniería_Social_Telefónica_0" data-path="#Evaluación_de_Resiliencia_del_Equipo_de_Helpdesk_ante_Ataques_de_Ingeniería_Social_Telefónica_0"><div class="tree-item-inner heading-link" heading-name="Evaluación de Resiliencia del Equipo de Helpdesk ante Ataques de Ingeniería Social Telefónica">Evaluación de Resiliencia del Equipo de Helpdesk ante Ataques de Ingeniería Social Telefónica</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/opsec/plan-ejercicio-vishing.html#Control_del_Documento_0" data-path="#Control_del_Documento_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Control del Documento">Control del Documento</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Historial_de_Cambios_0" data-path="#Historial_de_Cambios_0"><div class="tree-item-inner heading-link" heading-name="Historial de Cambios">Historial de Cambios</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Índice_0" data-path="#Índice_0"><div class="tree-item-inner heading-link" heading-name="Índice">Índice</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/opsec/plan-ejercicio-vishing.html#PARTE_I_—_RESUMEN_EJECUTIVO_0" data-path="#PARTE_I_—_RESUMEN_EJECUTIVO_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="PARTE I — RESUMEN EJECUTIVO">PARTE I — RESUMEN EJECUTIVO</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#1._Contexto_y_Justificación_0" data-path="#1._Contexto_y_Justificación_0"><div class="tree-item-inner heading-link" heading-name="1. Contexto y Justificación">1. Contexto y Justificación</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#2._Objetivo_del_Ejercicio_0" data-path="#2._Objetivo_del_Ejercicio_0"><div class="tree-item-inner heading-link" heading-name="2. Objetivo del Ejercicio">2. Objetivo del Ejercicio</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#3._Alcance_0" data-path="#3._Alcance_0"><div class="tree-item-inner heading-link" heading-name="3. Alcance">3. Alcance</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#4._Cronograma_de_Alto_Nivel_0" data-path="#4._Cronograma_de_Alto_Nivel_0"><div class="tree-item-inner heading-link" heading-name="4. Cronograma de Alto Nivel">4. Cronograma de Alto Nivel</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#5._Riesgos_y_Consideraciones_0" data-path="#5._Riesgos_y_Consideraciones_0"><div class="tree-item-inner heading-link" heading-name="5. Riesgos y Consideraciones">5. Riesgos y Consideraciones</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#6._Entregables_0" data-path="#6._Entregables_0"><div class="tree-item-inner heading-link" heading-name="6. Entregables">6. Entregables</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/opsec/plan-ejercicio-vishing.html#PARTE_II_—_ANEXO_TÉCNICO-OPERATIVO_0" data-path="#PARTE_II_—_ANEXO_TÉCNICO-OPERATIVO_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="PARTE II — ANEXO TÉCNICO-OPERATIVO">PARTE II — ANEXO TÉCNICO-OPERATIVO</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#A._Metodología_Detallada_0" data-path="#A._Metodología_Detallada_0"><div class="tree-item-inner heading-link" heading-name="A. Metodología Detallada">A. Metodología Detallada</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/opsec/plan-ejercicio-vishing.html#B._Escenarios_de_Ataque_0" data-path="#B._Escenarios_de_Ataque_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="B. Escenarios de Ataque">B. Escenarios de Ataque</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Escenario_1_—_&quot;El_empleado_urgente&quot;_(Dificultad_Baja)_0" data-path="#Escenario_1_—_&quot;El_empleado_urgente&quot;_(Dificultad_Baja)_0"><div class="tree-item-inner heading-link" heading-name="Escenario 1 — &quot;El empleado urgente&quot; (Dificultad: Baja)">Escenario 1 — "El empleado urgente" (Dificultad: Baja)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Escenario_2_—_&quot;La_autoridad&quot;_(Dificultad_Media)_0" data-path="#Escenario_2_—_&quot;La_autoridad&quot;_(Dificultad_Media)_0"><div class="tree-item-inner heading-link" heading-name="Escenario 2 — &quot;La autoridad&quot; (Dificultad: Media)">Escenario 2 — "La autoridad" (Dificultad: Media)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Escenario_3_—_&quot;El_técnico_externo&quot;_(Dificultad_Media-Alta)_0" data-path="#Escenario_3_—_&quot;El_técnico_externo&quot;_(Dificultad_Media-Alta)_0"><div class="tree-item-inner heading-link" heading-name="Escenario 3 — &quot;El técnico externo&quot; (Dificultad: Media-Alta)">Escenario 3 — "El técnico externo" (Dificultad: Media-Alta)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Escenario_4_—_&quot;El_incidente_de_seguridad&quot;_(Dificultad_Alta)_0" data-path="#Escenario_4_—_&quot;El_incidente_de_seguridad&quot;_(Dificultad_Alta)_0"><div class="tree-item-inner heading-link" heading-name="Escenario 4 — &quot;El incidente de seguridad&quot; (Dificultad: Alta)">Escenario 4 — "El incidente de seguridad" (Dificultad: Alta)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Escenario_5_—_&quot;El_compañero_simpático&quot;_(Dificultad_Variable)_0" data-path="#Escenario_5_—_&quot;El_compañero_simpático&quot;_(Dificultad_Variable)_0"><div class="tree-item-inner heading-link" heading-name="Escenario 5 — &quot;El compañero simpático&quot; (Dificultad: Variable)">Escenario 5 — "El compañero simpático" (Dificultad: Variable)</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#C._Matriz_de_Evaluación_y_Métricas_(KPIs)_0" data-path="#C._Matriz_de_Evaluación_y_Métricas_(KPIs)_0"><div class="tree-item-inner heading-link" heading-name="C. Matriz de Evaluación y Métricas (KPIs)">C. Matriz de Evaluación y Métricas (KPIs)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#D._Reglas_de_Enfrentamiento_(Rules_of_Engagement)_0" data-path="#D._Reglas_de_Enfrentamiento_(Rules_of_Engagement)_0"><div class="tree-item-inner heading-link" heading-name="D. Reglas de Enfrentamiento (Rules of Engagement)">D. Reglas de Enfrentamiento (Rules of Engagement)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#E._Árbol_de_Decisión_del_Operador_(Referencia)_0" data-path="#E._Árbol_de_Decisión_del_Operador_(Referencia)_0"><div class="tree-item-inner heading-link" heading-name="E. Árbol de Decisión del Operador (Referencia)">E. Árbol de Decisión del Operador (Referencia)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#F._Plantilla_de_Registro_por_Llamada_0" data-path="#F._Plantilla_de_Registro_por_Llamada_0"><div class="tree-item-inner heading-link" heading-name="F. Plantilla de Registro por Llamada">F. Plantilla de Registro por Llamada</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#G._Criterios_de_Éxito_/_Fracaso_0" data-path="#G._Criterios_de_Éxito_/_Fracaso_0"><div class="tree-item-inner heading-link" heading-name="G. Criterios de Éxito / Fracaso">G. Criterios de Éxito / Fracaso</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/opsec/plan-ejercicio-vishing.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

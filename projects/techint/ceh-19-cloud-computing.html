@@ -1,0 +1,452 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>19 Cloud Computing</title>
+<base href="../..">
+<meta name="pathname" content="projects/techint/ceh-19-cloud-computing.html">
+<meta name="description" content="CTI-Juniors - 19 Cloud Computing">
+<meta property="og:title" content="19 Cloud Computing">
+<meta property="og:description" content="CTI-Juniors - 19 Cloud Computing">
+<meta property="og:type" content="website">
+<meta property="og:url" content="projects/techint/ceh-19-cloud-computing.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"19 Cloud Computing"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"Inbox import"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/techint
+  <span class="token punctuation">-</span> topic/osint
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="19_Cloud_Computing_0">19 Cloud Computing</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="19 Cloud Computing" dir="auto" class="heading" id="19_Cloud_Computing_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>19 Cloud Computing</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Nota importada desde Inbox durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="19 Cloud Computing" dir="auto" class="heading" id="19_Cloud_Computing_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>19 Cloud Computing</h1></div><div class="el-h3"><h3 data-heading="**1. Resumen Ejecutivo**" dir="auto" class="heading" id="**1._Resumen_Ejecutivo**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>1. Resumen Ejecutivo</strong></h3></div><div class="el-p"><p dir="auto">El siguiente documento ofrece un análisis exhaustivo de la computación en la nube, una tecnología emergente que provee servicios informáticos a través de internet. Se exploran sus beneficios, como la reducción de costos y la habilitación de una fuerza de trabajo distribuida, así como los riesgos y amenazas inherentes que las organizaciones deben gestionar. Este resumen aborda los conceptos fundamentales de la nube, incluyendo sus modelos de servicio y despliegue; detalla las principales amenazas y vulnerabilidades, como las brechas de datos y los ataques a las APIs; describe las técnicas de hacking utilizadas por los atacantes; y finalmente, presenta un conjunto de contramedidas y herramientas para proteger la infraestructura en la nube, garantizando su seguridad y resiliencia.</p></div><div class="el-h3"><h3 data-heading="**2. Conceptos de Computación en la Nube**" dir="auto" class="heading" id="**2._Conceptos_de_Computación_en_la_Nube**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>2. Conceptos de Computación en la Nube</strong></h3></div><div class="el-p"><p dir="auto">La computación en la nube es un modelo que permite la entrega bajo demanda de capacidades de TI, donde la infraestructura y las aplicaciones se proporcionan a los suscriptores como un servicio medido a través de una red.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Características Clave</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Autoservicio bajo demanda:</strong> Permite a los usuarios aprovisionar recursos como capacidad de cómputo y almacenamiento sin interacción humana con el proveedor.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Amplio acceso a la red:</strong> Los recursos están disponibles a través de la red y se acceden mediante mecanismos estándar desde diversas plataformas (laptops, móviles, etc.).<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Agrupación de recursos (Resource Pooling):</strong> El proveedor agrupa sus recursos computacionales para servir a múltiples clientes en un entorno multi-inquilino (multi-tenant).<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Rápida elasticidad:</strong> Las capacidades pueden ser aprovisionadas y liberadas elásticamente, en algunos casos automáticamente, para escalar rápidamente según la demanda.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Servicio medido:</strong> Los sistemas en la nube controlan y optimizan automáticamente el uso de recursos mediante una capacidad de medición, basándose en un modelo de "pago por uso".<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Virtualización:</strong> La tecnología de virtualización es un pilar fundamental que permite la rápida escalabilidad de los recursos.<br>
+</li>
+</ul>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Modelos de Servicio</strong>
+<ul class="has-list-bullet">
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Infraestructura como Servicio (IaaS):</strong> Proporciona recursos informáticos fundamentales bajo demanda, como cómputo, almacenamiento y redes. El suscriptor gestiona los sistemas operativos y las aplicaciones. Ejemplos incluyen Amazon EC2 y Microsoft OneDrive.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Plataforma como Servicio (PaaS):</strong> Ofrece herramientas de desarrollo, gestión de configuración y plataformas de despliegue para que los suscriptores creen aplicaciones personalizadas. El proveedor gestiona la infraestructura subyacente. Ejemplos son Google App Engine y Microsoft Azure.<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>Software como Servicio (SaaS):</strong> Proporciona software de aplicación a los suscriptores bajo demanda a través de internet. El proveedor gestiona toda la pila tecnológica. Ejemplos incluyen Google Docs y Salesforce CRM.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>Otros modelos "como servicio":</strong> El documento también describe modelos especializados como Identidad (IDaaS) , Seguridad (SECaaS) , Contenedores (CaaS) , Funciones (FaaS) y "Cualquier cosa" (XaaS).<br>
+</li>
+</ul>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Modelos de Implementación</strong>
+<ul class="has-list-bullet">
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>Nube Pública:</strong> La infraestructura está disponible para el público general y es propiedad de un proveedor de servicios en la nube.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Nube Privada:</strong> La infraestructura es operada exclusivamente para una sola organización, ya sea de forma interna o por un tercero.<br>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><strong>Nube Comunitaria:</strong> La infraestructura es compartida por varias organizaciones de una comunidad específica con preocupaciones comunes (ej. seguridad, cumplimiento).<br>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span><strong>Nube Híbrida:</strong> Es una composición de dos o más modelos de nube (privada, comunitaria o pública) que permanecen como entidades únicas pero están unidas.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**3. Técnicas de Hacking en la Nube**" dir="auto" class="heading" id="**3._Técnicas_de_Hacking_en_la_Nube**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>3. Técnicas de Hacking en la Nube</strong></h3></div><div class="el-p"><p dir="auto">Los atacantes explotan vulnerabilidades en las tecnologías de la nube para realizar ataques de alto perfil contra sistemas de almacenamiento, comprometiendo datos corporativos y de clientes.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Service Hijacking (Secuestro de Servicio)</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Usando Ingeniería Social:</strong> Un atacante utiliza técnicas no técnicas como el phishing para engañar al personal de TI o a los usuarios para que revelen sus contraseñas o credenciales de acceso a los servicios en la nube.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Usando Network Sniffing:</strong> Implica la intercepción y monitorización del tráfico de red entre dos nodos de la nube. Los atacantes utilizan sniffers de paquetes para capturar datos sensibles como contraseñas y cookies de sesión si no están cifrados.<br>
+</li>
+</ul>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Ataques Side-Channel o Cross-guest VM Breaches</strong>
+<ul class="has-list-bullet">
+<li data-line="8" dir="auto"><span class="list-bullet"></span>El atacante compromete la nube colocando una máquina virtual (VM) maliciosa cerca de una VM objetivo en el mismo host físico. A través de este co-residente, el atacante lanza ataques de canal lateral (como análisis de tiempo, remanencia de datos, criptoanálisis acústico) para extraer claves criptográficas y otras credenciales de la víctima.<br>
+</li>
+</ul>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Wrapping Attack</strong>
+<ul class="has-list-bullet">
+<li data-line="12" dir="auto"><span class="list-bullet"></span>Este ataque se realiza durante la traducción del mensaje SOAP en la capa TLS, donde los atacantes duplican el cuerpo del mensaje y lo envían al servidor como un usuario legítimo. El adversario puede interceptar y modificar el mensaje, inyectando un encabezado malicioso para interrumpir el funcionamiento normal de los servidores en la nube.<br>
+</li>
+</ul>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Man-in-the-Cloud (MITC) Attack</strong>
+<ul class="has-list-bullet">
+<li data-line="16" dir="auto"><span class="list-bullet"></span>Es una forma avanzada de ataque Man-in-the-Middle (MITM). El atacante engaña a la víctima para que instale un código malicioso que coloca el token de sincronización del atacante en la unidad de la víctima (ej. Dropbox, Google Drive). El atacante roba este token para obtener acceso a los archivos de la víctima y puede restaurar el token original para que el ataque permane-zca sin ser detectado.<br>
+</li>
+</ul>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cloud Hopper Attack</strong>
+<ul class="has-list-bullet">
+<li data-line="20" dir="auto"><span class="list-bullet"></span>Estos ataques se dirigen a los proveedores de servicios gestionados (MSPs) y a sus clientes. Una vez que el ataque tiene éxito, los atacantes obtienen acceso remoto a la propiedad intelectual y a los datos críticos de los clientes globales del MSP. Utilizan spear-phishing y malware para comprometer las cuentas de los MSPs.<br>
+</li>
+</ul>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cryptojacking en la Nube</strong>
+<ul class="has-list-bullet">
+<li data-line="24" dir="auto"><span class="list-bullet"></span>Consiste en el uso no autorizado de la computadora de una víctima para minar sigilosamente monedas digitales. Los atacantes aprovechan vectores como configuraciones erróneas de la nube, sitios web comprometidos y vulnerabilidades del lado del cliente o del servidor para ejecutar scripts de minería.<br>
+</li>
+</ul>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cloudborne Attack</strong>
+<ul class="has-list-bullet">
+<li data-line="28" dir="auto"><span class="list-bullet"></span>Es una vulnerabilidad que reside en un servidor bare-metal que permite a los atacantes implantar un backdoor malicioso en su firmware. Este backdoor puede persistir incluso si el servidor se reasigna a un nuevo cliente, permitiendo a los atacantes acceder al hardware, eludir los mecanismos de seguridad y monitorear las actividades del nuevo cliente.<br>
+</li>
+</ul>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Ataque al Instance Metadata Service (IMDS)</strong>
+<ul class="has-list-bullet">
+<li data-line="32" dir="auto"><span class="list-bullet"></span>Los atacantes explotan una vulnerabilidad de día cero o un proxy inverso mal implementado en el servidor de aplicaciones objetivo para comprometer la instancia de la nube y acceder a su metadata, que incluye credenciales y roles. Con esta información, pueden acceder a otros recursos ubicados en el almacenamiento en la nube.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**4. Herramientas de Hacking en la Nube**" dir="auto" class="heading" id="**4._Herramientas_de_Hacking_en_la_Nube**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>4. Herramientas de Hacking en la Nube</strong></h3></div><div class="el-p"><p dir="auto">El documento menciona varias categorías de herramientas utilizadas para identificar y explotar vulnerabilidades en entornos de nube.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Escáneres de Vulnerabilidades de Contenedores</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Trivy:</strong> Herramienta automatizada para realizar escaneos de vulnerabilidades en imágenes de contenedores, detectando vulnerabilidades en paquetes de SO y dependencias de aplicaciones.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Clair y Dadga:</strong> Otras herramientas mencionadas para escanear y identificar vulnerabilidades en los contenedores.<br>
+</li>
+</ul>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Escáneres de Vulnerabilidades de Kubernetes</strong>
+<ul class="has-list-bullet">
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Sysdig:</strong> Identifica vulnerabilidades de Kubernetes mediante la integración con CI/CD, registros de imágenes y controladores de admisión de Kubernetes.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>kube-hunter, Kube-Scan, Kubesec:</strong> Herramientas adicionales para encontrar errores de configuración y vulnerabilidades en clústeres de Kubernetes.<br>
+</li>
+</ul>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Herramientas de Enumeración de S3 Buckets</strong>
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>OWASP Amass, Robtex:</strong> Se utilizan para encontrar subdominios relacionados con un bucket objetivo.<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Burp Suite (Intruder):</strong> Puede ser utilizado para realizar ataques de fuerza bruta y adivinar la URL correcta de un bucket.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Buscadores (Bing, Google):</strong> Se usan con operadores de búsqueda avanzada (ej. <code>inurl: s3.amazonaws.com</code>) para encontrar URLs de buckets.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**5. Contramedidas de Hacking en la Nube**" dir="auto" class="heading" id="**5._Contramedidas_de_Hacking_en_la_Nube**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>5. Contramedidas de Hacking en la Nube</strong></h3></div><div class="el-p"><p dir="auto">Para mitigar los riesgos asociados a la computación en la nube, es fundamental implementar una estrategia de defensa en profundidad.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa General contra el Hacking en la Nube</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Cifrado de Datos:</strong> Cifrar los datos tanto en reposo como en tránsito para proteger su integridad y confidencialidad.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Gestión de Acceso:</strong> Implementar autenticación multifactor (MFA) robusta y seguir el principio de mínimo privilegio.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Políticas de Seguridad:</strong> Establecer y hacer cumplir políticas de seguridad estrictas, clasificando los datos según su sensibilidad.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Auditoría y Monitoreo:</strong> Realizar auditorías y monitoreo regulares de las cuentas privilegiadas y el tráfico de red para detectar actividades maliciosas.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Seguridad de Red:</strong> Desplegar firewalls perimetrales, micro-segmentación y brokers de seguridad de acceso a la nube (CASBs) para restringir el acceso y filtrar el tráfico.<br>
+</li>
+</ul>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa contra Service Hijacking</strong>
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span>No compartir credenciales entre usuarios y servicios.<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span>Implementar autenticación de dos factores siempre que sea posible.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span>Capacitar al personal para que reconozca los ataques de ingeniería social.<br>
+</li>
+</ul>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa contra Network Sniffing</strong>
+<ul class="has-list-bullet">
+<li data-line="22" dir="auto"><span class="list-bullet"></span>Cifrar los datos sensibles que se transmiten por la red.<br>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span>Asegurarse de que todo el tráfico web que contiene credenciales esté cifrado con SSL/TLS.<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span>Detectar controladores de interfaz de red (NICs) que se ejecutan en modo promiscuo.<br>
+</li>
+</ul>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa contra Ataques Side-Channel</strong>
+<ul class="has-list-bullet">
+<li data-line="30" dir="auto"><span class="list-bullet"></span>Implementar un firewall virtual en el backend del servidor en la nube.<br>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span>Utilizar cifrado y descifrado aleatorio (ej. RSA, 3DES, AES).<br>
+</li>
+<li data-line="34" dir="auto"><span class="list-bullet"></span>Bloquear las imágenes del sistema operativo y las instancias de aplicación para evitar que los vectores comprometan el acceso.<br>
+</li>
+</ul>
+</li>
+<li data-line="36" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Defensa contra Wrapping Attack</strong>
+<ul class="has-list-bullet">
+<li data-line="38" dir="auto"><span class="list-bullet"></span>Utilizar la validación de esquemas XML para detectar mensajes SOAP malformados.<br>
+</li>
+<li data-line="40" dir="auto"><span class="list-bullet"></span>Aplicar cifrado autenticado en la especificación de cifrado XML.<br>
+</li>
+<li data-line="42" dir="auto"><span class="list-bullet"></span>Asegurarse de que los usuarios especifiquen el cuerpo y los encabezados del SOAP implementando la política <code>WS-SecurityPolicy "SignedParts"</code>.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**6. Técnicas de Detección de Hacking en la Nube**" dir="auto" class="heading" id="**6._Técnicas_de_Detección_de_Hacking_en_la_Nube**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>6. Técnicas de Detección de Hacking en la Nube</strong></h3></div><div class="el-p"><p dir="auto">La detección proactiva es clave para identificar y responder a las amenazas antes de que causen un daño significativo.</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Análisis de Logs y Monitoreo Continuo</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span>El monitoreo regular de los logs de seguridad y operacionales es fundamental. La pérdida o falta de sincronización de logs es una amenaza grave, ya que impide analizar actividades maliciosas. La monitorización ayuda a detectar cambios no autorizados, tráfico sospechoso y comportamientos anómalos de los usuarios.<br>
+</li>
+</ul>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Uso de Sistemas IDS/IPS</strong>
+<ul class="has-list-bullet">
+<li data-line="6" dir="auto"><span class="list-bullet"></span>El despliegue de sistemas de detección y prevención de intrusiones (IDS/IPS) es una contramedida eficaz para mitigar ataques conocidos a nivel de VM y para detectar sondeos o escaneos maliciosos en la red.<br>
+</li>
+</ul>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Análisis del Tráfico de Red</strong>
+<ul class="has-list-bullet">
+<li data-line="10" dir="auto"><span class="list-bullet"></span>La implementación de un monitoreo y análisis de red riguroso permite identificar anomalías, como las causadas por la modificación del tráfico o la comunicación con C&amp;C de botnets. Es crucial para detectar APIs inseguras y comunicaciones no cifradas.<br>
+</li>
+</ul>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Escaneo de Vulnerabilidades y Auditorías de Configuración</strong>
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span>Realizar escaneos de vulnerabilidades y auditorías de configuración de manera periódica ayuda a identificar debilidades en la infraestructura compartida, como componentes de SO sin parches o configuraciones inseguras, antes de que sean explotadas.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="**7. Conclusión**" dir="auto" class="heading" id="**7._Conclusión**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>7. Conclusión</strong></h3></div><div class="el-p"><p dir="auto">La computación en la nube representa una transformación fundamental en la provisión de servicios de TI, ofreciendo una agilidad y eficiencia sin precedentes. Sin embargo, esta adopción masiva introduce un panorama de amenazas complejo, desde brechas de datos y secuestro de servicios hasta ataques sofisticados como los de canal lateral y Cloudborne. Para las organizaciones, es imperativo comprender a fondo estos riesgos, que abarcan vulnerabilidades en contenedores, configuraciones erróneas en Kubernetes y vectores de ataque específicos. La aplicación rigurosa de contramedidas como el cifrado de extremo a extremo, la autenticación multifactor, el escaneo continuo de vulnerabilidades y las técnicas de detección proactiva no es opcional, sino un requisito indispensable para asegurar la infraestructura en la nube y proteger los activos de información críticos en este nuevo paradigma digital.</p></div><div class="el-h3"><h3 data-heading="**Guía de Estudio: Seguridad en Cloud Computing**" dir="auto" class="heading" id="**Guía_de_Estudio_Seguridad_en_Cloud_Computing**_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Guía de Estudio: Seguridad en Cloud Computing</strong></h3></div><div class="el-p"><p dir="auto"><strong>Introducción</strong></p></div><div class="el-p"><p dir="auto">Esta guía de estudio proporciona un análisis estructurado y completo de los principios fundamentales de la seguridad en el entorno de Cloud Computing. Su propósito es servir como un recurso educativo para estudiantes y profesionales que deseen comprender, evaluar y mitigar las amenazas y vulnerabilidades inherentes a las infraestructuras en la nube. Se cubrirán los modelos de servicio y despliegue, las amenazas más comunes, las contramedidas efectivas y las mejores prácticas para garantizar la confidencialidad, integridad y disponibilidad de los datos y aplicaciones en la nube.</p></div><div class="el-p"><p dir="auto"><strong>I. Resumen de Conceptos Fundamentales</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Cloud Computing (Computación en la Nube):</strong> Es un modelo que permite el acceso bajo demanda a través de la red a un conjunto compartido de recursos computacionales configurables (por ejemplo, redes, servidores, almacenamiento, aplicaciones y servicios), que pueden ser rápidamente aprovisionados y liberados con un mínimo esfuerzo de gestión o interacción con el proveedor de servicios.<br>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Modelos de Servicio:</strong>
+<ul class="has-list-bullet">
+<li data-line="4" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Infraestructura como Servicio (IaaS):</strong> Proporciona recursos de computación virtualizados a través de internet. El cliente gestiona el sistema operativo, las aplicaciones y los datos, mientras que el proveedor gestiona la infraestructura subyacente (servidores, redes, almacenamiento).
+<ul class="has-list-bullet">
+<li data-line="6" dir="auto"><span class="list-bullet"></span><em>Ejemplos:</em> Amazon Web Services (AWS) EC2, Microsoft Azure Virtual Machines.<br>
+</li>
+</ul>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Plataforma como Servicio (PaaS):</strong> Ofrece un entorno de desarrollo y despliegue en la nube. El proveedor gestiona la infraestructura y el sistema operativo, permitiendo a los desarrolladores centrarse en la creación de aplicaciones.
+<ul class="has-list-bullet">
+<li data-line="10" dir="auto"><span class="list-bullet"></span><em>Ejemplos:</em> Google App Engine, Heroku.<br>
+</li>
+</ul>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Software como Servicio (SaaS):</strong> Proporciona software listo para usar, accesible a través de un navegador web. El proveedor gestiona toda la pila tecnológica, desde la infraestructura hasta la aplicación.
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span><em>Ejemplos:</em> Salesforce, Google Workspace, Microsoft 365.<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Modelos de Despliegue:</strong>
+<ul class="has-list-bullet">
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Nube Pública:</strong> La infraestructura es propiedad de un proveedor de servicios en la nube y se comparte entre múltiples organizaciones (multi-tenancy).<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>Nube Privada:</strong> La infraestructura es de uso exclusivo para una sola organización. Puede ser gestionada internamente o por un tercero y estar alojada en las instalaciones o fuera de ellas.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>Nube Híbrida:</strong> Combina nubes públicas y privadas, permitiendo que los datos y las aplicaciones se muevan entre ellas. Ofrece mayor flexibilidad y opciones de despliegue.<br>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>Nube Comunitaria:</strong> La infraestructura es compartida por varias organizaciones con intereses comunes (por ejemplo, seguridad, cumplimiento normativo).<br>
+</li>
+</ul>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Modelo de Responsabilidad Compartida:</strong> Un principio fundamental en la seguridad de la nube que delinea las obligaciones de seguridad del proveedor de la nube y del cliente.
+<ul class="has-list-bullet">
+<li data-line="28" dir="auto"><span class="list-bullet"></span><em>El proveedor</em> es responsable de la "seguridad <strong>de</strong> la nube" (infraestructura física, redes, hipervisor).<br>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><em>El cliente</em> es responsable de la "seguridad <strong>en</strong> la nube" (datos, configuración de acceso, gestión de identidades, seguridad de las aplicaciones).<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-p"><p dir="auto"><strong>II. Técnicas / Métodos / Procesos Clave</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Gestión de Identidad y Acceso (IAM):</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Propósito:</strong> Asegurar que solo los usuarios y servicios autorizados tengan acceso a los recursos apropiados.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Funcionamiento:</strong> Se basa en la autenticación (verificar la identidad) y la autorización (conceder permisos). Incluye la creación de roles, políticas de acceso y la aplicación del <strong>Principio de Mínimo Privilegio</strong>, que dicta que a un usuario solo se le deben otorgar los permisos necesarios para realizar sus tareas.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Variantes:</strong> Autenticación Multifactor (MFA), Single Sign-On (SSO).<br>
+</li>
+</ul>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cifrado de Datos:</strong>
+<ul class="has-list-bullet">
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Propósito:</strong> Proteger la confidencialidad de los datos haciéndolos ilegibles sin la clave de descifrado correcta.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Funcionamiento:</strong> Se aplica tanto a los <strong>datos en reposo</strong> (almacenados en discos o bases de datos) como a los <strong>datos en tránsito</strong> (mientras se mueven a través de la red). Se utilizan algoritmos de cifrado robustos como AES-256.<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>Proceso Clave:</strong> La gestión segura de las claves de cifrado es crucial. Servicios como AWS Key Management Service (KMS) o Azure Key Vault ayudan a crear y controlar las claves.<br>
+</li>
+</ul>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Seguridad de la Red en la Nube:</strong>
+<ul class="has-list-bullet">
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Propósito:</strong> Aislar y proteger los recursos de la red contra accesos no autorizados y ataques.<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Técnicas:</strong>
+<ul class="has-list-bullet">
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>Virtual Private Cloud (VPC) / Virtual Network (VNet):</strong> Crean una sección lógicamente aislada de la nube pública donde se pueden lanzar recursos en una red virtual definida.<br>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>Grupos de Seguridad y Listas de Control de Acceso (ACLs):</strong> Actúan como firewalls virtuales para controlar el tráfico entrante y saliente a nivel de instancia y de subred.<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>Segmentación de Red:</strong> Dividir la red en subredes para limitar la propagación de ataques en caso de una brecha.<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-p"><p dir="auto"><strong>III. Herramientas / Recursos / Ejemplos Notables</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Cloud Access Security Broker (CASB):</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Descripción:</strong> Puntos de control de políticas de seguridad que se sitúan entre los consumidores de servicios en la nube y los proveedores de servicios. Ofrecen visibilidad, cumplimiento, seguridad de datos y protección contra amenazas.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><em>Ejemplos:</em> Netskope, McAfee MVISION Cloud, Microsoft Defender for Cloud Apps.<br>
+</li>
+</ul>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Security Information and Event Management (SIEM):</strong>
+<ul class="has-list-bullet">
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Descripción:</strong> Herramientas que recopilan y analizan datos de registro de múltiples fuentes para detectar, alertar e investigar actividades sospechosas y brechas de seguridad en tiempo real.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><em>Ejemplos:</em> Splunk, IBM QRadar, Azure Sentinel.<br>
+</li>
+</ul>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Servicios de Seguridad Nativos de los Proveedores:</strong>
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>AWS:</strong> <strong>AWS Shield</strong> (protección DDoS), <strong>AWS WAF</strong> (Web Application Firewall), <strong>Amazon GuardDuty</strong> (detección de amenazas), <strong>AWS Identity and Access Management (IAM)</strong>.<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Microsoft Azure:</strong> <strong>Azure DDoS Protection</strong>, <strong>Azure Web Application Firewall</strong>, <strong>Microsoft Defender for Cloud</strong>, <strong>Azure Active Directory (Azure AD)</strong>.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Google Cloud:</strong> <strong>Cloud Armor</strong> (protección DDoS y WAF), <strong>Security Command Center</strong> (gestión de seguridad y riesgos), <strong>Cloud Identity and Access Management (IAM)</strong>.<br>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-p"><p dir="auto"><strong>IV. Contramedidas / Soluciones / Buenas Prácticas</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Mitigación de Fugas de Datos (Data Breaches):</strong>
+<ul class="has-list-bullet">
+<li data-line="2" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Solución:</strong> Implementar una estrategia de defensa en profundidad.
+<ul class="has-list-bullet">
+<li data-line="4" dir="auto"><span class="list-bullet"></span>Cifrar todos los datos sensibles, tanto en reposo como en tránsito.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>Utilizar IAM con políticas de mínimo privilegio y MFA obligatoria.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span>Configurar correctamente los permisos de almacenamiento (ej. buckets de S3) para evitar la exposición pública accidental.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span>Realizar auditorías y monitoreo continuo de acceso a datos.<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Protección contra APIs e Interfaces Inseguras:</strong>
+<ul class="has-list-bullet">
+<li data-line="14" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Solución:</strong> Asegurar el ciclo de vida de las APIs.
+<ul class="has-list-bullet">
+<li data-line="16" dir="auto"><span class="list-bullet"></span>Implementar autenticación y autorización robustas para todas las llamadas a la API.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span>Utilizar puertas de enlace de API (API Gateways) para gestionar y proteger el acceso.<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span>Validar y sanear todas las entradas para prevenir ataques de inyección.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span>Limitar la tasa de peticiones (rate limiting) para prevenir abusos y ataques de denegación de servicio.<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Prevención del Secuestro de Cuentas (Account Hijacking):</strong>
+<ul class="has-list-bullet">
+<li data-line="26" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Solución:</strong> Fortalecer los controles de autenticación y monitorear la actividad de las cuentas.
+<ul class="has-list-bullet">
+<li data-line="28" dir="auto"><span class="list-bullet"></span>Exigir el uso de contraseñas complejas y rotarlas periódicamente.<br>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span>Implementar <strong>Autenticación Multifactor (MFA)</strong> en todas las cuentas, especialmente en las de administrador.<br>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span>Monitorear los registros de inicio de sesión en busca de actividades anómalas (ej. accesos desde ubicaciones geográficas inusuales).<br>
+</li>
+<li data-line="34" dir="auto"><span class="list-bullet"></span>Educar a los usuarios sobre los riesgos del phishing y la ingeniería social.<br>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></div><div class="el-p"><p dir="auto"><strong>V. Resumen del Módulo</strong></p></div><div class="el-p"><p dir="auto">La seguridad en Cloud Computing es una responsabilidad compartida que exige una comprensión clara de los modelos de servicio, las amenazas inherentes y las herramientas disponibles. Una estrategia de seguridad eficaz se basa en la implementación de controles robustos de gestión de identidad y acceso, el cifrado sistemático de datos, la configuración segura de la red y el monitoreo continuo. Al adoptar buenas prácticas y utilizar las herramientas adecuadas, las organizaciones pueden aprovechar los beneficios de la nube mientras gestionan proactivamente los riesgos de seguridad.</p></div><div class="el-p"><p dir="auto"><strong>Cuestionario de Preguntas Cortas</strong></p></div><div class="el-p"><p dir="auto"><em>Responde cada pregunta en 2-3 oraciones.</em></p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">¿Qué es el modelo de responsabilidad compartida en Cloud Computing?</li>
+<li data-line="2" dir="auto">Diferencia entre IaaS, PaaS y SaaS desde la perspectiva de la gestión de seguridad del cliente.</li>
+<li data-line="4" dir="auto">¿Cuál es el propósito principal de un Grupo de Seguridad en un entorno de nube como AWS?</li>
+<li data-line="6" dir="auto">¿Por qué es crucial el cifrado de datos en tránsito en la nube?</li>
+<li data-line="8" dir="auto">¿Qué es el "Principio de Mínimo Privilegio" y por qué es importante para la seguridad en la nube?</li>
+<li data-line="10" dir="auto">Describe la función de un Cloud Access Security Broker (CASB).</li>
+<li data-line="12" dir="auto">¿Cómo ayuda la Autenticación Multifactor (MFA) a prevenir el secuestro de cuentas?</li>
+<li data-line="14" dir="auto">Menciona dos amenazas comunes asociadas a las APIs en la nube.</li>
+<li data-line="16" dir="auto">¿Qué es una Virtual Private Cloud (VPC) y qué beneficio de seguridad proporciona?</li>
+<li data-line="18" dir="auto">¿Por qué la mala configuración de los servicios de almacenamiento en la nube (como los buckets de S3) es un riesgo de seguridad tan significativo?</li>
+</ol></div><div class="el-p"><p dir="auto"><strong>Clave de Respuestas del Cuestionario</strong></p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">El modelo de responsabilidad compartida define qué aspectos de la seguridad son responsabilidad del proveedor de la nube y cuáles son del cliente. El proveedor es responsable de la seguridad <em>de</em> la nube (infraestructura física), mientras que el cliente es responsable de la seguridad <em>en</em> la nube (sus datos, accesos y configuraciones).</li>
+<li data-line="2" dir="auto">En IaaS, el cliente tiene la mayor responsabilidad de seguridad, gestionando desde el sistema operativo hacia arriba. En PaaS, el proveedor gestiona el SO y el middleware, por lo que la responsabilidad del cliente se reduce a la aplicación y los datos. En SaaS, el proveedor gestiona casi todo, y el cliente es principalmente responsable de la gestión de usuarios y sus datos.</li>
+<li data-line="4" dir="auto">Un Grupo de Seguridad actúa como un firewall virtual a nivel de instancia que controla el tráfico de red entrante y saliente. Permite definir reglas específicas basadas en puertos, protocolos y direcciones IP de origen/destino para proteger los recursos.</li>
+<li data-line="6" dir="auto">El cifrado de datos en tránsito protege la información mientras viaja entre el cliente y la nube, o entre servicios dentro de la nube. Previene que atacantes que intercepten el tráfico (ataques Man-in-the-Middle) puedan leer o modificar los datos.</li>
+<li data-line="8" dir="auto">El Principio de Mínimo Privilegio establece que a un usuario o servicio solo se le deben otorgar los permisos de acceso estrictamente necesarios para realizar su función. Esto limita el daño potencial en caso de que la cuenta sea comprometida.</li>
+<li data-line="10" dir="auto">Un CASB es una herramienta de seguridad que actúa como intermediario entre los usuarios y los servicios en la nube para aplicar políticas de seguridad. Ofrece visibilidad sobre el uso de aplicaciones, protege contra amenazas y ayuda a garantizar el cumplimiento normativo y la seguridad de los datos.</li>
+<li data-line="12" dir="auto">La MFA añade una capa adicional de seguridad al requerir una segunda forma de verificación además de la contraseña (ej. un código de una app, una llave física). Esto hace que sea mucho más difícil para un atacante acceder a una cuenta aunque haya robado la contraseña.</li>
+<li data-line="14" dir="auto">Dos amenazas comunes a las APIs son la autenticación rota, que permite a atacantes eludir los controles de acceso, y la exposición de datos sensibles, donde una API devuelve más información de la necesaria. Otra amenaza es la falta de limitación de tasa (rate limiting), que puede llevar a ataques de denegación de servicio.</li>
+<li data-line="16" dir="auto">Una VPC es una red privada y aislada lógicamente dentro de la nube pública de un proveedor. Su principal beneficio de seguridad es que permite al cliente tener control total sobre su entorno de red virtual, incluyendo la selección de rangos de IP, la creación de subredes y la configuración de tablas de enrutamiento y gateways.</li>
+<li data-line="18" dir="auto">La mala configuración de los servicios de almacenamiento es un riesgo enorme porque a menudo contienen grandes volúmenes de datos sensibles. Un error simple, como hacer un bucket público por accidente, puede exponer instantáneamente toda esa información a cualquier persona en internet.</li>
+</ol></div><div class="el-p"><p dir="auto"><strong>Preguntas de Ensayo</strong></p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">Analiza cómo el modelo de responsabilidad compartida cambia entre IaaS, PaaS y SaaS. Proporciona ejemplos específicos de controles de seguridad que son responsabilidad del cliente en cada modelo.</li>
+<li data-line="2" dir="auto">Compara y contrasta las estrategias de seguridad de red para una infraestructura on-premise tradicional frente a una infraestructura basada en una nube pública como AWS o Azure.</li>
+<li data-line="4" dir="auto">Describe un escenario de ataque de secuestro de cuenta en la nube, desde el compromiso inicial hasta la exfiltración de datos. Detalla al menos tres contramedidas específicas que podrían haber prevenido o mitigado este ataque en diferentes etapas.</li>
+<li data-line="6" dir="auto">Discute el papel de la automatización en la seguridad de la nube (DevSecOps). ¿Cómo pueden herramientas como la Infraestructura como Código (IaC) y las canalizaciones de CI/CD mejorar o debilitar la postura de seguridad de una organización?</li>
+<li data-line="8" dir="auto">Explica los desafíos de cumplimiento y gobernanza de datos que enfrentan las organizaciones multinacionales al usar servicios de nube pública. ¿Cómo pueden abordar los problemas relacionados con la soberanía de los datos y regulaciones como el GDPR?</li>
+</ol></div><div class="el-p"><p dir="auto"><strong>Glosario de Términos Clave</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Autenticación Multifactor (MFA):</strong> Un método de seguridad que requiere que el usuario proporcione dos o más factores de verificación para acceder a un recurso.<br>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>API (Application Programming Interface):</strong> Un conjunto de reglas y herramientas para construir software y aplicaciones, permitiendo que diferentes sistemas se comuniquen entre sí.<br>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Bucket:</strong> Un contenedor para objetos (archivos) en servicios de almacenamiento de objetos como Amazon S3.<br>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><strong>Cloud Access Security Broker (CASB):</strong> Software que se sitúa entre los usuarios y las aplicaciones en la nube para hacer cumplir las políticas de seguridad.<br>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><strong>Cifrado en Reposo (Encryption at Rest):</strong> El cifrado de datos que están almacenados en un dispositivo o medio de almacenamiento.<br>
+</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><strong>Cifrado en Tránsito (Encryption in Transit):</strong> El cifrado de datos que se mueven a través de una red.<br>
+</li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><strong>Contenedor:</strong> Una unidad estándar de software que empaqueta el código y todas sus dependencias para que la aplicación se ejecute de forma rápida y fiable en diferentes entornos informáticos.<br>
+</li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><strong>DDoS (Distributed Denial of Service):</strong> Un tipo de ciberataque que intenta hacer que un servicio en línea no esté disponible abrumándolo con tráfico de múltiples fuentes.<br>
+</li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><strong>Gestión de Identidad y Acceso (IAM):</strong> El marco de políticas y tecnologías para garantizar que las personas adecuadas tengan el acceso apropiado a los recursos tecnológicos.<br>
+</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><strong>Hipervisor:</strong> Software que crea y ejecuta máquinas virtuales (VMs).<br>
+</li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><strong>Infraestructura como Código (IaC):</strong> La gestión y aprovisionamiento de infraestructuras mediante código en lugar de procesos manuales.<br>
+</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><strong>Man-in-the-Middle (MitM):</strong> Un ataque en el que el atacante se interpone secretamente entre dos partes que creen estar comunicándose directamente entre sí.<br>
+</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><strong>Multi-tenancy (Multiusuario):</strong> Una arquitectura en la que una sola instancia de una aplicación de software sirve a múltiples clientes (tenants).<br>
+</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><strong>Principio de Mínimo Privilegio:</strong> Un concepto de seguridad en el que a un usuario se le otorgan los niveles mínimos de acceso necesarios para realizar sus funciones laborales.<br>
+</li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><strong>Phishing:</strong> Un tipo de ataque de ingeniería social que se utiliza para robar datos de los usuarios, incluidas las credenciales de inicio de sesión y los números de tarjetas de crédito.<br>
+</li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><strong>Security Information and Event Management (SIEM):</strong> Una solución de software que agrega y analiza la actividad de muchos recursos diferentes en toda la infraestructura de TI.<br>
+</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span><strong>Serverless (Sin Servidor):</strong> Un modelo de desarrollo en la nube en el que el proveedor de la nube ejecuta el servidor y gestiona dinámicamente la asignación de recursos de la máquina.<br>
+</li>
+<li data-line="34" dir="auto"><span class="list-bullet"></span><strong>Virtual Private Cloud (VPC):</strong> Una nube privada alojada dentro de una nube pública, que proporciona aislamiento y control de la red.<br>
+</li>
+<li data-line="36" dir="auto"><span class="list-bullet"></span><strong>WAF (Web Application Firewall):</strong> Un firewall que filtra, supervisa y bloquea el tráfico HTTP hacia y desde una aplicación web.</li>
+</ul></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-curso-ceh-completo" href="themes/tema-curso-ceh-completo.html" class="internal-link" target="_self" rel="noopener nofollow">tema-curso-ceh-completo</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#19_Cloud_Computing_0" data-path="#19_Cloud_Computing_0"><div class="tree-item-inner heading-link" heading-name="19 Cloud Computing">19 Cloud Computing</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#19_Cloud_Computing_1" data-path="#19_Cloud_Computing_1"><div class="tree-item-inner heading-link" heading-name="19 Cloud Computing">19 Cloud Computing</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/ceh-19-cloud-computing.html#19_Cloud_Computing_2" data-path="#19_Cloud_Computing_2"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="19 Cloud Computing">19 Cloud Computing</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**1._Resumen_Ejecutivo**_0" data-path="#**1._Resumen_Ejecutivo**_0"><div class="tree-item-inner heading-link" heading-name="**1. Resumen Ejecutivo**"><strong>1. Resumen Ejecutivo</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**2._Conceptos_de_Computación_en_la_Nube**_0" data-path="#**2._Conceptos_de_Computación_en_la_Nube**_0"><div class="tree-item-inner heading-link" heading-name="**2. Conceptos de Computación en la Nube**"><strong>2. Conceptos de Computación en la Nube</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**3._Técnicas_de_Hacking_en_la_Nube**_0" data-path="#**3._Técnicas_de_Hacking_en_la_Nube**_0"><div class="tree-item-inner heading-link" heading-name="**3. Técnicas de Hacking en la Nube**"><strong>3. Técnicas de Hacking en la Nube</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**4._Herramientas_de_Hacking_en_la_Nube**_0" data-path="#**4._Herramientas_de_Hacking_en_la_Nube**_0"><div class="tree-item-inner heading-link" heading-name="**4. Herramientas de Hacking en la Nube**"><strong>4. Herramientas de Hacking en la Nube</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**5._Contramedidas_de_Hacking_en_la_Nube**_0" data-path="#**5._Contramedidas_de_Hacking_en_la_Nube**_0"><div class="tree-item-inner heading-link" heading-name="**5. Contramedidas de Hacking en la Nube**"><strong>5. Contramedidas de Hacking en la Nube</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**6._Técnicas_de_Detección_de_Hacking_en_la_Nube**_0" data-path="#**6._Técnicas_de_Detección_de_Hacking_en_la_Nube**_0"><div class="tree-item-inner heading-link" heading-name="**6. Técnicas de Detección de Hacking en la Nube**"><strong>6. Técnicas de Detección de Hacking en la Nube</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**7._Conclusión**_0" data-path="#**7._Conclusión**_0"><div class="tree-item-inner heading-link" heading-name="**7. Conclusión**"><strong>7. Conclusión</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#**Guía_de_Estudio_Seguridad_en_Cloud_Computing**_0" data-path="#**Guía_de_Estudio_Seguridad_en_Cloud_Computing**_0"><div class="tree-item-inner heading-link" heading-name="**Guía de Estudio: Seguridad en Cloud Computing**"><strong>Guía de Estudio: Seguridad en Cloud Computing</strong></div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/ceh-19-cloud-computing.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>Domain and IP Research</title>
+<base href="../..">
+<meta name="pathname" content="projects/techint/domain-ip-research.html">
+<meta name="description" content="CTI-Juniors - Domain and IP Research">
+<meta property="og:title" content="Domain and IP Research">
+<meta property="og:description" content="CTI-Juniors - Domain and IP Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="projects/techint/domain-ip-research.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> reference
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"Domain and IP Research"</span>
+<span class="token key atrule">parent</span><span class="token punctuation">:</span> <span class="token string">"[[osint-references-master]]"</span>
+<span class="token key atrule">source_section</span><span class="token punctuation">:</span> <span class="token string">"Domain and IP Research"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"https://github.com/jivoi/awesome-osint"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/techint
+  <span class="token punctuation">-</span> topic/osint
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="Domain_and_IP_Research_0">Domain and IP Research</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="Domain and IP Research" dir="auto" class="heading" id="Domain_and_IP_Research_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Domain and IP Research</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Nota atomica extraida de la seccion <strong>"Domain and IP Research"</strong> del master <a data-href="osint-references-master" href="projects/osint-references/osint-references-master.html" class="internal-link" target="_self" rel="noopener nofollow">osint-references-master</a>. Concepto unico = nota propia.</p>
+</blockquote></div><div class="el-h2"><h2 data-heading="Recursos (de awesome-osint)" dir="auto" class="heading" id="Recursos_(de_awesome-osint)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Recursos (de awesome-osint)</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://db.aa419.org/fakebankslist.php" rel="noopener nofollow" class="external-link is-unresolved" href="https://db.aa419.org/fakebankslist.php" target="_self">aa419 Fake Sites Database</a> - The site lists fraudulent websites, such as fake banks and online scams, identified by the Artists Against 419 community.</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.accuranker.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.accuranker.com" target="_self">Accuranker</a></li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://ahrefs.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://ahrefs.com" target="_self">ahrefs</a> - A tool for backlink research, organic traffic research, keyword research, content marketing &amp; more.</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://tenantresolution.pingcastle.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://tenantresolution.pingcastle.com" target="_self">Azure Tenant Resolution by PingCastle</a> - Search for Azure Tenant using its domain name or its ID</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://bgpview.io" rel="noopener nofollow" class="external-link is-unresolved" href="https://bgpview.io" target="_self">Bgpview.io</a> - The website bgpview.io allows you to look up detailed information about ASNs, IPs, and BGP routes on the internet.</li>
+<li data-line="5" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.bing.com/toolbox/webmaster" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.bing.com/toolbox/webmaster" target="_self">Bing Webmaster Tools</a></li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.browserling.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.browserling.com" target="_self">Browserling</a> - Browserling is an online sandbox that lets users safely test potentially malicious links across browsers and operating systems in real time.</li>
+<li data-line="7" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://builtwith.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://builtwith.com" target="_self">BuiltWith</a> - is a website that will help you find out all the technologies used to build a particular websites.</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://centralops.net" rel="noopener nofollow" class="external-link is-unresolved" href="http://centralops.net" target="_self">Central Ops</a></li>
+<li data-line="9" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://github.com/spmedia/Crypto-Scam-and-Crypto-Phishing-Threat-Intel-Feed" rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/spmedia/Crypto-Scam-and-Crypto-Phishing-Threat-Intel-Feed" target="_self">Crypto Scam &amp; Crypto Phishing URL Threat Intel Feed</a> - A fresh feed of crypto phishing and crypto scam websites. Automatically updated daily.</li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://dedicatedornot.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://dedicatedornot.com" target="_self">Dedicated or Not</a></li>
+<li data-line="11" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://completedns.com/dns-history/" rel="noopener nofollow" class="external-link is-unresolved" href="https://completedns.com/dns-history/" target="_self">DNS History</a></li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://dnsdumpster.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://dnsdumpster.com" target="_self">DNSDumpster</a> - is a website that will help you discover hosts related to a specific domain.</li>
+<li data-line="13" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.dnsstuff.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.dnsstuff.com" target="_self">DNSStuff</a></li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://dnsviz.net" rel="noopener nofollow" class="external-link is-unresolved" href="http://dnsviz.net" target="_self">DNSViz</a></li>
+<li data-line="15" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.domaincrawler.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.domaincrawler.com" target="_self">Domain Crawler</a></li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://centralops.net/co/DomainDossier.aspx" rel="noopener nofollow" class="external-link is-unresolved" href="http://centralops.net/co/DomainDossier.aspx" target="_self">Domain Dossier</a></li>
+<li data-line="17" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://kriztalz.sh/domain-recon/" rel="noopener nofollow" class="external-link is-unresolved" href="https://kriztalz.sh/domain-recon/" target="_self">DomainRecon</a> - Retrieve DNS records, subdomains, SSL certificates and WHOIS / RDAP data for a given website.</li>
+<li data-line="18" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://whois.domaintools.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://whois.domaintools.com" target="_self">Domain Tools</a> - Whois lookup and domain/ip historical data.</li>
+<li data-line="19" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.easywhois.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.easywhois.com" target="_self">Easy whois</a></li>
+<li data-line="20" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://exonerator.torproject.org" rel="noopener nofollow" class="external-link is-unresolved" href="https://exonerator.torproject.org" target="_self">Exonera Tor</a> - A database of IP addresses that have been part of the Tor network. It answers the question whether there was a Tor relay running on a given IP address on a given date.</li>
+<li data-line="21" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://focsec.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://focsec.com" target="_self">Focsec</a> - Threat Intelligence API that detects if a IP address is associated with a VPN, Proxy, TOR or Bots.</li>
+<li data-line="22" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://follow.net" rel="noopener nofollow" class="external-link is-unresolved" href="http://follow.net" target="_self">Follow.net</a></li>
+<li data-line="23" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://fullhunt.io/" rel="noopener nofollow" class="external-link is-unresolved" href="https://fullhunt.io/" target="_self">Fullhunt</a> - FullHunt is an OSINT tool focused on identifying and protecting internet-exposed assets.</li>
+<li data-line="24" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://app.graphystories.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://app.graphystories.com" target="_self">GraphyStories</a></li>
+<li data-line="25" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.hudsonrock.com/threat-intelligence-cybercrime-tools" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.hudsonrock.com/threat-intelligence-cybercrime-tools" target="_self">Hudson Rock</a> - is a free cybercrime intelligence toolkit to check exposure in Infostealer malware infection.</li>
+<li data-line="26" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.hybrid-analysis.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.hybrid-analysis.com" target="_self">Hybrid Analysis</a> - Online service for detailed and free analysis of suspicious files and URLs.</li>
+<li data-line="27" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.hypestat.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.hypestat.com" target="_self">HypeStat</a></li>
+<li data-line="28" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://lookup.icann.org/en/lookup" rel="noopener nofollow" class="external-link is-unresolved" href="https://lookup.icann.org/en/lookup" target="_self">Icann Lookup</a> - The site allows you to look up domain registration information (WHOIS) on the internet</li>
+<li data-line="29" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.infosniper.net" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.infosniper.net" target="_self">Infosniper</a></li>
+<li data-line="30" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://ismalicious.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://ismalicious.com" target="_self">isMalicious</a> - Threat intelligence platform aggregating malicious IP and domain data from multiple security feeds with real-time reputation scoring and threat categorization.</li>
+<li data-line="31" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://intodns.ai" rel="noopener nofollow" class="external-link is-unresolved" href="https://intodns.ai" target="_self">IntoDNS.ai</a> - AI-powered DNS and email security scanner with SPF, DKIM, DMARC, DNSSEC checks and fix suggestions.</li>
+<li data-line="32" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://ip2geolocation.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://ip2geolocation.com" target="_self">IP 2 Geolocation</a></li>
+<li data-line="33" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.ip2location.com/demo.aspx" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.ip2location.com/demo.aspx" target="_self">IP 2 Location</a></li>
+<li data-line="34" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://db-ip.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://db-ip.com" target="_self">IP Geolocation API DB-IP</a> - Pprovides IP geolocation and intelligence.</li>
+<li data-line="35" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.ipchecking.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.ipchecking.com" target="_self">IP Checking</a></li>
+<li data-line="36" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.iplocation.net" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.iplocation.net" target="_self">IP Location</a> - is used for mapping of an IP address or MAC address to the real-world geographic location of an Internet-connected computing or a mobile device.</li>
+<li data-line="37" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://iplocation.io" rel="noopener nofollow" class="external-link is-unresolved" href="https://iplocation.io" target="_self">IP Location.io</a> - IPLocation.io allows you to check the location of an IP for free</li>
+<li data-line="38" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.ipfingerprints.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.ipfingerprints.com" target="_self">IPFingerprints</a> - is used to find the approximate geographic location of an IP address along with some other useful information including ISP, TimeZone, Area Code, State.</li>
+<li data-line="39" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.ipvoid.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.ipvoid.com" target="_self">IPVoid</a> - IP address toolset.</li>
+<li data-line="40" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.isp.tools" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.isp.tools" target="_self">ISP.Tools</a> - Is a free platform offering network diagnostic tools (ping, traceroute, MTR, DNS, WHOIS, HTTP, etc.) tailored for ISPs and infrastructure professionals.</li>
+<li data-line="41" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.kloth.net/services" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.kloth.net/services" target="_self">Kloth</a></li>
+<li data-line="42" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://majestic.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://majestic.com" target="_self">Majestic</a> - Find out who links to your website.</li>
+<li data-line="43" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://whois-webform.markmonitor.com/whois/" rel="noopener nofollow" class="external-link is-unresolved" href="https://whois-webform.markmonitor.com/whois/" target="_self">Mark Monitor WHOIS</a> - Displays domain registration information.</li>
+<li data-line="44" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.maxmind.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.maxmind.com" target="_self">MaxMind</a></li>
+<li data-line="45" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://metadefender.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://metadefender.com" target="_self">MetaDefender</a> - Threat analysis service for URLs, files, certificates, domains, and suspicious hashes.</li>
+<li data-line="46" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://toolbar.netcraft.com/site_report?url=undefined#last_reboot" rel="noopener nofollow" class="external-link is-unresolved" href="http://toolbar.netcraft.com/site_report?url=undefined#last_reboot" target="_self">Netcraft Site Report</a> - is an online database that will provide you a report with detail information about a particular website and the history associated with it.</li>
+<li data-line="47" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.openlinkprofiler.org/" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.openlinkprofiler.org/" target="_self">OpenLinkProfiler</a></li>
+<li data-line="48" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.pageglimpse.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.pageglimpse.com" target="_self">PageGlimpse</a></li>
+<li data-line="49" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://pentest-tools.com/information-gathering/google-hacking" rel="noopener nofollow" class="external-link is-unresolved" href="https://pentest-tools.com/information-gathering/google-hacking" target="_self">Pentest-Tools.com</a> - uses advanced search operators (Google Dorks) to find juicy information about target websites.</li>
+<li data-line="50" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://phishstats.info/" rel="noopener nofollow" class="external-link is-unresolved" href="https://phishstats.info/" target="_self">PhishStats</a></li>
+<li data-line="51" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://pulsedive.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://pulsedive.com" target="_self">Pulsedive</a></li>
+<li data-line="52" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.ssllabs.com/ssltest/" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.ssllabs.com/ssltest/" target="_self">Qualys SSL Check</a> - SSL Test configuration compliance.</li>
+<li data-line="53" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.quantcast.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.quantcast.com" target="_self">Quantcast</a></li>
+<li data-line="54" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.quicksprout.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.quicksprout.com" target="_self">Quick Sprout</a></li>
+<li data-line="55" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://redirectdetective.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://redirectdetective.com" target="_self">RedirectDetective</a></li>
+<li data-line="56" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://remote.12dt.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://remote.12dt.com" target="_self">Remote DNS Lookup</a></li>
+<li data-line="57" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.robtex.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.robtex.com" target="_self">Robtex</a> - is an IP address and domain name based researching websites that offers multiple services such as Reverse DNS Lookup, Whois, and AS Macros.</li>
+<li data-line="58" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://sameid.net" rel="noopener nofollow" class="external-link is-unresolved" href="http://sameid.net" target="_self">SameID</a></li>
+<li data-line="59" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://securitytrails.com/dns-trails" rel="noopener nofollow" class="external-link is-unresolved" href="https://securitytrails.com/dns-trails" target="_self">SecurityTrails</a> - API to search current and historical DNS records, current and historical WHOIS, technologies used by sites and whois search for phone, email, address, IPs etc.</li>
+<li data-line="60" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://subdomainradar.io" rel="noopener nofollow" class="external-link is-unresolved" href="https://subdomainradar.io" target="_self">SubDomainRadar.io</a> - Fast subdomain finder with multiple search modes and the most extensive data sources, offering real-time notifications.</li>
+<li data-line="61" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.semrush.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.semrush.com" target="_self">SEMrush</a></li>
+<li data-line="62" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://tools.seochat.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://tools.seochat.com" target="_self">SEO Chat Tools</a></li>
+<li data-line="63" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://seotoolsforexcel.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://seotoolsforexcel.com" target="_self">SEOTools for Excel</a></li>
+<li data-line="64" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.similarweb.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.similarweb.com" target="_self">Similar Web</a> - Compare any website traffic statistics &amp; analytics.</li>
+<li data-line="65" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://smallseotools.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://smallseotools.com" target="_self">SmallSEOTools</a></li>
+<li data-line="66" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://github.com/david3107/squatm3gator" rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/david3107/squatm3gator" target="_self">Squatm3gator</a> - Enumerate available domains generated modifying the original domain name through different cybersquatting techniques</li>
+<li data-line="67" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.statscrop.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.statscrop.com" target="_self">StatsCrop</a></li>
+<li data-line="68" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.tiny-scan.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.tiny-scan.com" target="_self">TinyScan</a> - Another powerful URL scan tool that provides comprehensive information about any given URL. Get insights into IP address, location, screenshots, technology stack, performance metrics, and more.</li>
+<li data-line="69" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://kriztalz.sh/traceroute-visualizer/" rel="noopener nofollow" class="external-link is-unresolved" href="https://kriztalz.sh/traceroute-visualizer/" target="_self">TracerouteVisualizer</a> - An online tool that displays your mtr / traceroute / flyingroutes output on a map for visual analysis.</li>
+<li data-line="70" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://urldna.io/" rel="noopener nofollow" class="external-link is-unresolved" href="https://urldna.io/" target="_self">urlDNA</a> -  Unleash website insights! urldna.io analyzes url, monitors brands and track phishing sites.</li>
+<li data-line="71" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://urlhaus.abuse.ch" rel="noopener nofollow" class="external-link is-unresolved" href="https://urlhaus.abuse.ch" target="_self">URLhaus</a> - URLhaus shares malicious URLs to combat malware and botnet threats</li>
+<li data-line="72" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://urlquery.net" rel="noopener nofollow" class="external-link is-unresolved" href="http://urlquery.net" target="_self">urlQuery</a></li>
+<li data-line="73" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://urlscan.io/" rel="noopener nofollow" class="external-link is-unresolved" href="https://urlscan.io/" target="_self">urlscan</a> -  is a free service to scan and analyse websites.</li>
+<li data-line="74" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.urlvoid.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.urlvoid.com" target="_self">URLVoid</a> - Analyzes a website through multiple blacklist engines and online reputation tools to facilitate the detection of fraudulent and malicious websites.</li>
+<li data-line="75" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://app.validin.com/" rel="noopener nofollow" class="external-link is-unresolved" href="https://app.validin.com/" target="_self">Validin</a> - Website and API to search current and historical DNS records for free</li>
+<li data-line="76" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://dnssec-debugger.verisignlabs.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://dnssec-debugger.verisignlabs.com" target="_self">Verisign</a></li>
+<li data-line="77" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://viewdns.info" rel="noopener nofollow" class="external-link is-unresolved" href="http://viewdns.info" target="_self">ViewDNS.info</a></li>
+<li data-line="78" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://www.virustotal.com/" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.virustotal.com/" target="_self">Virus Total</a> - Analyse suspicious domains, IPs URLs and files to detect malware and other breaches</li>
+<li data-line="79" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://webboar.com.w3snoop.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://webboar.com.w3snoop.com" target="_self">w3snoop</a> - is a website that gives you a free and comprehensive report about a specific website.</li>
+<li data-line="80" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://web-check.as93.net/" rel="noopener nofollow" class="external-link is-unresolved" href="https://web-check.as93.net/" target="_self">Web-Check</a> - All-in-one tool for viewing website and server meta data.</li>
+<li data-line="81" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://webmeup.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://webmeup.com" target="_self">WebMeUp</a> - is the Web's freshest and fastest growing backlink index, and the primary source of backlink data for SEO PowerSuite.</li>
+<li data-line="82" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://garvit835.github.io/WebScore/" rel="noopener nofollow" class="external-link is-unresolved" href="https://garvit835.github.io/WebScore/" target="_self">Webscore</a> - Enter a website URL to check its legitimacy.</li>
+<li data-line="83" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://webscout.io/" rel="noopener nofollow" class="external-link is-unresolved" href="https://webscout.io/" target="_self">Webscout</a>  - A Swiss Army knife for scaled intelligence and metadata on IP addresses and domains.</li>
+<li data-line="84" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://website.informer.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://website.informer.com" target="_self">Website Informer</a></li>
+<li data-line="85" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://github.com/cybersader/WebsiteTechMiner-py" rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/cybersader/WebsiteTechMiner-py" target="_self">WebsiteTechMiner.py</a> - automates gathering website profiling data into a CSV from the "BuiltWith" or "Wappalyzer" API for tech stack information, technographic data, website reports, website tech lookups, website architecture lookups, etc.</li>
+<li data-line="86" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://whatismyipaddress.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://whatismyipaddress.com" target="_self">WhatIsMyIPAddress</a></li>
+<li data-line="87" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://who.is/" rel="noopener nofollow" class="external-link is-unresolved" href="https://who.is/" target="_self">Who.is</a> - Domain whois information.</li>
+<li data-line="88" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://whois.arin.net" rel="noopener nofollow" class="external-link is-unresolved" href="https://whois.arin.net" target="_self">Whois Arin Online</a> - is a web service for Whois data contained within ARIN's registration database</li>
+<li data-line="89" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.whoishostingthis.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.whoishostingthis.com" target="_self">WhoIsHostingThis</a></li>
+<li data-line="90" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.whoismind.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.whoismind.com" target="_self">WhoisMind</a></li>
+<li data-line="91" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://whoisology.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://whoisology.com" target="_self">Whoisology</a></li>
+<li data-line="92" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://whoisrequest.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://whoisrequest.com" target="_self">WhoIsRequest</a></li>
+<li data-line="93" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="https://wigle.net/" rel="noopener nofollow" class="external-link is-unresolved" href="https://wigle.net/" target="_self">WiGLE</a> - Wi-fi "wardriving" database. Contains a global map containing crowdsourced information on the location, name, and other properties of wi-fi networks. Software available to download to contribute data to the public infoset.</li>
+<li data-line="94" dir="auto"><span class="list-bullet"></span><a data-tooltip-position="top" aria-label="http://www.yougetsignal.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.yougetsignal.com" target="_self">You Get Signal</a></li>
+</ul></div><div class="el-h2"><h2 data-heading="Tambien desde OSINT Bible — 7. Domain / IP / DNS" dir="auto" class="heading" id="Tambien_desde_OSINT_Bible_—_7._Domain_/_IP_/_DNS_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Tambien desde OSINT Bible — 7. Domain / IP / DNS</h2></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Fuente complementaria del master <a data-href="osint-references-master" href="projects/osint-references/osint-references-master.html" class="internal-link" target="_self" rel="noopener nofollow">osint-references-master</a>.</p>
+</blockquote></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Objective</th>
+<th dir="ltr">Tool</th>
+<th dir="ltr">Quick Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Subdomains</td>
+<td dir="ltr">Amass</td>
+<td dir="ltr"><code>amass enum -d target.com -o subs.txt</code></td>
+</tr>
+<tr>
+<td dir="ltr">Certificates</td>
+<td dir="ltr">CRT.sh</td>
+<td dir="ltr"><code>curl https://crt.sh/?q=%25.target.com&amp;output=json</code></td>
+</tr>
+<tr>
+<td dir="ltr">Historical DNS</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://securitytrails.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://securitytrails.com" target="_self">SecurityTrails</a></td>
+<td dir="ltr">Free API 50/month</td>
+</tr>
+<tr>
+<td dir="ltr">Neighbor IPs</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://bgp.he.net" rel="noopener nofollow" class="external-link is-unresolved" href="https://bgp.he.net" target="_self">BGP.he</a></td>
+<td dir="ltr">CIDR</td>
+</tr>
+<tr>
+<td dir="ltr">Reputation</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://virustotal.com" rel="noopener nofollow" class="external-link is-unresolved" href="https://virustotal.com" target="_self">VirusTotal</a></td>
+<td dir="ltr"><code>vt ip_info &lt;ip&gt;</code></td>
+</tr>
+<tr>
+<td dir="ltr">Quick scan</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://nmap.online" rel="noopener nofollow" class="external-link is-unresolved" href="https://nmap.online" target="_self">Nmap-online</a></td>
+<td dir="ltr">no VPN</td>
+</tr>
+<tr>
+<td dir="ltr">Subdomains</td>
+<td dir="ltr">Subdomain Center</td>
+<td dir="ltr"><code>https://www.subdomain.center</code></td>
+</tr>
+<tr>
+<td dir="ltr">Subdomains</td>
+<td dir="ltr">SubdomainRadar</td>
+<td dir="ltr"><code>https://www.subdomainradar.io</code></td>
+</tr>
+<tr>
+<td dir="ltr">Historical DNS</td>
+<td dir="ltr">DNSTrails</td>
+<td dir="ltr"><code>https://dnstrails.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Historical DNS</td>
+<td dir="ltr">DNS History</td>
+<td dir="ltr"><code>http://dnshistory.org</code></td>
+</tr>
+<tr>
+<td dir="ltr">Reputation</td>
+<td dir="ltr">Talos</td>
+<td dir="ltr"><code>https://www.talosintelligence.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Scan</td>
+<td dir="ltr">Binary Defense</td>
+<td dir="ltr"><code>https://www.binarydefense.com/banlist.txt</code></td>
+</tr>
+<tr>
+<td dir="ltr">BGP Ranking</td>
+<td dir="ltr">CIRCL BGP</td>
+<td dir="ltr"><code>https://bgpranking.circl.lu</code></td>
+</tr>
+<tr>
+<td dir="ltr">Botnet Tracker</td>
+<td dir="ltr">MalwareTech</td>
+<td dir="ltr"><code>https://intel.malwaretech.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">BOTVRIJ.EU</td>
+<td dir="ltr">BOTVRIJ</td>
+<td dir="ltr"><code>http://www.botvrij.eu/</code></td>
+</tr>
+<tr>
+<td dir="ltr">C&amp;C Tracker</td>
+<td dir="ltr">Bambenek</td>
+<td dir="ltr"><code>http://osint.bambenekconsulting.com/feeds/c2-ipmasterlist.txt</code></td>
+</tr>
+<tr>
+<td dir="ltr">CertStream</td>
+<td dir="ltr">CertStream</td>
+<td dir="ltr"><code>https://certstream.calidog.io/</code></td>
+</tr>
+<tr>
+<td dir="ltr">CCSS Forum</td>
+<td dir="ltr">CCSS Forum</td>
+<td dir="ltr"><code>http://www.ccssforum.org/malware-certificates.php</code></td>
+</tr>
+<tr>
+<td dir="ltr">CI Army List</td>
+<td dir="ltr">CINS Score</td>
+<td dir="ltr"><code>http://cinsscore.com/#list</code></td>
+</tr>
+<tr>
+<td dir="ltr">Cisco Umbrella</td>
+<td dir="ltr">Cisco Umbrella</td>
+<td dir="ltr"><code>http://s3-us-west-1.amazonaws.com/umbrella-static/index.html</code></td>
+</tr>
+<tr>
+<td dir="ltr">Cloudmersive</td>
+<td dir="ltr">Cloudmersive</td>
+<td dir="ltr"><code>https://cloudmersive.com/virus-api</code></td>
+</tr>
+<tr>
+<td dir="ltr">Critical Stack</td>
+<td dir="ltr">Critical Stack</td>
+<td dir="ltr"><code>https://intelstack.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">CrowdSec</td>
+<td dir="ltr">CrowdSec</td>
+<td dir="ltr"><code>https://app.crowdsec.net/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Cyber Cure</td>
+<td dir="ltr">Cyber Cure</td>
+<td dir="ltr"><code>https://www.cybercure.ai/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Cyware</td>
+<td dir="ltr">Cyware</td>
+<td dir="ltr"><code>https://cyware.com/community/ctix-feeds</code></td>
+</tr>
+<tr>
+<td dir="ltr">DataPlane</td>
+<td dir="ltr">DataPlane</td>
+<td dir="ltr"><code>https://dataplane.org/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Focsec</td>
+<td dir="ltr">Focsec</td>
+<td dir="ltr"><code>https://focsec.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">DigitalSide</td>
+<td dir="ltr">DigitalSide</td>
+<td dir="ltr"><code>https://osint.digitalside.it/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Disposable Domains</td>
+<td dir="ltr">Disposable Domains</td>
+<td dir="ltr"><code>https://github.com/martenson/disposable-email-domains</code></td>
+</tr>
+<tr>
+<td dir="ltr">Emerging Threats</td>
+<td dir="ltr">Emerging Threats</td>
+<td dir="ltr"><code>http://rules.emergingthreats.net/fwrules/</code></td>
+</tr>
+<tr>
+<td dir="ltr">ExoneraTor</td>
+<td dir="ltr">ExoneraTor</td>
+<td dir="ltr"><code>https://exonerator.torproject.org/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Exploitalert</td>
+<td dir="ltr">Exploitalert</td>
+<td dir="ltr"><code>http://www.exploitalert.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">FastIntercept</td>
+<td dir="ltr">FastIntercept</td>
+<td dir="ltr"><code>https://intercept.sh/threatlists/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Feodo Tracker</td>
+<td dir="ltr">Feodo Tracker</td>
+<td dir="ltr"><code>https://feodotracker.abuse.ch/</code></td>
+</tr>
+<tr>
+<td dir="ltr">FireHOL</td>
+<td dir="ltr">FireHOL</td>
+<td dir="ltr"><code>http://iplists.firehol.org/</code></td>
+</tr>
+<tr>
+<td dir="ltr">FraudGuard</td>
+<td dir="ltr">FraudGuard</td>
+<td dir="ltr"><code>https://fraudguard.io/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Grey Noise</td>
+<td dir="ltr">Grey Noise</td>
+<td dir="ltr"><code>http://greynoise.io/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Hail a TAXII</td>
+<td dir="ltr">Hail a TAXII</td>
+<td dir="ltr"><code>http://hailataxii.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">HoneyDB</td>
+<td dir="ltr">HoneyDB</td>
+<td dir="ltr"><code>https://riskdiscovery.com/honeydb/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Icewater</td>
+<td dir="ltr">Icewater</td>
+<td dir="ltr"><code>https://github.com/SupportIntelligence/Icewater</code></td>
+</tr>
+<tr>
+<td dir="ltr">Infosec CERT-PA</td>
+<td dir="ltr">Infosec CERT-PA</td>
+<td dir="ltr"><code>https://infosec.cert-pa.it</code></td>
+</tr>
+<tr>
+<td dir="ltr">InQuest Labs</td>
+<td dir="ltr">InQuest Labs</td>
+<td dir="ltr"><code>https://labs.inquest.net</code></td>
+</tr>
+<tr>
+<td dir="ltr">I-Blocklist</td>
+<td dir="ltr">I-Blocklist</td>
+<td dir="ltr"><code>https://www.iblocklist.com/lists</code></td>
+</tr>
+<tr>
+<td dir="ltr">IPsum</td>
+<td dir="ltr">IPsum</td>
+<td dir="ltr"><code>https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt</code></td>
+</tr>
+<tr>
+<td dir="ltr">James Brine</td>
+<td dir="ltr">James Brine</td>
+<td dir="ltr"><code>https://jamesbrine.com.au</code></td>
+</tr>
+<tr>
+<td dir="ltr">Kaspersky Feeds</td>
+<td dir="ltr">Kaspersky</td>
+<td dir="ltr"><code>https://support.kaspersky.com/datafeeds</code></td>
+</tr>
+<tr>
+<td dir="ltr">Maldatabase</td>
+<td dir="ltr">Maldatabase</td>
+<td dir="ltr"><code>https://malcore.io</code></td>
+</tr>
+<tr>
+<td dir="ltr">Malpedia</td>
+<td dir="ltr">Malpedia</td>
+<td dir="ltr"><code>https://malpedia.caad.fkie.fraunhofer.de/</code></td>
+</tr>
+<tr>
+<td dir="ltr">MalShare</td>
+<td dir="ltr">MalShare</td>
+<td dir="ltr"><code>http://www.malshare.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Maltiverse</td>
+<td dir="ltr">Maltiverse</td>
+<td dir="ltr"><code>https://www.maltiverse.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">MalwareBazaar</td>
+<td dir="ltr">MalwareBazaar</td>
+<td dir="ltr"><code>https://bazaar.abuse.ch/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Malware Domain List</td>
+<td dir="ltr">Malware Domain List</td>
+<td dir="ltr"><code>https://www.malwarepatrol.net/</code></td>
+</tr>
+<tr>
+<td dir="ltr">MetaDefender</td>
+<td dir="ltr">MetaDefender</td>
+<td dir="ltr"><code>https://www.opswat.com/developers/threat-intelligence-feed</code></td>
+</tr>
+<tr>
+<td dir="ltr">Netlab OpenData</td>
+<td dir="ltr">Netlab</td>
+<td dir="ltr"><code>https://data.netlab.360.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">NoThink!</td>
+<td dir="ltr">NoThink!</td>
+<td dir="ltr"><code>http://www.nothink.org</code></td>
+</tr>
+<tr>
+<td dir="ltr">NormShield</td>
+<td dir="ltr">NormShield</td>
+<td dir="ltr"><code>https://services.normshield.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">NovaSense</td>
+<td dir="ltr">NovaSense</td>
+<td dir="ltr"><code>https://novasense-threats.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">Obstracts</td>
+<td dir="ltr">Obstracts</td>
+<td dir="ltr"><code>https://www.obstracts.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">OpenPhish</td>
+<td dir="ltr">OpenPhish</td>
+<td dir="ltr"><code>https://openphish.com/phishing_feeds.html</code></td>
+</tr>
+<tr>
+<td dir="ltr">0xSI_f33d</td>
+<td dir="ltr">0xSI_f33d</td>
+<td dir="ltr"><code>https://feed.seguranca-informatica.pt/index.php</code></td>
+</tr>
+<tr>
+<td dir="ltr">PhishTank</td>
+<td dir="ltr">PhishTank</td>
+<td dir="ltr"><code>https://www.phishtank.com/developer_info.php</code></td>
+</tr>
+<tr>
+<td dir="ltr">PickupSTIX</td>
+<td dir="ltr">PickupSTIX</td>
+<td dir="ltr"><code>https://www.celerium.com/pickupstix</code></td>
+</tr>
+<tr>
+<td dir="ltr">REScure</td>
+<td dir="ltr">REScure</td>
+<td dir="ltr"><code>https://rescure.fruxlabs.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">RST Cloud</td>
+<td dir="ltr">RST Cloud</td>
+<td dir="ltr"><code>https://rstcloud.net/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Rutgers IPs</td>
+<td dir="ltr">Rutgers</td>
+<td dir="ltr"><code>https://report.cs.rutgers.edu/mrtg/drop/dropstat.cgi?start=-86400</code></td>
+</tr>
+<tr>
+<td dir="ltr">SANS ICS</td>
+<td dir="ltr">SANS ICS</td>
+<td dir="ltr"><code>https://isc.sans.edu/suspicious_domains.html</code></td>
+</tr>
+<tr>
+<td dir="ltr">SecurityScorecard</td>
+<td dir="ltr">SecurityScorecard</td>
+<td dir="ltr"><code>https://github.com/securityscorecard/SSC-Threat-Intel-IoCs</code></td>
+</tr>
+<tr>
+<td dir="ltr">Stixify</td>
+<td dir="ltr">Stixify</td>
+<td dir="ltr"><code>https://www.stixify.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">signature-base</td>
+<td dir="ltr">signature-base</td>
+<td dir="ltr"><code>https://github.com/Neo23x0/signature-base</code></td>
+</tr>
+<tr>
+<td dir="ltr">Spamhaus</td>
+<td dir="ltr">Spamhaus</td>
+<td dir="ltr"><code>https://www.spamhaus.org/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Sophos Intelix</td>
+<td dir="ltr">Sophos</td>
+<td dir="ltr"><code>https://www.sophos.com/intelix</code></td>
+</tr>
+<tr>
+<td dir="ltr">Spur</td>
+<td dir="ltr">Spur</td>
+<td dir="ltr"><code>https://spur.us</code></td>
+</tr>
+<tr>
+<td dir="ltr">SSL Blacklist</td>
+<td dir="ltr">SSL Blacklist</td>
+<td dir="ltr"><code>https://sslbl.abuse.ch/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Statvoo</td>
+<td dir="ltr">Statvoo</td>
+<td dir="ltr"><code>https://statvoo.com/dl/top-1million-sites.csv.zip</code></td>
+</tr>
+<tr>
+<td dir="ltr">Strongarm</td>
+<td dir="ltr">Strongarm</td>
+<td dir="ltr"><code>https://strongarm.io</code></td>
+</tr>
+<tr>
+<td dir="ltr">SIEM Rules</td>
+<td dir="ltr">SIEM Rules</td>
+<td dir="ltr"><code>https://www.siemrules.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">Talos</td>
+<td dir="ltr">Talos</td>
+<td dir="ltr"><code>https://www.talosintelligence.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">threatfeeds.io</td>
+<td dir="ltr">threatfeeds.io</td>
+<td dir="ltr"><code>https://threatfeeds.io</code></td>
+</tr>
+<tr>
+<td dir="ltr">threatfox</td>
+<td dir="ltr">threatfox</td>
+<td dir="ltr"><code>https://threatfox.abuse.ch/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Technical Blogs</td>
+<td dir="ltr">Technical Blogs</td>
+<td dir="ltr"><code>https://www.threatconnect.com/blog/ingest-technical-blogs-reports/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Threat Jammer</td>
+<td dir="ltr">Threat Jammer</td>
+<td dir="ltr"><code>https://threatjammer.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">ThreatMiner</td>
+<td dir="ltr">ThreatMiner</td>
+<td dir="ltr"><code>https://www.threatminer.org/</code></td>
+</tr>
+<tr>
+<td dir="ltr">ThreatPipes</td>
+<td dir="ltr">ThreatPipes</td>
+<td dir="ltr"><code>https://www.threatpipes.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">ThreatExchange</td>
+<td dir="ltr">ThreatExchange</td>
+<td dir="ltr"><code>https://developers.facebook.com/docs/threat-exchange/</code></td>
+</tr>
+<tr>
+<td dir="ltr">TypeDB CTI</td>
+<td dir="ltr">TypeDB CTI</td>
+<td dir="ltr"><code>https://github.com/typedb-osi/typedb-cti</code></td>
+</tr>
+<tr>
+<td dir="ltr">VirusBay</td>
+<td dir="ltr">VirusBay</td>
+<td dir="ltr"><code>https://beta.virusbay.io/</code></td>
+</tr>
+<tr>
+<td dir="ltr">threatnote.io</td>
+<td dir="ltr">threatnote.io</td>
+<td dir="ltr"><code>https://github.com/brianwarehime/threatnote</code></td>
+</tr>
+<tr>
+<td dir="ltr">XFE</td>
+<td dir="ltr">XFE</td>
+<td dir="ltr"><code>https://exchange.xforce.ibmcloud.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Yeti</td>
+<td dir="ltr">Yeti</td>
+<td dir="ltr"><code>https://yeti-platform.github.io/</code></td>
+</tr>
+<tr>
+<td dir="ltr">1st Dual Stack</td>
+<td dir="ltr">1st Dual Stack</td>
+<td dir="ltr"><code>https://IOCFeed.mrlooquer.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">Yara-Rules</td>
+<td dir="ltr">Yara-Rules</td>
+<td dir="ltr"><code>https://github.com/Yara-Rules/rules</code></td>
+</tr>
+<tr>
+<td dir="ltr">VirusShare</td>
+<td dir="ltr">VirusShare</td>
+<td dir="ltr"><code>https://virusshare.com/</code></td>
+</tr>
+<tr>
+<td dir="ltr">CIRCL PDNS</td>
+<td dir="ltr">CIRCL PDNS</td>
+<td dir="ltr"><code>https://www.circl.lu/services/passive-dns</code></td>
+</tr>
+<tr>
+<td dir="ltr">InTheWild</td>
+<td dir="ltr">InTheWild</td>
+<td dir="ltr"><code>https://inthewild.io</code></td>
+</tr>
+<tr>
+<td dir="ltr">360 Quake</td>
+<td dir="ltr">360 Quake</td>
+<td dir="ltr"><code>https://quake.360.net</code></td>
+</tr>
+<tr>
+<td dir="ltr">Cloudflare Radar</td>
+<td dir="ltr">Cloudflare Radar</td>
+<td dir="ltr"><code>https://radar.cloudflare.com/traffic</code></td>
+</tr>
+<tr>
+<td dir="ltr">Validin</td>
+<td dir="ltr">Validin</td>
+<td dir="ltr"><code>https://app.validin.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">OSV</td>
+<td dir="ltr">OSV</td>
+<td dir="ltr"><code>https://osv.dev</code></td>
+</tr>
+<tr>
+<td dir="ltr">Coalition ESS</td>
+<td dir="ltr">Coalition ESS</td>
+<td dir="ltr"><code>https://ess.coalitioninc.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">Certs</td>
+<td dir="ltr">Certs</td>
+<td dir="ltr"><code>https://certs.io</code></td>
+</tr>
+<tr>
+<td dir="ltr">CastrickClues</td>
+<td dir="ltr">CastrickClues</td>
+<td dir="ltr"><code>https://castrickclues.com</code></td>
+</tr>
+<tr>
+<td dir="ltr">TheWebCo</td>
+<td dir="ltr">TheWebCo</td>
+<td dir="ltr"><code>https://thewebco.ai</code></td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="7.1 Google Dorks – Domains" dir="auto" class="heading" id="7.1_Google_Dorks_–_Domains_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7.1 Google Dorks – Domains</h3></div><div class="el-pre"><pre><code data-line="0">site:*.target.com filetype:pdf
+site:*.target.com intitle:"dashboard"
+site:*.target.com intext:"confidential"
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Desde Inbox: Direccion de IP" dir="auto" class="heading" id="Desde_Inbox_Direccion_de_IP_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Desde Inbox: Direccion de IP</h2></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Importado desde <code>Inbox/Direccion de IP.md</code> durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="Direccion de IP - Indice de Recursos de Investigacion IP" dir="auto" class="heading" id="Direccion_de_IP_-_Indice_de_Recursos_de_Investigacion_IP_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Direccion de IP - Indice de Recursos de Investigacion IP</h1></div><div class="el-h2"><h2 data-heading="Resumen" dir="auto" class="heading" id="Resumen_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Resumen</h2></div><div class="el-p"><p dir="auto">Indice maestro que organiza todos los recursos disponibles para la investigacion de direcciones IP. Cada seccion enlaza a un catalogo detallado de herramientas especificas.</p></div><div class="el-h2"><h2 data-heading="Categoria" dir="auto" class="heading" id="Categoria_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Categoria</h2></div><div class="el-p"><p dir="auto">Investigacion de infraestructura / Direcciones IP / Indice maestro.</p></div><div class="el-h2"><h2 data-heading="Herramientas y Recursos" dir="auto" class="heading" id="Herramientas_y_Recursos_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Herramientas y Recursos</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Categoria</th>
+<th dir="ltr">Nota</th>
+<th dir="ltr">Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Repositorio de Amenazas</td>
+<td dir="ltr"><a data-href="threat-intelligence-feeds" href="projects/cti/threat-intelligence-feeds.html" class="internal-link" target="_self" rel="noopener nofollow">threat-intelligence-feeds</a></td>
+<td dir="ltr">Bases de datos de IPs maliciosas</td>
+</tr>
+<tr>
+<td dir="ltr">Data Leaks</td>
+<td dir="ltr"><a data-href="data-breach-search-engines" href="projects/cti/data-breach-search-engines.html" class="internal-link" target="_self" rel="noopener nofollow">data-breach-search-engines</a></td>
+<td dir="ltr">Busqueda de IPs en filtraciones</td>
+</tr>
+<tr>
+<td dir="ltr">Buscadores</td>
+<td dir="ltr"><a data-href="general-search-engines" href="projects/osint-tools/general-search-engines.html" class="internal-link" target="_self" rel="noopener nofollow">general-search-engines</a></td>
+<td dir="ltr">Shodan, Censys, etc.</td>
+</tr>
+<tr>
+<td dir="ltr">WHOIS</td>
+<td dir="ltr"><a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a></td>
+<td dir="ltr">Registro de propiedad de IPs</td>
+</tr>
+<tr>
+<td dir="ltr">Informacion DNS</td>
+<td dir="ltr"><a data-href="dns-tools" href="projects/techint/dns-tools.html" class="internal-link" target="_self" rel="noopener nofollow">dns-tools</a></td>
+<td dir="ltr">Resolucion y registros DNS</td>
+</tr>
+<tr>
+<td dir="ltr">Rangos IP</td>
+<td dir="ltr"><a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a></td>
+<td dir="ltr">Consulta de rangos y bloques IP</td>
+</tr>
+<tr>
+<td dir="ltr">Blacklist-Blocklist</td>
+<td dir="ltr"><a data-href="threat-intelligence-feeds" href="projects/cti/threat-intelligence-feeds.html" class="internal-link" target="_self" rel="noopener nofollow">threat-intelligence-feeds</a></td>
+<td dir="ltr">Verificacion de reputacion</td>
+</tr>
+<tr>
+<td dir="ltr">BGP Seekers</td>
+<td dir="ltr"><a data-href="bgp-seekers" href="projects/techint/bgp-seekers.html" class="internal-link" target="_self" rel="noopener nofollow">bgp-seekers</a></td>
+<td dir="ltr">Monitoreo de rutas BGP</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="Casos de Uso" dir="auto" class="heading" id="Casos_de_Uso_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Casos de Uso</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Investigacion completa de una direccion IP sospechosa</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Atribucion de infraestructura de threat actors</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Analisis de superficie de ataque de una organizacion</li>
+</ul></div><div class="el-h2"><h2 data-heading="Notas" dir="auto" class="heading" id="Notas_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Notas</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Seguir el flujo completo: WHOIS -&gt; DNS -&gt; Rangos IP -&gt; BGP -&gt; Blacklists</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Ver <a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a> para la investigacion complementaria de dominios</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Este indice es parte de la estructura principal de <a data-href="osint-references-master" href="projects/osint-references/osint-references-master.html" class="internal-link" target="_self" rel="noopener nofollow">osint-references-master</a></li>
+</ul></div><div class="el-h2"><h2 data-heading="Desde Inbox: Dominios" dir="auto" class="heading" id="Desde_Inbox_Dominios_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Desde Inbox: Dominios</h2></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Importado desde <code>Inbox/Dominios.md</code> durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="Dominios - Indice de Recursos de Investigacion de Dominios" dir="auto" class="heading" id="Dominios_-_Indice_de_Recursos_de_Investigacion_de_Dominios_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Dominios - Indice de Recursos de Investigacion de Dominios</h1></div><div class="el-h2"><h2 data-heading="Resumen" dir="auto" class="heading" id="Resumen_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Resumen</h2></div><div class="el-p"><p dir="auto">Indice maestro de recursos para la investigacion de dominios. Organiza las herramientas por categoria: amenazas, filtraciones, buscadores, WHOIS y DNS.</p></div><div class="el-h2"><h2 data-heading="Categoria" dir="auto" class="heading" id="Categoria_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Categoria</h2></div><div class="el-p"><p dir="auto">Investigacion de infraestructura / Dominios / Indice maestro.</p></div><div class="el-h2"><h2 data-heading="Herramientas y Recursos" dir="auto" class="heading" id="Herramientas_y_Recursos_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Herramientas y Recursos</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Categoria</th>
+<th dir="ltr">Nota</th>
+<th dir="ltr">Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Repositorio de Amenazas</td>
+<td dir="ltr"><a data-href="threat-intelligence-feeds" href="projects/cti/threat-intelligence-feeds.html" class="internal-link" target="_self" rel="noopener nofollow">threat-intelligence-feeds</a></td>
+<td dir="ltr">Dominios maliciosos conocidos</td>
+</tr>
+<tr>
+<td dir="ltr">Data Leaks</td>
+<td dir="ltr"><a data-href="data-breach-search-engines" href="projects/cti/data-breach-search-engines.html" class="internal-link" target="_self" rel="noopener nofollow">data-breach-search-engines</a></td>
+<td dir="ltr">Dominios en filtraciones</td>
+</tr>
+<tr>
+<td dir="ltr">Buscadores</td>
+<td dir="ltr"><a data-href="general-search-engines" href="projects/osint-tools/general-search-engines.html" class="internal-link" target="_self" rel="noopener nofollow">general-search-engines</a></td>
+<td dir="ltr">Busqueda de infraestructura</td>
+</tr>
+<tr>
+<td dir="ltr">WHOIS</td>
+<td dir="ltr"><a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a></td>
+<td dir="ltr">Registro de propiedad de dominios</td>
+</tr>
+<tr>
+<td dir="ltr">Informacion DNS</td>
+<td dir="ltr"><a data-href="dns-tools" href="projects/techint/dns-tools.html" class="internal-link" target="_self" rel="noopener nofollow">dns-tools</a></td>
+<td dir="ltr">Registros DNS del dominio</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="Casos de Uso" dir="auto" class="heading" id="Casos_de_Uso_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Casos de Uso</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Investigacion completa de un dominio sospechoso</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Atribucion de infraestructura de campanas maliciosas</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Analisis de superficie de ataque</li>
+</ul></div><div class="el-h2"><h2 data-heading="Notas" dir="auto" class="heading" id="Notas_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Notas</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Flujo tipico: WHOIS -&gt; DNS -&gt; Buscadores -&gt; Data Leaks</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Ver <a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a> para la investigacion complementaria de IPs</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Ver <a data-href="web-history-capture" href="projects/techint/web-history-capture.html" class="internal-link" target="_self" rel="noopener nofollow">web-history-capture</a> para herramientas adicionales de investigacion web</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>Ver <a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a> para herramientas de enumeracion</li>
+</ul></div><div class="el-h2"><h2 data-heading="Desde Inbox: Enumeración o Toma de Control de Subdominios" dir="auto" class="heading" id="Desde_Inbox_Enumeración_o_Toma_de_Control_de_Subdominios_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Desde Inbox: Enumeración o Toma de Control de Subdominios</h2></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Importado desde <code>Inbox/Enumeración o Toma de Control de Subdominios.md</code> durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="Enumeración y Toma de Control de Subdominios — Herramientas" dir="auto" class="heading" id="Enumeración_y_Toma_de_Control_de_Subdominios_—_Herramientas_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Enumeración y Toma de Control de Subdominios — Herramientas</h1></div><div class="el-h2"><h2 data-heading="Resumen" dir="auto" class="heading" id="Resumen_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Resumen</h2></div><div class="el-p"><p dir="auto">Catálogo masivo de ~50 herramientas GitHub para pentesting de infraestructura web: enumeración de subdominios (subDomainsBrute, Sublist3r, Aquatone, Amass), fingerprinting web (WhatWeb, FingerPrint), escaneo de vulnerabilidades (XSS con DalFox/PwnXSS/DSXS, WAF bypass con WhatWaf), descubrimiento de directorios (dirsearch, DirBrute, wfuzz), análisis de infraestructura (bannerscan, domain_analyzer, cipherscan) y detección de CDN (whichCDN, xcdn). Cada entrada incluye enlace directo al repositorio y descripción breve.</p></div><div class="el-h2"><h2 data-heading="Herramientas" dir="auto" class="heading" id="Herramientas_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Herramientas</h2></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/lijiejie/subDomainsBrute" target="_self">https://github.com/lijiejie/subDomainsBrute</a> - Herramienta clásica de enumeración de subdominios por lijiejie. 🔍🔒🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/ring04h/wydomain" target="_self">https://github.com/ring04h/wydomain</a> - Una herramienta de enumeración de subdominios rápida y precisa por ringzero. 🏹🔍🎯</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/le4f/dnsmaper" target="_self">https://github.com/le4f/dnsmaper</a> - Herramienta de enumeración de subdominios con registro de mapas. 🗺️🔍🌐<br>
+<a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/We5ter/GSDF" target="_self">https://github.com/We5ter/GSDF</a> - Enumeración de subdominios a través de la transparencia de certificados de Google. 🔍🔒🔍</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/mandatoryprogrammer/cloudflare_enum" target="_self">https://github.com/mandatoryprogrammer/cloudflare_enum</a> - Enumeración de subdominios a través de CloudFlare. ☁️🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/guelfoweb/knock" target="_self">https://github.com/guelfoweb/knock</a> - Escaneo de subdominios con Knock. 👊🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/exp-db/PythonPool/tree/master/Tools/DomainSeeker" target="_self">https://github.com/exp-db/PythonPool/tree/master/Tools/DomainSeeker</a> - Una herramienta de enumeración de subdominios de Python integrada. 🐍🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/code-scan/BroDomain" target="_self">https://github.com/code-scan/BroDomain</a> - Encuentra subdominios relacionados. 👥🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/chuhades/dnsbrute" target="_self">https://github.com/chuhades/dnsbrute</a> - Una herramienta rápida de brute force de dominios. ⏩🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/yanxiu0614/subdomain3" target="_self">https://github.com/yanxiu0614/subdomain3</a> - Una herramienta simple y rápida para forzar subdominios. 🔍🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/michenriksen/aquatone" target="_self">https://github.com/michenriksen/aquatone</a> - Una poderosa herramienta de subdominios y detección de toma de control de dominios. 🔍🔍🚩</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/evilsocket/dnssearch" target="_self">https://github.com/evilsocket/dnssearch</a> - Una herramienta de enumeración de subdominios. 🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/reconned/domained" target="_self">https://github.com/reconned/domained</a> - Herramientas de enumeración de subdominios para la caza de errores. 🔍🎯🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/bit4woo/Teemo" target="_self">https://github.com/bit4woo/Teemo</a> - Una herramienta de colección de nombres de dominio y direcciones de correo electrónico. 📧🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/laramies/theHarvester" target="_self">https://github.com/laramies/theHarvester</a> - Herramienta de recolección de correos electrónicos, subdominios y nombres de personas. 📧🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/nmalcolm/Inventus" target="_self">https://github.com/nmalcolm/Inventus</a> - Una araña diseñada para encontrar subdominios de un dominio específico rastreándolo. 🕷️🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/aboul3la/Sublist3r" target="_self">https://github.com/aboul3la/Sublist3r</a> - Herramienta rápida de enumeración de subdominios para probadores de penetración. 🔍🔍🌐</p></div><div class="el-p"><p dir="auto"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/jonluca/Anubis" target="_self">https://github.com/jonluca/Anubis</a> - Herramienta de enumeración y recopilación de información de subdominios. 🔍📈🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/urbanadventurer/whatweb" target="_self">https://github.com/urbanadventurer/whatweb</a> - Identificador de huellas digitales de sitios web 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/tanjiti/FingerPrint" target="_self">https://github.com/tanjiti/FingerPrint</a> - Otro identificador de huellas digitales de sitios web 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/nanshihui/Scan-T" target="_self">https://github.com/nanshihui/Scan-T</a> - Un nuevo rastreador basado en Python con más funciones, incluida la búsqueda de huellas digitales de red 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/OffensivePython/Nscan" target="_self">https://github.com/OffensivePython/Nscan</a> - Escáner rápido de Internet en toda la red 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/ywolf/F-NAScan" target="_self">https://github.com/ywolf/F-NAScan</a> - Script para escanear información de activos de red 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/maurosoria/dirsearch" target="_self">https://github.com/maurosoria/dirsearch</a> - Escáner de rutas web 🛣️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/x0day/bannerscan" target="_self">https://github.com/x0day/bannerscan</a> - Escáner de banners de red con rutas 📟</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/RASSec/RASscan" target="_self">https://github.com/RASSec/RASscan</a> - Escáner interno de puertos y servicios de red 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/3xp10it/bypass_waf" target="_self">https://github.com/3xp10it/bypass_waf</a> - Herramienta de omisión automática de WAF 🛡️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/3xp10it/xcdn" target="_self">https://github.com/3xp10it/xcdn</a> - Intenta encontrar la dirección IP real detrás de CDN 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/Xyntax/BingC" target="_self">https://github.com/Xyntax/BingC</a> - Consulta C / lado detenido basada en el motor de búsqueda Bing, con soporte para API 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/Xyntax/DirBrute" target="_self">https://github.com/Xyntax/DirBrute</a> - Herramienta de enumeración de directorios web de múltiples hilos 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/zer0h/httpscan" target="_self">https://github.com/zer0h/httpscan</a> - Detector de servicios HTTP con rastreador de IP/CIDR 🚀</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/lietdai/doom" target="_self">https://github.com/lietdai/doom</a> - Escáner de vulnerabilidades de puertos IP distribuidos basado en Thorn 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/chichou/grab.js" target="_self">https://github.com/chichou/grab.js</a> - Herramienta rápida de captura de banners TCP, similar a zgrab pero compatible con muchos más protocolos 📟</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/Nitr4x/whichCDN" target="_self">https://github.com/Nitr4x/whichCDN</a> - Detecta si un sitio web dado está protegido por una CDN 🛡️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/secfree/bcrpscan" target="_self">https://github.com/secfree/bcrpscan</a> - Escáner de rutas web basado en resultados de rastreo 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/mozilla/ssh_scan" target="_self">https://github.com/mozilla/ssh_scan</a> - Prototipo de escáner de configuración y políticas SSH 📡</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/18F/domain-scan" target="_self">https://github.com/18F/domain-scan</a> - Escanea dominios para obtener datos sobre su configuración de HTTPS y otras cosas diversas 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/ggusoft/inforfinder" target="_self">https://github.com/ggusoft/inforfinder</a> - Herramienta para recopilar información de cualquier dominio que apunte a un servidor e identificador de huellas digitales 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/boy-hack/gwhatweb" target="_self">https://github.com/boy-hack/gwhatweb</a> - Identificador de huellas digitales para CMS 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/Mosuan/FileScan" target="_self">https://github.com/Mosuan/FileScan</a> - Escáner de archivos sensibles 📁</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/Xyntax/FileSensor" target="_self">https://github.com/Xyntax/FileSensor</a> - Herramienta de detección de archivos dinámicos basada en rastreador 🚀</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/deibit/cansina" target="_self">https://github.com/deibit/cansina</a> - Herramienta de descubrimiento de contenido web 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/mozilla/cipherscan" target="_self">https://github.com/mozilla/cipherscan</a> - Una forma muy simple de averiguar qué suites de cifrado SSL son compatibles con un objetivo 📟</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/xmendez/wfuzz" target="_self">https://github.com/xmendez/wfuzz</a> - Marco de trabajo de aplicación web y escáner de contenido web 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/s0md3v/Breacher" target="_self">https://github.com/s0md3v/Breacher</a> - Un buscador de paneles de administración avanzado y multihilo escrito en Python 🛡️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/ztgrace/changeme" target="_self">https://github.com/ztgrace/changeme</a> - Un escáner de credenciales predeterminadas 🗝️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/medbenali/CyberScan" target="_self">https://github.com/medbenali/CyberScan</a> - Una herramienta de pruebas de penetración de código abierto que puede analizar paquetes, decodificar, escanear puertos, hacer ping y geolocalizar una IP 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/m0nad/HellRaiser" target="_self">https://github.com/m0nad/HellRaiser</a> - Escanea HellRaiser con nmap y correlaciona los cpe encontrados con cve-search para enumerar vulnerabilidades 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/scipag/vulscan" target="_self">https://github.com/scipag/vulscan</a> - Escaneo avanzado de vulnerabilidades con Nmap NSE 🚀</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/jekyc/wig" target="_self">https://github.com/jekyc/wig</a> - Herramienta de recopilación de información de aplicaciones web 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/eldraco/domain_analyzer" target="_self">https://github.com/eldraco/domain_analyzer</a> - Analiza la seguridad de cualquier dominio encontrando toda la información posible 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/cloudtracer/paskto" target="_self">https://github.com/cloudtracer/paskto</a> - Escáner de directorios pasivo y rastreador web basado en la base de datos de Nikto 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/zerokeeper/WebEye" target="_self">https://github.com/zerokeeper/WebEye</a> - Un identificador de servicios web y WAF 🕵️‍♂️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/m3liot/shcheck" target="_self">https://github.com/m3liot/shcheck</a> - Verifica solo las cabeceras de seguridad en un sitio web objetivo 🛡️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/aipengjie/sensitivefilescan" target="_self">https://github.com/aipengjie/sensitivefilescan</a> - Un escáner de archivos sensibles rápido e impresionante 📁</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/fnk0c/cangibrina" target="_self">https://github.com/fnk0c/cangibrina</a> - Un buscador de paneles (admin) rápido y poderoso 🚀</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/n4xh4ck5/CMSsc4n" target="_self">https://github.com/n4xh4ck5/CMSsc4n</a> - Herramienta para identificar si un dominio es un CMS como WordPress, Moodle, Joomla 📦</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/Ekultek/WhatWaf" target="_self">https://github.com/Ekultek/WhatWaf</a> - Detecta y omite firewalls de aplicaciones web y sistemas de protección 🛡️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/dzonerzy/goWAPT" target="_self">https://github.com/dzonerzy/goWAPT</a> - Herramienta de prueba de penetración de aplicaciones web Go y herramienta de prueba de aplicaciones web 🌐</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/blackye/webdirdig" target="_self">https://github.com/blackye/webdirdig</a> - Escáner de archivos sensibles 📁</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/boy-hack/w8fuckcdn" target="_self">https://github.com/boy-hack/w8fuckcdn</a> - Obtén la dirección IP real del sitio web escaneando toda la red 🌐</p></div><div class="el-p"><p dir="auto"> <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/stamparm/DSXS" target="_self">https://github.com/stamparm/DSXS</a> - Un escáner completamente funcional de vulnerabilidad de cross-site scripting, compatible con parámetros GET y POST, y escrito en menos de 100 líneas de código 🏴‍☠️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/fcavallarin/domdig" target="_self">https://github.com/fcavallarin/domdig</a> - Escáner de DOM XSS para aplicaciones de página única 🕷️</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/lwzSoviet/NoXss" target="_self">https://github.com/lwzSoviet/NoXss</a> - Escáner de XSS reflejado y DOM-XSS más rápido basado en Phantomjs 🎭</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/pwn0sec/PwnXSS" target="_self">https://github.com/pwn0sec/PwnXSS</a> - Un potente escáner de XSS hecho en Python 3.7 🚀</p></div><div class="el-p"><p dir="auto">🔍 <a rel="noopener nofollow" class="external-link is-unresolved" href="https://github.com/hahwul/dalfox" target="_self">https://github.com/hahwul/dalfox</a> - Herramienta de análisis de parámetros y escaneo de XSS basada en golang 🎯</p></div><div class="el-h2"><h2 data-heading="Desde Inbox: Rangos IP" dir="auto" class="heading" id="Desde_Inbox_Rangos_IP_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Desde Inbox: Rangos IP</h2></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Importado desde <code>Inbox/Rangos IP.md</code> durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="Herramientas de Consulta de Rangos IP y Dominios" dir="auto" class="heading" id="Herramientas_de_Consulta_de_Rangos_IP_y_Dominios_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Herramientas de Consulta de Rangos IP y Dominios</h1></div><div class="el-h2"><h2 data-heading="Resumen" dir="auto" class="heading" id="Resumen_3"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Resumen</h2></div><div class="el-p"><p dir="auto">Herramientas para consultar rangos de direcciones IP, asignaciones de bloques CIDR y relaciones entre IPs y dominios. Esenciales para mapear la infraestructura de un objetivo.</p></div><div class="el-h2"><h2 data-heading="Categoria" dir="auto" class="heading" id="Categoria_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Categoria</h2></div><div class="el-p"><p dir="auto">Rangos IP / Registro de IPs / Inteligencia de infraestructura.</p></div><div class="el-h2"><h2 data-heading="Herramientas y Recursos" dir="auto" class="heading" id="Herramientas_y_Recursos_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Herramientas y Recursos</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Herramienta</th>
+<th dir="ltr">Enlace</th>
+<th dir="ltr">Descripcion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">RIPE Database</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://www.ripe.net/manage-ips-and-asns/db" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.ripe.net/manage-ips-and-asns/db" target="_self">RIPE</a></td>
+<td dir="ltr">Base de datos del registro europeo de IPs y ASNs</td>
+</tr>
+<tr>
+<td dir="ltr">DomainTools</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://www.domaintools.com/" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.domaintools.com/" target="_self">DomainTools</a></td>
+<td dir="ltr">Plataforma de inteligencia de dominios e IPs</td>
+</tr>
+<tr>
+<td dir="ltr">VirusTotal</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://www.virustotal.com/" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.virustotal.com/" target="_self">VirusTotal</a></td>
+<td dir="ltr">Analisis multimotor de IPs, dominios y ficheros</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="Casos de Uso" dir="auto" class="heading" id="Casos_de_Uso_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Casos de Uso</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Consultar a que organizacion pertenece un rango de IPs</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Identificar todos los dominios alojados en un rango IP</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Mapear la infraestructura de red de un objetivo</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>Correlacionar IPs con dominios maliciosos</li>
+</ul></div><div class="el-h2"><h2 data-heading="Notas" dir="auto" class="heading" id="Notas_2"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Notas</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>RIPE cubre Europa, Oriente Medio y Asia Central; para otras regiones usar ARIN, APNIC, LACNIC o AFRINIC</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Ver <a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a> para consultas WHOIS de dominios</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Ver <a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a> para herramientas de geolocalizacion de IPs</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>Ver <a data-href="bgp-seekers" href="projects/techint/bgp-seekers.html" class="internal-link" target="_self" rel="noopener nofollow">bgp-seekers</a> para consultas de enrutamiento BGP</li>
+</ul></div><div class="el-h2"><h2 data-heading="Desde Inbox: WHOIS" dir="auto" class="heading" id="Desde_Inbox_WHOIS_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Desde Inbox: WHOIS</h2></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Importado desde <code>Inbox/WHOIS.md</code> durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="WHOIS - Herramientas de Consulta WHOIS y Registro de Dominios" dir="auto" class="heading" id="WHOIS_-_Herramientas_de_Consulta_WHOIS_y_Registro_de_Dominios_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>WHOIS - Herramientas de Consulta WHOIS y Registro de Dominios</h1></div><div class="el-h2"><h2 data-heading="Resumen" dir="auto" class="heading" id="Resumen_4"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Resumen</h2></div><div class="el-p"><p dir="auto">Herramientas para consultar registros WHOIS de dominios: informacion de registrante, fechas de registro, servidores DNS y datos de contacto. Fundamentales en cualquier investigacion de infraestructura.</p></div><div class="el-h2"><h2 data-heading="Categoria" dir="auto" class="heading" id="Categoria_3"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Categoria</h2></div><div class="el-p"><p dir="auto">Consulta WHOIS / Registro de dominios / Inteligencia de infraestructura.</p></div><div class="el-h2"><h2 data-heading="Herramientas y Recursos" dir="auto" class="heading" id="Herramientas_y_Recursos_3"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Herramientas y Recursos</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Herramienta</th>
+<th dir="ltr">Enlace</th>
+<th dir="ltr">Descripcion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">who.is</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://who.is/" rel="noopener nofollow" class="external-link is-unresolved" href="https://who.is/" target="_self">who.is</a></td>
+<td dir="ltr">Consulta WHOIS con interfaz limpia y datos completos</td>
+</tr>
+<tr>
+<td dir="ltr">DomainTools</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://www.domaintools.com/" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.domaintools.com/" target="_self">DomainTools</a></td>
+<td dir="ltr">Plataforma completa de inteligencia WHOIS e historico</td>
+</tr>
+<tr>
+<td dir="ltr">HackerTarget WHOIS</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://hackertarget.com/whois-lookup/" rel="noopener nofollow" class="external-link is-unresolved" href="https://hackertarget.com/whois-lookup/" target="_self">HackerTarget</a></td>
+<td dir="ltr">Consulta WHOIS gratuita de HackerTarget</td>
+</tr>
+<tr>
+<td dir="ltr">VirusTotal</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://www.virustotal.com/" rel="noopener nofollow" class="external-link is-unresolved" href="https://www.virustotal.com/" target="_self">VirusTotal</a></td>
+<td dir="ltr">Analisis multimotor que incluye datos WHOIS</td>
+</tr>
+<tr>
+<td dir="ltr">Domain Dossier</td>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="https://centralops.net/co/DomainDossier.aspx" rel="noopener nofollow" class="external-link is-unresolved" href="https://centralops.net/co/DomainDossier.aspx" target="_self">CentralOps</a></td>
+<td dir="ltr">Dossier completo de dominio: WHOIS, DNS, traceroute</td>
+</tr>
+</tbody>
+</table></div><div class="el-h2"><h2 data-heading="Casos de Uso" dir="auto" class="heading" id="Casos_de_Uso_3"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Casos de Uso</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Obtener datos de registro de un dominio sospechoso</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Identificar al registrante de un dominio (cuando no hay privacy)</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Verificar fechas de creacion y expiracion de dominios</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>Correlacionar dominios por datos compartidos de registrante</li>
+</ul></div><div class="el-h2"><h2 data-heading="Notas" dir="auto" class="heading" id="Notas_3"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Notas</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>DomainTools ofrece el mejor historico de WHOIS (WHOIS history)</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Muchos dominios usan servicios de privacidad que ocultan datos del registrante</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Domain Dossier de CentralOps ofrece el informe mas completo en una sola consulta</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>Ver <a data-href="web-history-capture" href="projects/techint/web-history-capture.html" class="internal-link" target="_self" rel="noopener nofollow">web-history-capture</a> para herramientas de investigacion de sitios web</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>Ver <a data-href="domain-ip-research" href="projects/techint/domain-ip-research.html" class="internal-link" target="_self" rel="noopener nofollow">domain-ip-research</a> para consulta de bloques IP asociados</li>
+</ul></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-techint-domain-network" href="themes/tema-techint-domain-network.html" class="internal-link" target="_self" rel="noopener nofollow">tema-techint-domain-network</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Domain_and_IP_Research_0" data-path="#Domain_and_IP_Research_0"><div class="tree-item-inner heading-link" heading-name="Domain and IP Research">Domain and IP Research</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/domain-ip-research.html#Domain_and_IP_Research_1" data-path="#Domain_and_IP_Research_1"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Domain and IP Research">Domain and IP Research</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Recursos_(de_awesome-osint)_0" data-path="#Recursos_(de_awesome-osint)_0"><div class="tree-item-inner heading-link" heading-name="Recursos (de awesome-osint)">Recursos (de awesome-osint)</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/domain-ip-research.html#Tambien_desde_OSINT_Bible_—_7._Domain_/_IP_/_DNS_0" data-path="#Tambien_desde_OSINT_Bible_—_7._Domain_/_IP_/_DNS_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Tambien desde OSINT Bible — 7. Domain / IP / DNS">Tambien desde OSINT Bible — 7. Domain / IP / DNS</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#7.1_Google_Dorks_–_Domains_0" data-path="#7.1_Google_Dorks_–_Domains_0"><div class="tree-item-inner heading-link" heading-name="7.1 Google Dorks – Domains">7.1 Google Dorks – Domains</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Desde_Inbox_Direccion_de_IP_0" data-path="#Desde_Inbox_Direccion_de_IP_0"><div class="tree-item-inner heading-link" heading-name="Desde Inbox: Direccion de IP">Desde Inbox: Direccion de IP</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/domain-ip-research.html#Direccion_de_IP_-_Indice_de_Recursos_de_Investigacion_IP_0" data-path="#Direccion_de_IP_-_Indice_de_Recursos_de_Investigacion_IP_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Direccion de IP - Indice de Recursos de Investigacion IP">Direccion de IP - Indice de Recursos de Investigacion IP</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Resumen_0" data-path="#Resumen_0"><div class="tree-item-inner heading-link" heading-name="Resumen">Resumen</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Categoria_0" data-path="#Categoria_0"><div class="tree-item-inner heading-link" heading-name="Categoria">Categoria</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Herramientas_y_Recursos_0" data-path="#Herramientas_y_Recursos_0"><div class="tree-item-inner heading-link" heading-name="Herramientas y Recursos">Herramientas y Recursos</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Casos_de_Uso_0" data-path="#Casos_de_Uso_0"><div class="tree-item-inner heading-link" heading-name="Casos de Uso">Casos de Uso</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Notas_0" data-path="#Notas_0"><div class="tree-item-inner heading-link" heading-name="Notas">Notas</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Desde_Inbox_Dominios_0" data-path="#Desde_Inbox_Dominios_0"><div class="tree-item-inner heading-link" heading-name="Desde Inbox: Dominios">Desde Inbox: Dominios</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/domain-ip-research.html#Dominios_-_Indice_de_Recursos_de_Investigacion_de_Dominios_0" data-path="#Dominios_-_Indice_de_Recursos_de_Investigacion_de_Dominios_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Dominios - Indice de Recursos de Investigacion de Dominios">Dominios - Indice de Recursos de Investigacion de Dominios</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Resumen_1" data-path="#Resumen_1"><div class="tree-item-inner heading-link" heading-name="Resumen">Resumen</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Categoria_1" data-path="#Categoria_1"><div class="tree-item-inner heading-link" heading-name="Categoria">Categoria</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Herramientas_y_Recursos_1" data-path="#Herramientas_y_Recursos_1"><div class="tree-item-inner heading-link" heading-name="Herramientas y Recursos">Herramientas y Recursos</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Casos_de_Uso_1" data-path="#Casos_de_Uso_1"><div class="tree-item-inner heading-link" heading-name="Casos de Uso">Casos de Uso</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Notas_1" data-path="#Notas_1"><div class="tree-item-inner heading-link" heading-name="Notas">Notas</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Desde_Inbox_Enumeración_o_Toma_de_Control_de_Subdominios_0" data-path="#Desde_Inbox_Enumeración_o_Toma_de_Control_de_Subdominios_0"><div class="tree-item-inner heading-link" heading-name="Desde Inbox: Enumeración o Toma de Control de Subdominios">Desde Inbox: Enumeración o Toma de Control de Subdominios</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/domain-ip-research.html#Enumeración_y_Toma_de_Control_de_Subdominios_—_Herramientas_0" data-path="#Enumeración_y_Toma_de_Control_de_Subdominios_—_Herramientas_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Enumeración y Toma de Control de Subdominios — Herramientas">Enumeración y Toma de Control de Subdominios — Herramientas</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Resumen_2" data-path="#Resumen_2"><div class="tree-item-inner heading-link" heading-name="Resumen">Resumen</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Herramientas_0" data-path="#Herramientas_0"><div class="tree-item-inner heading-link" heading-name="Herramientas">Herramientas</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Desde_Inbox_Rangos_IP_0" data-path="#Desde_Inbox_Rangos_IP_0"><div class="tree-item-inner heading-link" heading-name="Desde Inbox: Rangos IP">Desde Inbox: Rangos IP</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/domain-ip-research.html#Herramientas_de_Consulta_de_Rangos_IP_y_Dominios_0" data-path="#Herramientas_de_Consulta_de_Rangos_IP_y_Dominios_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Herramientas de Consulta de Rangos IP y Dominios">Herramientas de Consulta de Rangos IP y Dominios</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Resumen_3" data-path="#Resumen_3"><div class="tree-item-inner heading-link" heading-name="Resumen">Resumen</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Categoria_2" data-path="#Categoria_2"><div class="tree-item-inner heading-link" heading-name="Categoria">Categoria</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Herramientas_y_Recursos_2" data-path="#Herramientas_y_Recursos_2"><div class="tree-item-inner heading-link" heading-name="Herramientas y Recursos">Herramientas y Recursos</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Casos_de_Uso_2" data-path="#Casos_de_Uso_2"><div class="tree-item-inner heading-link" heading-name="Casos de Uso">Casos de Uso</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Notas_2" data-path="#Notas_2"><div class="tree-item-inner heading-link" heading-name="Notas">Notas</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Desde_Inbox_WHOIS_0" data-path="#Desde_Inbox_WHOIS_0"><div class="tree-item-inner heading-link" heading-name="Desde Inbox: WHOIS">Desde Inbox: WHOIS</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/domain-ip-research.html#WHOIS_-_Herramientas_de_Consulta_WHOIS_y_Registro_de_Dominios_0" data-path="#WHOIS_-_Herramientas_de_Consulta_WHOIS_y_Registro_de_Dominios_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="WHOIS - Herramientas de Consulta WHOIS y Registro de Dominios">WHOIS - Herramientas de Consulta WHOIS y Registro de Dominios</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Resumen_4" data-path="#Resumen_4"><div class="tree-item-inner heading-link" heading-name="Resumen">Resumen</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Categoria_3" data-path="#Categoria_3"><div class="tree-item-inner heading-link" heading-name="Categoria">Categoria</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Herramientas_y_Recursos_3" data-path="#Herramientas_y_Recursos_3"><div class="tree-item-inner heading-link" heading-name="Herramientas y Recursos">Herramientas y Recursos</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Casos_de_Uso_3" data-path="#Casos_de_Uso_3"><div class="tree-item-inner heading-link" heading-name="Casos de Uso">Casos de Uso</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Notas_3" data-path="#Notas_3"><div class="tree-item-inner heading-link" heading-name="Notas">Notas</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/domain-ip-research.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

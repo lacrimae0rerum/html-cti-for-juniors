@@ -1,0 +1,501 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>Network Reconnaissance Report — plantilla</title>
+<base href="../..">
+<meta name="pathname" content="templates/reportes-osint/plantilla-network-recon.html">
+<meta name="description" content="CTI-Juniors - Network Reconnaissance Report — plantilla">
+<meta property="og:title" content="Network Reconnaissance Report — plantilla">
+<meta property="og:description" content="CTI-Juniors - Network Reconnaissance Report — plantilla">
+<meta property="og:type" content="website">
+<meta property="og:url" content="templates/reportes-osint/plantilla-network-recon.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"Network Reconnaissance Report — plantilla"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"OSINT/osint-templates/investigation-reports/osint_network_recon_template.md"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/osint
+  <span class="token punctuation">-</span> topic/report<span class="token punctuation">-</span>writing
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling
+<span class="token key atrule">attachments</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token string">"[[osint-templates/OSINT Network Reconnaissance Report Template.pdf]]"</span></code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="Network_Reconnaissance_Report_—_plantilla_0">Network Reconnaissance Report — plantilla</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="Network Reconnaissance Report" dir="auto" class="heading" id="Network_Reconnaissance_Report_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Network Reconnaissance Report</h1></div><div class="el-p"><p dir="auto"><strong>Report ID:</strong> [NR-YYYY-MM-DD-XXX]<br>
+<strong>Classification:</strong> [Confidential/Internal/Public]<br>
+<strong>Distribution:</strong> [Authorized Personnel Only]<br>
+<strong>Date:</strong> [Report Generation Date]<br>
+<strong>Analyst:</strong> [Your Name/Team]<br>
+<strong>Version:</strong> [1.0]</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Executive Summary" dir="auto" class="heading" id="Executive_Summary_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Executive Summary</h2></div><div class="el-p"><p dir="auto">[Provide a high-level overview of the reconnaissance findings, key discoveries, and overall security posture assessment. This should be 2-3 paragraphs maximum, suitable for management consumption.]</p></div><div class="el-p"><p dir="auto"><strong>Key Findings:</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>[Critical finding 1]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>[Critical finding 2]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>[Critical finding 3]</li>
+</ul></div><div class="el-p"><p dir="auto"><strong>Risk Level:</strong> [Critical/High/Medium/Low]</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="1. Scope and Objectives" dir="auto" class="heading" id="1._Scope_and_Objectives_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. Scope and Objectives</h2></div><div class="el-h3"><h3 data-heading="1.1 Target Information" dir="auto" class="heading" id="1.1_Target_Information_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1.1 Target Information</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Organization Name:</strong> [Target Organization]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Primary Domain(s):</strong> [example.com, subdomain.example.com]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>IP Range(s):</strong> [XXX.XXX.XXX.XXX/XX]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>ASN(s):</strong> [AS Numbers if applicable]</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Industry/Sector:</strong> [Technology, Finance, Healthcare, etc.]</li>
+</ul></div><div class="el-h3"><h3 data-heading="1.2 Reconnaissance Objectives" dir="auto" class="heading" id="1.2_Reconnaissance_Objectives_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1.2 Reconnaissance Objectives</h3></div><div class="el-ul"><ul class="contains-task-list has-list-bullet">
+<li data-line="0" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="0" type="checkbox" class="task-list-item-checkbox">Domain enumeration and mapping</li>
+<li data-line="1" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="1" type="checkbox" class="task-list-item-checkbox">Subdomain discovery</li>
+<li data-line="2" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="2" type="checkbox" class="task-list-item-checkbox">IP range identification</li>
+<li data-line="3" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="3" type="checkbox" class="task-list-item-checkbox">Service enumeration</li>
+<li data-line="4" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="4" type="checkbox" class="task-list-item-checkbox">Technology stack identification</li>
+<li data-line="5" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="5" type="checkbox" class="task-list-item-checkbox">Email harvesting</li>
+<li data-line="6" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="6" type="checkbox" class="task-list-item-checkbox">Social media intelligence</li>
+<li data-line="7" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="7" type="checkbox" class="task-list-item-checkbox">DNS analysis</li>
+<li data-line="8" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="8" type="checkbox" class="task-list-item-checkbox">Certificate transparency analysis</li>
+<li data-line="9" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="9" type="checkbox" class="task-list-item-checkbox">Other: [Specify]</li>
+</ul></div><div class="el-h3"><h3 data-heading="1.3 Time Frame" dir="auto" class="heading" id="1.3_Time_Frame_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1.3 Time Frame</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Start Date:</strong> [YYYY-MM-DD]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>End Date:</strong> [YYYY-MM-DD]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Total Duration:</strong> [X days/hours]</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="2. Methodology" dir="auto" class="heading" id="2._Methodology_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. Methodology</h2></div><div class="el-h3"><h3 data-heading="2.1 OSINT Sources Used" dir="auto" class="heading" id="2.1_OSINT_Sources_Used_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.1 OSINT Sources Used</h3></div><div class="el-ul"><ul class="contains-task-list has-list-bullet">
+<li data-line="0" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="0" type="checkbox" class="task-list-item-checkbox">Search engines (Google, Bing, DuckDuckGo)</li>
+<li data-line="1" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="1" type="checkbox" class="task-list-item-checkbox">DNS enumeration tools</li>
+<li data-line="2" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="2" type="checkbox" class="task-list-item-checkbox">Certificate transparency logs</li>
+<li data-line="3" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="3" type="checkbox" class="task-list-item-checkbox">Social media platforms</li>
+<li data-line="4" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="4" type="checkbox" class="task-list-item-checkbox">Professional networks (LinkedIn, etc.)</li>
+<li data-line="5" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="5" type="checkbox" class="task-list-item-checkbox">Public repositories (GitHub, GitLab)</li>
+<li data-line="6" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="6" type="checkbox" class="task-list-item-checkbox">Job posting sites</li>
+<li data-line="7" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="7" type="checkbox" class="task-list-item-checkbox">Company websites and documentation</li>
+<li data-line="8" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="8" type="checkbox" class="task-list-item-checkbox">Archive.org (Wayback Machine)</li>
+<li data-line="9" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="9" type="checkbox" class="task-list-item-checkbox">Shodan/Censys</li>
+<li data-line="10" data-task="" class="task-list-item" dir="auto"><span class="list-bullet"></span><input data-line="10" type="checkbox" class="task-list-item-checkbox">Other: [Specify tools and sources]</li>
+</ul></div><div class="el-h3"><h3 data-heading="2.2 Tools and Techniques" dir="auto" class="heading" id="2.2_Tools_and_Techniques_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.2 Tools and Techniques</h3></div><div class="el-pre"><pre><code data-line="0">Primary Tools:
+- [Tool Name] - [Purpose]
+- [Tool Name] - [Purpose]
+- [Tool Name] - [Purpose]
+
+Passive Reconnaissance Tools:
+- [Tool Name] - [Purpose]
+- [Tool Name] - [Purpose]
+
+Verification Tools:
+- [Tool Name] - [Purpose]
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-h3"><h3 data-heading="2.3 Limitations and Constraints" dir="auto" class="heading" id="2.3_Limitations_and_Constraints_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.3 Limitations and Constraints</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>[Legal and ethical boundaries observed]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>[Technical limitations encountered]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>[Time or resource constraints]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>[Data availability limitations]</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="3. Network Infrastructure Analysis" dir="auto" class="heading" id="3._Network_Infrastructure_Analysis_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. Network Infrastructure Analysis</h2></div><div class="el-h3"><h3 data-heading="3.1 Domain Analysis" dir="auto" class="heading" id="3.1_Domain_Analysis_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3.1 Domain Analysis</h3></div><div class="el-p"><p dir="auto"><strong>Primary Domain:</strong> [example.com]</p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Attribute</th>
+<th dir="ltr">Value</th>
+<th dir="ltr">Source</th>
+<th dir="ltr">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Registrar</td>
+<td dir="ltr">[Company Name]</td>
+<td dir="ltr">WHOIS</td>
+<td dir="ltr">[Additional context]</td>
+</tr>
+<tr>
+<td dir="ltr">Registration Date</td>
+<td dir="ltr">[YYYY-MM-DD]</td>
+<td dir="ltr">WHOIS</td>
+<td dir="ltr">[Age analysis]</td>
+</tr>
+<tr>
+<td dir="ltr">Expiration Date</td>
+<td dir="ltr">[YYYY-MM-DD]</td>
+<td dir="ltr">WHOIS</td>
+<td dir="ltr">[Renewal status]</td>
+</tr>
+<tr>
+<td dir="ltr">Name Servers</td>
+<td dir="ltr">[ns1.example.com]</td>
+<td dir="ltr">DNS</td>
+<td dir="ltr">[Provider analysis]</td>
+</tr>
+<tr>
+<td dir="ltr">MX Records</td>
+<td dir="ltr">[mail.example.com]</td>
+<td dir="ltr">DNS</td>
+<td dir="ltr">[Email infrastructure]</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="3.2 Subdomain Enumeration" dir="auto" class="heading" id="3.2_Subdomain_Enumeration_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3.2 Subdomain Enumeration</h3></div><div class="el-p"><p dir="auto"><strong>Total Subdomains Discovered:</strong> [Number]</p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Subdomain</th>
+<th dir="ltr">IP Address</th>
+<th dir="ltr">Status</th>
+<th dir="ltr">Services</th>
+<th dir="ltr">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><a data-tooltip-position="top" aria-label="http://www.example.com" rel="noopener nofollow" class="external-link is-unresolved" href="http://www.example.com" target="_self">www.example.com</a></td>
+<td dir="ltr">XXX.XXX.XXX.XXX</td>
+<td dir="ltr">Active</td>
+<td dir="ltr">HTTP/HTTPS</td>
+<td dir="ltr">[Description]</td>
+</tr>
+<tr>
+<td dir="ltr">mail.example.com</td>
+<td dir="ltr">XXX.XXX.XXX.XXX</td>
+<td dir="ltr">Active</td>
+<td dir="ltr">SMTP</td>
+<td dir="ltr">[Description]</td>
+</tr>
+<tr>
+<td dir="ltr">ftp.example.com</td>
+<td dir="ltr">XXX.XXX.XXX.XXX</td>
+<td dir="ltr">Inactive</td>
+<td dir="auto">-</td>
+<td dir="ltr">[Description]</td>
+</tr>
+<tr>
+<td dir="ltr">dev.example.com</td>
+<td dir="ltr">XXX.XXX.XXX.XXX</td>
+<td dir="ltr">Active</td>
+<td dir="ltr">HTTP</td>
+<td dir="ltr">[Development server]</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Notable Subdomains:</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>[Subdomain] - [Significance and findings]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>[Subdomain] - [Significance and findings]</li>
+</ul></div><div class="el-h3"><h3 data-heading="3.3 IP Address Analysis" dir="auto" class="heading" id="3.3_IP_Address_Analysis_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3.3 IP Address Analysis</h3></div><div class="el-p"><p dir="auto"><strong>IP Ranges Identified:</strong></p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">IP Range</th>
+<th dir="ltr">Owner/ISP</th>
+<th dir="ltr">Location</th>
+<th dir="ltr">Services</th>
+<th dir="ltr">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">XXX.XXX.XXX.XXX/XX</td>
+<td dir="ltr">[ISP Name]</td>
+<td dir="ltr">[City, Country]</td>
+<td dir="ltr">[Web, Mail, etc.]</td>
+<td dir="ltr">[Cloud provider info]</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Geolocation Analysis:</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Primary hosting location: [City, Country]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>CDN usage: [Yes/No - Provider name]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Cloud services: [AWS, Azure, GCP, etc.]</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="4. Service Enumeration" dir="auto" class="heading" id="4._Service_Enumeration_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. Service Enumeration</h2></div><div class="el-h3"><h3 data-heading="4.1 Web Services" dir="auto" class="heading" id="4.1_Web_Services_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.1 Web Services</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">URL</th>
+<th dir="ltr">Technology Stack</th>
+<th dir="ltr">Server Info</th>
+<th dir="ltr">Security Headers</th>
+<th dir="ltr">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><a rel="noopener nofollow" class="external-link is-unresolved" href="https://example.com" target="_self">https://example.com</a></td>
+<td dir="ltr">[WordPress, Apache, etc.]</td>
+<td dir="ltr">[Apache/2.4.41]</td>
+<td dir="ltr">[Present/Missing]</td>
+<td dir="ltr">[CMS version, etc.]</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="4.2 Email Infrastructure" dir="auto" class="heading" id="4.2_Email_Infrastructure_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.2 Email Infrastructure</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Mail Servers:</strong> [List of mail servers]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>SPF Record:</strong> [Present/Absent - Details]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>DKIM:</strong> [Configured/Not Configured]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>DMARC:</strong> [Policy details]</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Email Security:</strong> [Analysis of email security posture]</li>
+</ul></div><div class="el-h3"><h3 data-heading="4.3 Other Services Discovered" dir="auto" class="heading" id="4.3_Other_Services_Discovered_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.3 Other Services Discovered</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Port</th>
+<th dir="ltr">Service</th>
+<th dir="ltr">Version</th>
+<th dir="ltr">Status</th>
+<th dir="ltr">Vulnerability Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="auto">22</td>
+<td dir="ltr">SSH</td>
+<td dir="ltr">OpenSSH 7.4</td>
+<td dir="ltr">Open</td>
+<td dir="ltr">[Version analysis]</td>
+</tr>
+<tr>
+<td dir="auto">80</td>
+<td dir="ltr">HTTP</td>
+<td dir="ltr">Apache 2.4.41</td>
+<td dir="ltr">Open</td>
+<td dir="ltr">[Redirect to HTTPS]</td>
+</tr>
+<tr>
+<td dir="auto">443</td>
+<td dir="ltr">HTTPS</td>
+<td dir="ltr">Apache 2.4.41</td>
+<td dir="ltr">Open</td>
+<td dir="ltr">[Certificate details]</td>
+</tr>
+<tr>
+<td dir="auto">25</td>
+<td dir="ltr">SMTP</td>
+<td dir="ltr">Postfix 3.1.1</td>
+<td dir="ltr">Open</td>
+<td dir="ltr">[Configuration notes]</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="5. Technology Stack Analysis" dir="auto" class="heading" id="5._Technology_Stack_Analysis_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. Technology Stack Analysis</h2></div><div class="el-h3"><h3 data-heading="5.1 Web Technologies" dir="auto" class="heading" id="5.1_Web_Technologies_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5.1 Web Technologies</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Content Management System:</strong> [WordPress 5.8.1, Drupal, etc.]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Web Server:</strong> [Apache, Nginx, IIS]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Programming Language:</strong> [PHP, Python, .NET, etc.]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>Database:</strong> [MySQL, PostgreSQL, etc. - if detectable]</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>JavaScript Frameworks:</strong> [React, Angular, Vue.js, etc.]</li>
+<li data-line="5" dir="auto"><span class="list-bullet"></span><strong>CDN/Caching:</strong> [Cloudflare, AWS CloudFront, etc.]</li>
+</ul></div><div class="el-h3"><h3 data-heading="5.2 Third-Party Services" dir="auto" class="heading" id="5.2_Third-Party_Services_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5.2 Third-Party Services</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Analytics:</strong> [Google Analytics, Adobe Analytics]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Advertising:</strong> [Google Ads, Facebook Pixel]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Social Media Integration:</strong> [Facebook, Twitter, LinkedIn]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>Payment Processing:</strong> [PayPal, Stripe, etc.]</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><strong>Chat/Support:</strong> [Zendesk, Intercom, etc.]</li>
+</ul></div><div class="el-h3"><h3 data-heading="5.3 Security Technologies" dir="auto" class="heading" id="5.3_Security_Technologies_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5.3 Security Technologies</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>SSL/TLS Certificate:</strong> [Issuer, expiration, SANs]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>WAF Detection:</strong> [Cloudflare, AWS WAF, etc.]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>DDoS Protection:</strong> [Service provider]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><strong>Security Headers:</strong> [HSTS, CSP, X-Frame-Options status]</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="6. Human Intelligence (HUMINT)" dir="auto" class="heading" id="6._Human_Intelligence_(HUMINT)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6. Human Intelligence (HUMINT)</h2></div><div class="el-h3"><h3 data-heading="6.1 Employee Information" dir="auto" class="heading" id="6.1_Employee_Information_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6.1 Employee Information</h3></div><div class="el-p"><p dir="auto"><strong>Total Employees Identified:</strong> [Number]</p></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Name</th>
+<th dir="ltr">Position</th>
+<th dir="ltr">Email Pattern</th>
+<th dir="ltr">LinkedIn</th>
+<th dir="ltr">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">[Name]</td>
+<td dir="ltr">[Job Title]</td>
+<td dir="ltr">[firstname.lastname@domain]</td>
+<td dir="ltr">[Profile URL]</td>
+<td dir="ltr">[Relevant info]</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="6.2 Organizational Structure" dir="auto" class="heading" id="6.2_Organizational_Structure_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6.2 Organizational Structure</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><span class="list-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span><strong>Key Departments Identified:</strong>
+<ul class="has-list-bullet">
+<li data-line="1" dir="auto"><span class="list-bullet"></span>IT/Security: [X employees]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Development: [X employees]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>Management: [X employees]</li>
+</ul>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="6.3 Contact Information" dir="auto" class="heading" id="6.3_Contact_Information_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6.3 Contact Information</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Email Patterns:</strong> [firstname.lastname@domain.com]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Phone Number Format:</strong> [+1-XXX-XXX-XXXX]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Physical Addresses:</strong> [Headquarters and branch locations]</li>
+</ul></div><div class="el-h3"><h3 data-heading="6.4 Social Media Presence" dir="auto" class="heading" id="6.4_Social_Media_Presence_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>6.4 Social Media Presence</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Platform</th>
+<th dir="ltr">Handle</th>
+<th dir="ltr">Followers</th>
+<th dir="ltr">Activity Level</th>
+<th dir="ltr">Security Relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">LinkedIn</td>
+<td dir="ltr">[@company]</td>
+<td dir="ltr">[Number]</td>
+<td dir="ltr">[High/Medium/Low]</td>
+<td dir="ltr">[Employee disclosure risks]</td>
+</tr>
+<tr>
+<td dir="ltr">Twitter</td>
+<td dir="ltr">[@company]</td>
+<td dir="ltr">[Number]</td>
+<td dir="ltr">[High/Medium/Low]</td>
+<td dir="ltr">[Technical discussions]</td>
+</tr>
+<tr>
+<td dir="ltr">Facebook</td>
+<td dir="ltr">[@company]</td>
+<td dir="ltr">[Number]</td>
+<td dir="ltr">[High/Medium/Low]</td>
+<td dir="ltr">[Employee photos, locations]</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="7. Certificate Transparency Analysis" dir="auto" class="heading" id="7._Certificate_Transparency_Analysis_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7. Certificate Transparency Analysis</h2></div><div class="el-h3"><h3 data-heading="7.1 SSL Certificate History" dir="auto" class="heading" id="7.1_SSL_Certificate_History_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7.1 SSL Certificate History</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Certificate</th>
+<th dir="ltr">Issued Date</th>
+<th dir="ltr">Expiry Date</th>
+<th dir="ltr">Issuer</th>
+<th dir="ltr">SANs</th>
+<th dir="ltr">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">[Domain]</td>
+<td dir="ltr">[Date]</td>
+<td dir="ltr">[Date]</td>
+<td dir="ltr">[Let's Encrypt]</td>
+<td dir="ltr">[List]</td>
+<td dir="ltr">[Subdomain revelations]</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="7.2 Notable Findings" dir="auto" class="heading" id="7.2_Notable_Findings_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>7.2 Notable Findings</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>[Previously unknown subdomains discovered]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>[Internal naming conventions revealed]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>[Development/staging environments exposed]</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="8. Threat Intelligence" dir="auto" class="heading" id="8._Threat_Intelligence_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8. Threat Intelligence</h2></div><div class="el-h3"><h3 data-heading="8.1 Historical Security Incidents" dir="auto" class="heading" id="8.1_Historical_Security_Incidents_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8.1 Historical Security Incidents</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>[Date]: [Brief description of any known security incidents]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>[Date]: [Data breaches, if publicly disclosed]</li>
+</ul></div><div class="el-h3"><h3 data-heading="8.2 Dark Web/Breach Database Presence" dir="auto" class="heading" id="8.2_Dark_Web/Breach_Database_Presence_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8.2 Dark Web/Breach Database Presence</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Credentials Found:</strong> [Yes/No - Source]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Data Types:</strong> [Email addresses, passwords, personal info]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Breach Dates:</strong> [Timeline of discovered compromises]</li>
+</ul></div><div class="el-h3"><h3 data-heading="8.3 Vulnerability Indicators" dir="auto" class="heading" id="8.3_Vulnerability_Indicators_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>8.3 Vulnerability Indicators</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>[Outdated software versions identified]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>[Known CVEs affecting identified technologies]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>[Misconfigurations observed]</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="9. Attack Surface Analysis" dir="auto" class="heading" id="9._Attack_Surface_Analysis_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9. Attack Surface Analysis</h2></div><div class="el-h3"><h3 data-heading="9.1 External Attack Vectors" dir="auto" class="heading" id="9.1_External_Attack_Vectors_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9.1 External Attack Vectors</h3></div><div class="el-p"><p dir="auto"><strong>High Priority Targets:</strong></p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">[Asset] - [Reason for priority]</li>
+<li data-line="1" dir="auto">[Asset] - [Reason for priority]</li>
+<li data-line="2" dir="auto">[Asset] - [Reason for priority]</li>
+</ol></div><div class="el-p"><p dir="auto"><strong>Potential Entry Points:</strong></p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>Web applications: [Number identified]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Email services: [Security posture]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Remote access services: [VPN, RDP, etc.]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>Cloud services: [Exposed buckets, databases]</li>
+</ul></div><div class="el-h3"><h3 data-heading="9.2 Social Engineering Vectors" dir="auto" class="heading" id="9.2_Social_Engineering_Vectors_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>9.2 Social Engineering Vectors</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><strong>Employee Targeting:</strong> [High-value targets identified]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><strong>Phishing Opportunities:</strong> [Domain similarities, employee emails]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><strong>Physical Security:</strong> [Office locations, employee habits]</li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="10. Risk Assessment" dir="auto" class="heading" id="10._Risk_Assessment_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10. Risk Assessment</h2></div><div class="el-h3"><h3 data-heading="10.1 Critical Findings" dir="auto" class="heading" id="10.1_Critical_Findings_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10.1 Critical Findings</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Finding</th>
+<th dir="ltr">Risk Level</th>
+<th dir="ltr">CVSS Score</th>
+<th dir="ltr">Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">[Specific vulnerability]</td>
+<td dir="ltr">Critical</td>
+<td dir="auto">[9.0]</td>
+<td dir="ltr">[Immediate action required]</td>
+</tr>
+<tr>
+<td dir="ltr">[Configuration issue]</td>
+<td dir="ltr">High</td>
+<td dir="auto">[7.5]</td>
+<td dir="ltr">[Priority remediation]</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="10.2 Risk Matrix" dir="auto" class="heading" id="10.2_Risk_Matrix_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>10.2 Risk Matrix</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Category</th>
+<th dir="ltr">Risk Level</th>
+<th dir="ltr">Likelihood</th>
+<th dir="ltr">Impact</th>
+<th dir="ltr">Mitigation Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Web Application Security</td>
+<td dir="ltr">[High]</td>
+<td dir="ltr">[Likely]</td>
+<td dir="ltr">[High]</td>
+<td dir="auto">[1]</td>
+</tr>
+<tr>
+<td dir="ltr">Email Security</td>
+<td dir="ltr">[Medium]</td>
+<td dir="ltr">[Possible]</td>
+<td dir="ltr">[Medium]</td>
+<td dir="auto">[2]</td>
+</tr>
+<tr>
+<td dir="ltr">Social Engineering</td>
+<td dir="ltr">[High]</td>
+<td dir="ltr">[Likely]</td>
+<td dir="ltr">[High]</td>
+<td dir="auto">[1]</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="11. Recommendations" dir="auto" class="heading" id="11._Recommendations_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>11. Recommendations</h2></div><div class="el-h3"><h3 data-heading="11.1 Immediate Actions (0-30 days)" dir="auto" class="heading" id="11.1_Immediate_Actions_(0-30_days)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>11.1 Immediate Actions (0-30 days)</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto"><strong>[Priority 1]:</strong> [Specific recommendation with rationale]</li>
+<li data-line="1" dir="auto"><strong>[Priority 2]:</strong> [Specific recommendation with rationale]</li>
+<li data-line="2" dir="auto"><strong>[Priority 3]:</strong> [Specific recommendation with rationale]</li>
+</ol></div><div class="el-h3"><h3 data-heading="11.2 Short-term Actions (1-6 months)" dir="auto" class="heading" id="11.2_Short-term_Actions_(1-6_months)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>11.2 Short-term Actions (1-6 months)</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">[Recommendation]</li>
+<li data-line="1" dir="auto">[Recommendation]</li>
+<li data-line="2" dir="auto">[Recommendation]</li>
+</ol></div><div class="el-h3"><h3 data-heading="11.3 Long-term Strategic Initiatives (6+ months)" dir="auto" class="heading" id="11.3_Long-term_Strategic_Initiatives_(6+_months)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>11.3 Long-term Strategic Initiatives (6+ months)</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">[Recommendation]</li>
+<li data-line="1" dir="auto">[Recommendation]</li>
+<li data-line="2" dir="auto">[Recommendation]</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="12. Appendices" dir="auto" class="heading" id="12._Appendices_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>12. Appendices</h2></div><div class="el-h3"><h3 data-heading="Appendix A: Raw Data" dir="auto" class="heading" id="Appendix_A_Raw_Data_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Appendix A: Raw Data</h3></div><div class="el-p"><p dir="auto">[Include raw tool outputs, screenshots, or detailed technical data]</p></div><div class="el-h3"><h3 data-heading="Appendix B: Tool Commands Used" dir="auto" class="heading" id="Appendix_B_Tool_Commands_Used_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Appendix B: Tool Commands Used</h3></div><div class="el-pre"><pre class="language-bash"><code data-line="0" class="language-bash is-loaded"><span class="token comment"># Domain enumeration</span>
+command1 <span class="token parameter variable">-options</span> target.com
+
+<span class="token comment"># Subdomain discovery</span>
+command2 <span class="token parameter variable">-wordlist</span> wordlist.txt target.com
+
+<span class="token comment"># Certificate transparency</span>
+command3 target.com
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-h3"><h3 data-heading="Appendix C: IOCs (Indicators of Compromise)" dir="auto" class="heading" id="Appendix_C_IOCs_(Indicators_of_Compromise)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Appendix C: IOCs (Indicators of Compromise)</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>IP Addresses: [List]</li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span>Domains: [List]</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>Email Addresses: [List]</li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span>File Hashes: [If applicable]</li>
+</ul></div><div class="el-h3"><h3 data-heading="Appendix D: References" dir="auto" class="heading" id="Appendix_D_References_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Appendix D: References</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">[Source 1] - [URL] - [Access Date]</li>
+<li data-line="1" dir="auto">[Source 2] - [URL] - [Access Date]</li>
+<li data-line="2" dir="auto">[Tool Documentation] - [URL] - [Version]</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Document Control" dir="auto" class="heading" id="Document_Control_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Document Control</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Version</th>
+<th dir="ltr">Date</th>
+<th dir="ltr">Author</th>
+<th dir="ltr">Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="auto">1.0</td>
+<td dir="ltr">[Date]</td>
+<td dir="ltr">[Name]</td>
+<td dir="ltr">Initial report</td>
+</tr>
+<tr>
+<td dir="auto">1.1</td>
+<td dir="ltr">[Date]</td>
+<td dir="ltr">[Name]</td>
+<td dir="ltr">[Description of changes]</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Document Classification:</strong> [Classification Level]<br>
+<strong>Distribution List:</strong> [Authorized recipients]<br>
+<strong>Retention Period:</strong> [As per organizational policy]<br>
+<strong>Next Review Date:</strong> [Date]</p></div><div class="el-hr"><hr></div><div class="el-p"><p dir="auto"><em>This report contains sensitive information and should be handled according to organizational data classification policies. Distribution should be limited to authorized personnel with a legitimate need to know.</em></p></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-report-writing-cti" href="themes/tema-report-writing-cti.html" class="internal-link" target="_self" rel="noopener nofollow">tema-report-writing-cti</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Network_Reconnaissance_Report_—_plantilla_0" data-path="#Network_Reconnaissance_Report_—_plantilla_0"><div class="tree-item-inner heading-link" heading-name="Network Reconnaissance Report — plantilla">Network Reconnaissance Report — plantilla</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#Network_Reconnaissance_Report_0" data-path="#Network_Reconnaissance_Report_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Network Reconnaissance Report">Network Reconnaissance Report</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Executive_Summary_0" data-path="#Executive_Summary_0"><div class="tree-item-inner heading-link" heading-name="Executive Summary">Executive Summary</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#1._Scope_and_Objectives_0" data-path="#1._Scope_and_Objectives_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="1. Scope and Objectives">1. Scope and Objectives</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#1.1_Target_Information_0" data-path="#1.1_Target_Information_0"><div class="tree-item-inner heading-link" heading-name="1.1 Target Information">1.1 Target Information</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#1.2_Reconnaissance_Objectives_0" data-path="#1.2_Reconnaissance_Objectives_0"><div class="tree-item-inner heading-link" heading-name="1.2 Reconnaissance Objectives">1.2 Reconnaissance Objectives</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#1.3_Time_Frame_0" data-path="#1.3_Time_Frame_0"><div class="tree-item-inner heading-link" heading-name="1.3 Time Frame">1.3 Time Frame</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#2._Methodology_0" data-path="#2._Methodology_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="2. Methodology">2. Methodology</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#2.1_OSINT_Sources_Used_0" data-path="#2.1_OSINT_Sources_Used_0"><div class="tree-item-inner heading-link" heading-name="2.1 OSINT Sources Used">2.1 OSINT Sources Used</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#2.2_Tools_and_Techniques_0" data-path="#2.2_Tools_and_Techniques_0"><div class="tree-item-inner heading-link" heading-name="2.2 Tools and Techniques">2.2 Tools and Techniques</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#2.3_Limitations_and_Constraints_0" data-path="#2.3_Limitations_and_Constraints_0"><div class="tree-item-inner heading-link" heading-name="2.3 Limitations and Constraints">2.3 Limitations and Constraints</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#3._Network_Infrastructure_Analysis_0" data-path="#3._Network_Infrastructure_Analysis_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="3. Network Infrastructure Analysis">3. Network Infrastructure Analysis</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#3.1_Domain_Analysis_0" data-path="#3.1_Domain_Analysis_0"><div class="tree-item-inner heading-link" heading-name="3.1 Domain Analysis">3.1 Domain Analysis</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#3.2_Subdomain_Enumeration_0" data-path="#3.2_Subdomain_Enumeration_0"><div class="tree-item-inner heading-link" heading-name="3.2 Subdomain Enumeration">3.2 Subdomain Enumeration</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#3.3_IP_Address_Analysis_0" data-path="#3.3_IP_Address_Analysis_0"><div class="tree-item-inner heading-link" heading-name="3.3 IP Address Analysis">3.3 IP Address Analysis</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#4._Service_Enumeration_0" data-path="#4._Service_Enumeration_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="4. Service Enumeration">4. Service Enumeration</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#4.1_Web_Services_0" data-path="#4.1_Web_Services_0"><div class="tree-item-inner heading-link" heading-name="4.1 Web Services">4.1 Web Services</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#4.2_Email_Infrastructure_0" data-path="#4.2_Email_Infrastructure_0"><div class="tree-item-inner heading-link" heading-name="4.2 Email Infrastructure">4.2 Email Infrastructure</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#4.3_Other_Services_Discovered_0" data-path="#4.3_Other_Services_Discovered_0"><div class="tree-item-inner heading-link" heading-name="4.3 Other Services Discovered">4.3 Other Services Discovered</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#5._Technology_Stack_Analysis_0" data-path="#5._Technology_Stack_Analysis_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="5. Technology Stack Analysis">5. Technology Stack Analysis</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#5.1_Web_Technologies_0" data-path="#5.1_Web_Technologies_0"><div class="tree-item-inner heading-link" heading-name="5.1 Web Technologies">5.1 Web Technologies</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#5.2_Third-Party_Services_0" data-path="#5.2_Third-Party_Services_0"><div class="tree-item-inner heading-link" heading-name="5.2 Third-Party Services">5.2 Third-Party Services</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#5.3_Security_Technologies_0" data-path="#5.3_Security_Technologies_0"><div class="tree-item-inner heading-link" heading-name="5.3 Security Technologies">5.3 Security Technologies</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#6._Human_Intelligence_(HUMINT)_0" data-path="#6._Human_Intelligence_(HUMINT)_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="6. Human Intelligence (HUMINT)">6. Human Intelligence (HUMINT)</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#6.1_Employee_Information_0" data-path="#6.1_Employee_Information_0"><div class="tree-item-inner heading-link" heading-name="6.1 Employee Information">6.1 Employee Information</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#6.2_Organizational_Structure_0" data-path="#6.2_Organizational_Structure_0"><div class="tree-item-inner heading-link" heading-name="6.2 Organizational Structure">6.2 Organizational Structure</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#6.3_Contact_Information_0" data-path="#6.3_Contact_Information_0"><div class="tree-item-inner heading-link" heading-name="6.3 Contact Information">6.3 Contact Information</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#6.4_Social_Media_Presence_0" data-path="#6.4_Social_Media_Presence_0"><div class="tree-item-inner heading-link" heading-name="6.4 Social Media Presence">6.4 Social Media Presence</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#7._Certificate_Transparency_Analysis_0" data-path="#7._Certificate_Transparency_Analysis_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="7. Certificate Transparency Analysis">7. Certificate Transparency Analysis</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#7.1_SSL_Certificate_History_0" data-path="#7.1_SSL_Certificate_History_0"><div class="tree-item-inner heading-link" heading-name="7.1 SSL Certificate History">7.1 SSL Certificate History</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#7.2_Notable_Findings_0" data-path="#7.2_Notable_Findings_0"><div class="tree-item-inner heading-link" heading-name="7.2 Notable Findings">7.2 Notable Findings</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#8._Threat_Intelligence_0" data-path="#8._Threat_Intelligence_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="8. Threat Intelligence">8. Threat Intelligence</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#8.1_Historical_Security_Incidents_0" data-path="#8.1_Historical_Security_Incidents_0"><div class="tree-item-inner heading-link" heading-name="8.1 Historical Security Incidents">8.1 Historical Security Incidents</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#8.2_Dark_Web/Breach_Database_Presence_0" data-path="#8.2_Dark_Web/Breach_Database_Presence_0"><div class="tree-item-inner heading-link" heading-name="8.2 Dark Web/Breach Database Presence">8.2 Dark Web/Breach Database Presence</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#8.3_Vulnerability_Indicators_0" data-path="#8.3_Vulnerability_Indicators_0"><div class="tree-item-inner heading-link" heading-name="8.3 Vulnerability Indicators">8.3 Vulnerability Indicators</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#9._Attack_Surface_Analysis_0" data-path="#9._Attack_Surface_Analysis_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="9. Attack Surface Analysis">9. Attack Surface Analysis</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#9.1_External_Attack_Vectors_0" data-path="#9.1_External_Attack_Vectors_0"><div class="tree-item-inner heading-link" heading-name="9.1 External Attack Vectors">9.1 External Attack Vectors</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#9.2_Social_Engineering_Vectors_0" data-path="#9.2_Social_Engineering_Vectors_0"><div class="tree-item-inner heading-link" heading-name="9.2 Social Engineering Vectors">9.2 Social Engineering Vectors</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#10._Risk_Assessment_0" data-path="#10._Risk_Assessment_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="10. Risk Assessment">10. Risk Assessment</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#10.1_Critical_Findings_0" data-path="#10.1_Critical_Findings_0"><div class="tree-item-inner heading-link" heading-name="10.1 Critical Findings">10.1 Critical Findings</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#10.2_Risk_Matrix_0" data-path="#10.2_Risk_Matrix_0"><div class="tree-item-inner heading-link" heading-name="10.2 Risk Matrix">10.2 Risk Matrix</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#11._Recommendations_0" data-path="#11._Recommendations_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="11. Recommendations">11. Recommendations</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#11.1_Immediate_Actions_(0-30_days)_0" data-path="#11.1_Immediate_Actions_(0-30_days)_0"><div class="tree-item-inner heading-link" heading-name="11.1 Immediate Actions (0-30 days)">11.1 Immediate Actions (0-30 days)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#11.2_Short-term_Actions_(1-6_months)_0" data-path="#11.2_Short-term_Actions_(1-6_months)_0"><div class="tree-item-inner heading-link" heading-name="11.2 Short-term Actions (1-6 months)">11.2 Short-term Actions (1-6 months)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#11.3_Long-term_Strategic_Initiatives_(6+_months)_0" data-path="#11.3_Long-term_Strategic_Initiatives_(6+_months)_0"><div class="tree-item-inner heading-link" heading-name="11.3 Long-term Strategic Initiatives (6+ months)">11.3 Long-term Strategic Initiatives (6+ months)</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="templates/reportes-osint/plantilla-network-recon.html#12._Appendices_0" data-path="#12._Appendices_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="12. Appendices">12. Appendices</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Appendix_A_Raw_Data_0" data-path="#Appendix_A_Raw_Data_0"><div class="tree-item-inner heading-link" heading-name="Appendix A: Raw Data">Appendix A: Raw Data</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Appendix_B_Tool_Commands_Used_0" data-path="#Appendix_B_Tool_Commands_Used_0"><div class="tree-item-inner heading-link" heading-name="Appendix B: Tool Commands Used">Appendix B: Tool Commands Used</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Appendix_C_IOCs_(Indicators_of_Compromise)_0" data-path="#Appendix_C_IOCs_(Indicators_of_Compromise)_0"><div class="tree-item-inner heading-link" heading-name="Appendix C: IOCs (Indicators of Compromise)">Appendix C: IOCs (Indicators of Compromise)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Appendix_D_References_0" data-path="#Appendix_D_References_0"><div class="tree-item-inner heading-link" heading-name="Appendix D: References">Appendix D: References</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Document_Control_0" data-path="#Document_Control_0"><div class="tree-item-inner heading-link" heading-name="Document Control">Document Control</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="templates/reportes-osint/plantilla-network-recon.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

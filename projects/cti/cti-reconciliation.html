@@ -1,0 +1,708 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>CTI Reconciliaton</title>
+<base href="../..">
+<meta name="pathname" content="projects/cti/cti-reconciliation.html">
+<meta name="description" content="CTI-Juniors - CTI Reconciliaton">
+<meta property="og:title" content="CTI Reconciliaton">
+<meta property="og:description" content="CTI-Juniors - CTI Reconciliaton">
+<meta property="og:type" content="website">
+<meta property="og:url" content="projects/cti/cti-reconciliation.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"CTI Reconciliaton"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"Inbox import"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/cyber<span class="token punctuation">-</span>threat<span class="token punctuation">-</span>intelligence
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="CTI_Reconciliaton_0">CTI Reconciliaton</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="CTI Reconciliaton" dir="auto" class="heading" id="CTI_Reconciliaton_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>CTI Reconciliaton</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Nota importada desde Inbox durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="Informe de Reconciliación del Programa CTI" dir="auto" class="heading" id="Informe_de_Reconciliación_del_Programa_CTI_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Informe de Reconciliación del Programa CTI</h1></div><div class="el-h2"><h2 data-heading="CLIENTE programa CTI corporativo — Análisis de Alineamiento entre el Diseño del Programa CTI y el Alcance Contractual" dir="auto" class="heading" id="CLIENTE_programa_CTI_corporativo_—_Análisis_de_Alineamiento_entre_el_Diseño_del_Programa_CTI_y_el_Alcance_Contractual_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>CLIENTE programa CTI corporativo — Análisis de Alineamiento entre el Diseño del Programa CTI y el Alcance Contractual</h2></div><div class="el-p"><p dir="auto"><strong>Fecha:</strong> 8 de febrero de 2026</p></div><div class="el-p"><p dir="auto"><strong>Clasificación:</strong> Interno / Confidencial</p></div><div class="el-p"><p dir="auto"><strong>Versión:</strong> 1.0</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="1. RESUMEN EJECUTIVO" dir="auto" class="heading" id="1._RESUMEN_EJECUTIVO_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1. RESUMEN EJECUTIVO</h2></div><div class="el-h3"><h3 data-heading="1.1 Contexto" dir="auto" class="heading" id="1.1_Contexto_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1.1 Contexto</h3></div><div class="el-p"><p dir="auto">Dos documentos definen el alcance de los servicios de Cyber Threat Intelligence (CTI) para CLIENTE dentro del compromiso programa CTI corporativo:</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p><strong>Documento A — Programa CTI (v3.0, 29 de enero de 2026):</strong> Un diseño programático detallado que define requisitos de inteligencia, actividades operativas, arquitectura, estructura de equipo y entregables para la prestación del servicio CTI.</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p><strong>Documento B — Respuesta Técnica del MSSP a la RFP de CLIENTE (89 páginas):</strong> La respuesta técnica y comercial formal a la solicitud de propuesta de CLIENTE para servicios de Ciberdefensa y Resiliencia, cubriendo el Lote 1 (GRC) y el Lote 2 (Ciberdefensa).</p>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="1.2 Propósito de Este Informe" dir="auto" class="heading" id="1.2_Propósito_de_Este_Informe_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1.2 Propósito de Este Informe</h3></div><div class="el-p"><p dir="auto">Este informe identifica y documenta las áreas de alineamiento, divergencia y ambigüedad entre ambos documentos. Su objetivo es proporcionar una base factual para la toma de decisiones tanto por parte de la dirección interna del MSSP como del cliente, facilitando la alineación de expectativas con el alcance contractual.</p></div><div class="el-h3"><h3 data-heading="1.3 Resumen de Hallazgos" dir="auto" class="heading" id="1.3_Resumen_de_Hallazgos_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>1.3 Resumen de Hallazgos</h3></div><div class="el-p"><p dir="auto">El Programa CTI (Documento A) describe un servicio de inteligencia integral e independiente con 7 Requisitos Prioritarios de Inteligencia, 44 actividades operativas diferenciadas, 13 productos de inteligencia y un equipo dedicado de 3 personas. </p></div><div class="el-p"><p dir="auto">La Respuesta Técnica del MSSP (Documento B) aborda CTI en aproximadamente 2 páginas de 89, posicionándolo como una capacidad de apoyo dentro del servicio más amplio de SOC/MDR, con un rol de Especialista en Threat Intelligence listado sin especificación de FTE.</p></div><div class="el-p"><p dir="auto">El nivel de detalle y ambición operativa del Documento A parece exceder lo explícitamente descrito en el Documento B. Varias áreas presentes en el Documento A no cuentan con compromisos correspondientes en el Documento B, y ciertos habilitadores referenciados en el Documento A permanecen sin definir.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="2. ANÁLISIS DE DISCREPANCIAS" dir="auto" class="heading" id="2._ANÁLISIS_DE_DISCREPANCIAS_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2. ANÁLISIS DE DISCREPANCIAS</h2></div><div class="el-h3"><h3 data-heading="2.1 Estructura del Equipo y Recursos" dir="auto" class="heading" id="2.1_Estructura_del_Equipo_y_Recursos_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.1 Estructura del Equipo y Recursos</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Dimensión</th>
+<th dir="ltr">Documento A (Programa CTI)</th>
+<th dir="ltr">Documento B (Respuesta RFP)</th>
+<th dir="ltr">Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Tamaño del equipo</td>
+<td dir="ltr">3 roles: CTI Lead, Analista CTI Senior, Analista CTI</td>
+<td dir="ltr">1 rol: "Especialista en Threat Intelligence"</td>
+<td dir="ltr">El Documento A define un equipo estructurado; el Documento B lista un único especialista</td>
+</tr>
+<tr>
+<td dir="ltr">Compromiso FTE</td>
+<td dir="ltr">Porcentajes de dedicación no especificados (indicado como "%")</td>
+<td dir="ltr">FTE no especificado</td>
+<td dir="ltr">Ninguno de los dos documentos proporciona compromisos explícitos de FTE para CTI</td>
+</tr>
+<tr>
+<td dir="ltr">Requisitos de experiencia</td>
+<td dir="ltr">No detallados por rol</td>
+<td dir="ltr">No especificados</td>
+<td dir="ltr">Por definir</td>
+</tr>
+<tr>
+<td dir="ltr">Estado de dotación</td>
+<td dir="ltr">Contactos del Anexo C todos TBD</td>
+<td dir="ltr">Sin personal identificado</td>
+<td dir="ltr">No se ha identificado personal CTI en ninguno de los documentos</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Clasificación:</strong> Requiere clarificación</p></div><div class="el-p"><p dir="auto"><strong>Observación:</strong> La capacidad operativa implícita en cada documento difiere. La alineación sobre composición del equipo y dedicación se beneficiaría de una definición explícita.</p></div><div class="el-hr"><hr></div><div class="el-h3"><h3 data-heading="2.2 Requisitos de Inteligencia y Actividades Operativas" dir="auto" class="heading" id="2.2_Requisitos_de_Inteligencia_y_Actividades_Operativas_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.2 Requisitos de Inteligencia y Actividades Operativas</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">PIR (Doc A)</th>
+<th dir="ltr">Actividades en Doc A</th>
+<th dir="ltr">Contenido Correspondiente en Doc B</th>
+<th dir="ltr">Clasificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><strong>PIR-001: Operacionalización de IoCs</strong></td>
+<td dir="ltr">Gestión de feeds en tiempo real, ciclo de vida de IoCs, soporte SOC L1/L2/L3, 6 tipos de integración con SLAs</td>
+<td dir="ltr">TI nativa de CrowdStrike + enriquecimiento STIX/TAXII/MISP/VirusTotal mencionado; enriquecimiento de alertas descrito</td>
+<td dir="ltr"><strong>Solapamiento parcial</strong> — Doc B describe enriquecimiento basado en TI como capacidad SIEM/SOC; Doc A lo detalla como función CTI independiente</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>PIR-002: Modelado de Amenazas y Hunting</strong></td>
+<td dir="ltr">Perfilado de actores, modelado TTP, escritura de reglas Sigma/KQL, hipótesis y ejecución de hunting</td>
+<td dir="ltr">Threat Hunting descrito en 3.2.2.9; analistas L3 ejecutan hunting; alineamiento MITRE ATT&amp;CK mencionado</td>
+<td dir="ltr"><strong>Solapamiento parcial</strong> — Metodología de hunting descrita en ambos; escritura de reglas de detección (Sigma/KQL) presente en Doc A pero no en el alcance CTI del Doc B</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>PIR-003: Inteligencia de Vulnerabilidades</strong></td>
+<td dir="ltr">Monitorización de CVEs por tecnología (SLA &lt;4h), priorización contextual, evaluación semanal de superficie de ataque</td>
+<td dir="ltr">Qualys para gestión de vulnerabilidades; no se describe priorización CTI de vulnerabilidades</td>
+<td dir="ltr"><strong>Solapamiento mínimo</strong> — Doc B cubre VM como servicio separado; Doc A lo posiciona como función CTI</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>PIR-004: Protección de Marca</strong></td>
+<td dir="ltr">Suplantación de dominios, monitorización de redes sociales, monitorización de tiendas de aplicaciones, solicitudes de takedown</td>
+<td dir="ltr">No mencionado en Doc B</td>
+<td dir="ltr"><strong>No abordado en Doc B</strong></td>
+</tr>
+<tr>
+<td dir="ltr"><strong>PIR-005: Prevención de Fraude VIP</strong></td>
+<td dir="ltr">Evaluación de exposición de ejecutivos, detección BEC, scoring de riesgo VIP, monitorización en foros underground</td>
+<td dir="ltr">No mencionado en Doc B</td>
+<td dir="ltr"><strong>No abordado en Doc B</strong></td>
+</tr>
+<tr>
+<td dir="ltr"><strong>PIR-006: Fugas de Datos y Credenciales</strong></td>
+<td dir="ltr">Monitorización de compromiso de credenciales (brechas, infostealers, IABs), monitorización de sitios de leak de ransomware, soporte RGPD</td>
+<td dir="ltr">Dark web mencionado (Flare.io); sin entregables ni SLAs específicos</td>
+<td dir="ltr"><strong>Referenciado parcialmente</strong> — Flare.io y metodología dark web/Tor mencionados en Doc B; detalle operativo ausente</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>PIR-007: Informes Estratégicos y NIS2</strong></td>
+<td dir="ltr">Informes estratégicos trimestrales, informes mensuales, evidencia NIS2, dashboard de ciberseguridad</td>
+<td dir="ltr">"Informes personalizados (mensuales/semanales)" mencionados genéricamente; alineamiento NIS2 referenciado en sección de mejora</td>
+<td dir="ltr"><strong>Referenciado parcialmente</strong> — Reporting mencionado a nivel general; sin cadencia CTI específica ni compromiso de evidencia NIS2</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Resumen:</strong> De los 7 PIRs definidos en el Documento A, 2 no están abordados en el Documento B (PIR-004, PIR-005), 3 están parcialmente referenciados sin detalle operativo equivalente (PIR-003, PIR-006, PIR-007), y 2 presentan áreas de solapamiento con diferentes niveles de especificidad (PIR-001, PIR-002).</p></div><div class="el-hr"><hr></div><div class="el-h3"><h3 data-heading="2.3 Herramientas y Plataformas" dir="auto" class="heading" id="2.3_Herramientas_y_Plataformas_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.3 Herramientas y Plataformas</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Herramienta/Plataforma</th>
+<th dir="ltr">Documento A</th>
+<th dir="ltr">Documento B</th>
+<th dir="ltr">Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><strong>TIP (Plataforma de Inteligencia)</strong></td>
+<td dir="ltr">Requisito fundacional (RF-01); plataforma TBD — selección, proveedor y cronograma sin definir</td>
+<td dir="ltr">OpenCTI mencionado como herramienta del MSSP</td>
+<td dir="ltr">Doc A referencia un TIP como plataforma central sin nombrarlo; Doc B menciona OpenCTI. Que OpenCTI cumpla los requisitos RF-01 se beneficiaría de validación</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Monitorización dark web</strong></td>
+<td dir="ltr">TBD</td>
+<td dir="ltr">Flare.io mencionado</td>
+<td dir="ltr">Herramienta identificada en Doc B pero no en Doc A</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Análisis de malware/IoCs</strong></td>
+<td dir="ltr">TBD</td>
+<td dir="ltr">VirusTotal Enterprise mencionado</td>
+<td dir="ltr">Herramienta identificada en Doc B pero no en Doc A</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Feeds de inteligencia</strong></td>
+<td dir="ltr">TBD (feeds Premium, 6 categorías sin definir)</td>
+<td dir="ltr">Maltiverse, Feedly mencionados; CrowdStrike Intelligence nativo</td>
+<td dir="ltr">Algunas fuentes identificadas en Doc B; las categorías de feeds premium del Doc A permanecen sin especificar</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>CrowdStrike SIEM</strong></td>
+<td dir="ltr">Integración API bidireccional, SLA &lt;15 min</td>
+<td dir="ltr">Plataforma central, descrita extensamente</td>
+<td dir="ltr">Alineado — ambos documentos referencian CrowdStrike como central</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>SOAR</strong></td>
+<td dir="ltr">CrowdStrike SOAR, API/Webhook</td>
+<td dir="ltr">Swimlane SOAR descrito como plataforma de orquestación</td>
+<td dir="ltr">Posible divergencia — Doc A referencia CrowdStrike SOAR; Doc B describe Swimlane</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Monitorización de marca</strong></td>
+<td dir="ltr">TBD</td>
+<td dir="ltr">No mencionado</td>
+<td dir="ltr">Ningún documento identifica una plataforma de monitorización de marca</td>
+</tr>
+<tr>
+<td dir="ltr"><strong>Herramientas IA</strong></td>
+<td dir="ltr">Referenciadas como multiplicador de fuerza para equipo de 3; sin herramientas específicas</td>
+<td dir="ltr">No mencionado para CTI</td>
+<td dir="ltr">Por definir</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Clasificación:</strong> Requiere alineamiento</p></div><div class="el-p"><p dir="auto"><strong>Observación:</strong> El Documento B identifica herramientas CTI específicas (OpenCTI, Flare.io, VirusTotal Enterprise, Maltiverse, Feedly) no referenciadas en el Documento A. El Documento A referencia requisitos de herramientas (TIP, monitorización de marca, IA) no presentes en el Documento B. La consolidación del panorama de herramientas podría ser beneficiosa.</p></div><div class="el-hr"><hr></div><div class="el-h3"><h3 data-heading="2.4 Acuerdos de Nivel de Servicio y KPIs" dir="auto" class="heading" id="2.4_Acuerdos_de_Nivel_de_Servicio_y_KPIs_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.4 Acuerdos de Nivel de Servicio y KPIs</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Dimensión</th>
+<th dir="ltr">Documento A</th>
+<th dir="ltr">Documento B</th>
+<th dir="ltr">Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">SLAs específicos CTI</td>
+<td dir="ltr">Múltiples SLAs sub-hora definidos (ej.: &lt;15 min ingestión de IoCs, &lt;1 hora detección en sitios de leak de ransomware, &lt;2 horas menciones VIP en underground, &lt;4 horas alertas CVE)</td>
+<td dir="ltr">No se definen SLAs específicos CTI</td>
+<td dir="ltr">Doc A propone SLAs detallados; Doc B no incluye niveles de servicio específicos para CTI</td>
+</tr>
+<tr>
+<td dir="ltr">KPIs CTI</td>
+<td dir="ltr">12 KPIs en categorías de velocidad, calidad, cobertura, entrega e impacto</td>
+<td dir="ltr">KPI_L2_HUNT1 (&gt;=95% activos críticos cubiertos por campañas de hunting) es el único KPI parcialmente relacionado</td>
+<td dir="ltr">Doc A define un marco KPI integral; Doc B aborda solo cobertura de hunting</td>
+</tr>
+<tr>
+<td dir="ltr">Modelo de cobertura operativa</td>
+<td dir="ltr">Múltiples SLAs en tiempo real y sub-hora implican capacidad de monitorización continua; no se describe modelo 24/7 explícito</td>
+<td dir="ltr">Monitorización SOC es 24x7; gestión de herramientas es 12x5</td>
+<td dir="ltr">El modelo de cobertura para monitorización CTI en tiempo real podría beneficiarse de definición</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Clasificación:</strong> Pendiente de acuerdo</p></div><div class="el-p"><p dir="auto"><strong>Observación:</strong> Los SLAs y KPIs para servicios CTI se anotan como pendientes de acuerdo. Los marcos propuestos en el Documento A podrían servir como punto de partida para esta discusión.</p></div><div class="el-hr"><hr></div><div class="el-h3"><h3 data-heading="2.5 Gobernanza y Modelo de Colaboración" dir="auto" class="heading" id="2.5_Gobernanza_y_Modelo_de_Colaboración_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.5 Gobernanza y Modelo de Colaboración</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Dimensión</th>
+<th dir="ltr">Documento A</th>
+<th dir="ltr">Documento B</th>
+<th dir="ltr">Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Gobernanza CTI</td>
+<td dir="ltr">4 tipos de reunión: stand-up diario, sincronización semanal CTI-SOC, revisión mensual de servicio, revisión estratégica trimestral</td>
+<td dir="ltr">Sin gobernanza específica CTI. Existe gobernanza multicapa para el servicio global (comités estratégico, táctico, operativo)</td>
+<td dir="ltr">Doc A propone gobernanza específica CTI; la gobernanza del Doc B cubre el servicio más amplio</td>
+</tr>
+<tr>
+<td dir="ltr">Modelo de colaboración</td>
+<td dir="ltr">Intercambio bidireccional de información con 8 áreas de servicio (SOC L1/L2/L3, CSIRT, VM, Fraude, GRC, Arquitectura)</td>
+<td dir="ltr">Coordinación entre lotes descrita; sin flujos de colaboración CTI específicos definidos</td>
+<td dir="ltr">El modelo de colaboración del Doc A es una propuesta pendiente de validación de la estructura organizativa del cliente</td>
+</tr>
+<tr>
+<td dir="ltr">Proceso PIR/requisitos de inteligencia</td>
+<td dir="ltr">Marco formal de PIR (7 PIRs, SIRs, EEIs)</td>
+<td dir="ltr">No descrito</td>
+<td dir="ltr">El marco PIR es una construcción del Doc A; su adopción como mecanismo de gobernanza compartido podría discutirse</td>
+</tr>
+<tr>
+<td dir="ltr">Gestión de fuentes</td>
+<td dir="ltr">Revisión mensual, evaluación trimestral, actualización semestral de modelo de costes</td>
+<td dir="ltr">No descrito para CTI</td>
+<td dir="ltr">La gobernanza de fuentes está propuesta en Doc A; no abordada en Doc B</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto"><strong>Clasificación:</strong> Propuesto — pendiente de acuerdo</p></div><div class="el-p"><p dir="auto"><strong>Observación:</strong> El modelo de gobernanza y colaboración descrito en el Documento A representa una propuesta. Su implementación dependería del acuerdo entre ambas partes respecto a estructura, frecuencia y disponibilidad de participantes.</p></div><div class="el-hr"><hr></div><div class="el-h3"><h3 data-heading="2.6 Límites de Alcance" dir="auto" class="heading" id="2.6_Límites_de_Alcance_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.6 Límites de Alcance</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Área</th>
+<th dir="ltr">Posición Doc A</th>
+<th dir="ltr">Posición Doc B</th>
+<th dir="ltr">Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Ingeniería de detección (reglas Sigma/KQL)</td>
+<td dir="ltr">Incluido como responsabilidad CTI (SIR 2.3)</td>
+<td dir="ltr">No atribuido a CTI; desarrollo de casos de uso mencionado como función SOC L2/L3</td>
+<td dir="ltr">La atribución de responsabilidad podría beneficiarse de clarificación</td>
+</tr>
+<tr>
+<td dir="ltr">Acciones de respuesta a incidentes (reset de contraseñas, invalidación de sesiones)</td>
+<td dir="ltr">Incluido como acciones CTI para compromiso de credenciales (SIR 6.1)</td>
+<td dir="ltr">No atribuido a CTI</td>
+<td dir="ltr">Estas acciones se asocian típicamente con funciones SOC/CSIRT</td>
+</tr>
+<tr>
+<td dir="ltr">Gestión de superficie de ataque</td>
+<td dir="ltr">Incluido como actividad CTI (SIR 3.3, evaluación semanal)</td>
+<td dir="ltr">No mencionado como entregable CTI</td>
+<td dir="ltr">No abordado en el alcance del Doc B</td>
+</tr>
+<tr>
+<td dir="ltr">Evidencia de cumplimiento NIS2</td>
+<td dir="ltr">Incluido como entregable CTI (SIR 7.3, trimestral)</td>
+<td dir="ltr">Alineamiento NIS2 mencionado como objetivo de mejora</td>
+<td dir="ltr">El rol de CTI en la producción de evidencia NIS2 podría definirse</td>
+</tr>
+<tr>
+<td dir="ltr">Impartición de formación</td>
+<td dir="ltr">5 sesiones de formación definidas (RF-16)</td>
+<td dir="ltr">No se menciona formación CTI específica</td>
+<td dir="ltr">Alcance de formación por acordar</td>
+</tr>
+<tr>
+<td dir="ltr">Certificación CREST</td>
+<td dir="ltr">Requerida en 6 meses (RO-02)</td>
+<td dir="ltr">No mencionada</td>
+<td dir="ltr">Requisito organizativo presente solo en Doc A</td>
+</tr>
+<tr>
+<td dir="ltr">Distribución de inteligencia a entidades Geopost</td>
+<td dir="ltr">Referenciada en objetivos del cliente ("todas las entidades del grupo")</td>
+<td dir="ltr">No mencionada</td>
+<td dir="ltr">Alcance de distribución de inteligencia por confirmar</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h3"><h3 data-heading="2.7 Dependencias y Habilitadores" dir="auto" class="heading" id="2.7_Dependencias_y_Habilitadores_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>2.7 Dependencias y Habilitadores</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Dependencia</th>
+<th dir="ltr">Estado (Doc A)</th>
+<th dir="ltr">Estado (Doc B)</th>
+<th dir="ltr">Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Selección y despliegue de plataforma TIP</td>
+<td dir="ltr">TBD — sin proveedor, sin cronograma</td>
+<td dir="ltr">OpenCTI disponible como herramienta del MSSP</td>
+<td dir="ltr">La idoneidad de OpenCTI para los requisitos RF-01 requiere evaluación</td>
+</tr>
+<tr>
+<td dir="ltr">Fuentes de inteligencia premium (6 categorías)</td>
+<td dir="ltr">TBD</td>
+<td dir="ltr">Flare.io, Maltiverse, VirusTotal Enterprise, Feedly identificados</td>
+<td dir="ltr">Cobertura parcial; la alineación de categorías de fuentes con herramientas identificadas podría ser útil</td>
+</tr>
+<tr>
+<td dir="ltr">Aprovisionamiento VPN y accesos</td>
+<td dir="ltr">Pendiente (VPN, cuentas de dominio, cuentas admin)</td>
+<td dir="ltr">No abordado específicamente</td>
+<td dir="ltr">Prerrequisito operativo</td>
+</tr>
+<tr>
+<td dir="ltr">Disponibilidad operativa de CrowdStrike SIEM</td>
+<td dir="ltr">Firmado 28 de enero de 2026; migración a completar el 31 de marzo de 2026</td>
+<td dir="ltr">CrowdStrike descrito como plataforma central; migración mencionada</td>
+<td dir="ltr">Alineamiento de cronograma para integración CTI por confirmar</td>
+</tr>
+<tr>
+<td dir="ltr">Estructura organizativa del cliente</td>
+<td dir="ltr">Se asumen 8 equipos funcionales (niveles SOC, CSIRT, VM, Fraude, GRC, Arquitectura)</td>
+<td dir="ltr">Estructura SOC descrita; otros equipos no detallados</td>
+<td dir="ltr">Disponibilidad organizativa del cliente por validar</td>
+</tr>
+<tr>
+<td dir="ltr">Proveedores externos existentes (protección de marca, fraude VIP)</td>
+<td dir="ltr">Reconocidos como operativos; transición/coexistencia sin definir</td>
+<td dir="ltr">No mencionados</td>
+<td dir="ltr">Relación con proveedores existentes por clarificar</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="3. ELEVACIÓN INTERNA — Para Dirección del MSSP" dir="auto" class="heading" id="3._ELEVACIÓN_INTERNA_—_Para_Dirección_del_MSSP_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3. ELEVACIÓN INTERNA — Para Dirección del MSSP</h2></div><div class="el-h3"><h3 data-heading="3.1 Actividades con Aparente Cobertura Contractual" dir="auto" class="heading" id="3.1_Actividades_con_Aparente_Cobertura_Contractual_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3.1 Actividades con Aparente Cobertura Contractual</h3></div><div class="el-p"><p dir="auto">Las siguientes áreas aparecen en ambos documentos, aunque con diferentes niveles de detalle:</p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p><strong>Threat Intelligence como enriquecimiento del SOC</strong> — Enriquecimiento de alertas con datos TI, alineamiento MITRE ATT&amp;CK, integración STIX/TAXII (Doc B secciones 3.2.2.5, 3.2.2.6, 3.2.2.8, 3.2.2.9)</p>
+</li>
+<li data-line="2" dir="auto">
+<p><strong>Threat Hunting</strong> — Campañas proactivas usando inputs CTI, metodología descrita (Doc B sección 3.2.2.9)</p>
+</li>
+<li data-line="4" dir="auto">
+<p><strong>Monitorización dark web</strong> — Flare.io e investigación basada en Tor mencionados en Doc B</p>
+</li>
+<li data-line="6" dir="auto">
+<p><strong>Reporting CTI</strong> — Informes personalizados (mensuales/semanales) y llamadas de seguimiento mencionados en Doc B sección 3.2.2.9</p>
+</li>
+<li data-line="8" dir="auto">
+<p><strong>Operación de plataforma CTI</strong> — OpenCTI mencionado como herramienta operativa</p>
+</li>
+</ol></div><div class="el-h3"><h3 data-heading="3.2 Actividades Sin Aparente Referencia Contractual" dir="auto" class="heading" id="3.2_Actividades_Sin_Aparente_Referencia_Contractual_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3.2 Actividades Sin Aparente Referencia Contractual</h3></div><div class="el-p"><p dir="auto">Las siguientes actividades definidas en el Documento A no parecen contar con compromisos explícitos correspondientes en el Documento B:</p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p><strong>Servicio de protección de marca</strong> (PIR-004) — Suplantación de dominios, monitorización de redes sociales, monitorización de tiendas de aplicaciones, gestión de takedowns</p>
+</li>
+<li data-line="2" dir="auto">
+<p><strong>Servicio de prevención de fraude VIP</strong> (PIR-005) — Evaluación de exposición de ejecutivos, detección de infraestructura BEC, scoring de riesgo VIP, monitorización en foros underground de menciones a VIPs</p>
+</li>
+<li data-line="4" dir="auto">
+<p><strong>Inteligencia de vulnerabilidades impulsada por CTI</strong> (elementos PIR-003) — Alertas CVE por tecnología con SLAs, priorización contextual más allá del VM estándar, evaluación de superficie de ataque</p>
+</li>
+<li data-line="6" dir="auto">
+<p><strong>Ingeniería de detección por el equipo CTI</strong> — Escritura de reglas Sigma/KQL, ajuste de casos de uso, gestión de falsos positivos como responsabilidad CTI</p>
+</li>
+<li data-line="8" dir="auto">
+<p><strong>Acciones de respuesta a incidentes por el equipo CTI</strong> — Reset de contraseñas, invalidación de sesiones, análisis de endpoints disparados por detección de compromiso de credenciales</p>
+</li>
+<li data-line="10" dir="auto">
+<p><strong>Producción de evidencia de cumplimiento NIS2</strong> — Documentación trimestral mapeada a artículos 21 y 23 de NIS2</p>
+</li>
+<li data-line="12" dir="auto">
+<p><strong>Programa de formación</strong> — 5 sesiones de formación para diferentes audiencias (19+ horas de impartición inicial)</p>
+</li>
+<li data-line="14" dir="auto">
+<p><strong>Certificación CREST</strong> — Hito organizativo de 6 meses</p>
+</li>
+<li data-line="16" dir="auto">
+<p><strong>SLAs específicos CTI</strong> — Todos los compromisos de tiempo de respuesta sub-hora y sub-día</p>
+</li>
+<li data-line="18" dir="auto">
+<p><strong>Dashboard de ciberseguridad</strong> — Elementos de dashboard en tiempo real/diario/semanal</p>
+</li>
+<li data-line="20" dir="auto">
+<p><strong>Soporte de cumplimiento RGPD</strong> — Análisis de brechas de datos, soporte para notificación AEPD</p>
+</li>
+<li data-line="22" dir="auto">
+<p><strong>Distribución de inteligencia a entidades Geopost</strong> — Extensión de alcance referenciada</p>
+</li>
+</ol></div><div class="el-h3"><h3 data-heading="3.3 Consideraciones de Recursos" dir="auto" class="heading" id="3.3_Consideraciones_de_Recursos_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3.3 Consideraciones de Recursos</h3></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p>El Documento A define un equipo de 3 personas con 44 actividades operativas y 13 productos de inteligencia</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p>El Documento B identifica un único Especialista en Threat Intelligence sin compromiso de FTE</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p>La diferencia entre estas dos posiciones representa una variable de planificación significativa</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p>Los porcentajes de dedicación en el Documento A permanecen sin especificar, lo que afecta la planificación de capacidad</p>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="3.4 Consideraciones para la Toma de Decisión" dir="auto" class="heading" id="3.4_Consideraciones_para_la_Toma_de_Decisión_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>3.4 Consideraciones para la Toma de Decisión</h3></div><div class="el-p"><p dir="auto">Las siguientes preguntas pueden informar la planificación interna:</p></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>¿Qué actividades del Documento A se están ejecutando actualmente o están planificadas para ejecución?</p>
+</li>
+<li data-line="2" dir="auto">
+<p>¿Cuál es la asignación real de recursos (FTEs, porcentaje de dedicación) para CTI?</p>
+</li>
+<li data-line="4" dir="auto">
+<p>¿Espera el cliente servicios de protección de marca y prevención de fraude VIP basándose en otras comunicaciones o presentaciones?</p>
+</li>
+<li data-line="6" dir="auto">
+<p>¿Cuál es el estado de selección de la plataforma TIP, y cumple OpenCTI con los requisitos RF-01?</p>
+</li>
+<li data-line="8" dir="auto">
+<p>¿Qué fuentes de inteligencia están actualmente activas, y cuál es el estado de adquisición de las categorías TBD?</p>
+</li>
+<li data-line="10" dir="auto">
+<p>¿Se ha abordado la cuestión de cobertura 24/7 para los compromisos de monitorización en tiempo real?</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="4. ELEVACIÓN AL CLIENTE — Propuesta de Alineamiento" dir="auto" class="heading" id="4._ELEVACIÓN_AL_CLIENTE_—_Propuesta_de_Alineamiento_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4. ELEVACIÓN AL CLIENTE — Propuesta de Alineamiento</h2></div><div class="el-h3"><h3 data-heading="4.1 Capacidades del Servicio" dir="auto" class="heading" id="4.1_Capacidades_del_Servicio_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.1 Capacidades del Servicio</h3></div><div class="el-p"><p dir="auto">El MSSP está capacitado para prestar un servicio CTI integral que fortalezca la postura de ciberseguridad de CLIENTE. El diseño del Programa CTI (Documento A) refleja el modelo de servicio que el MSSP puede ofrecer, incluyendo:</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p>Detección y respuesta impulsadas por inteligencia mediante integración con CrowdStrike SIEM/SOAR/EDR</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p>Campañas proactivas de Threat Hunting informadas por inteligencia de amenazas</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p>Perfilado de actores de amenazas y análisis TTP alineado con MITRE ATT&amp;CK</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p>Monitorización de dark web e inteligencia de fuentes abiertas</p>
+</li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span>
+<p>Reporting de inteligencia estructurado a niveles estratégico, táctico y operativo</p>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="4.2 Áreas que Requieren Alineamiento" dir="auto" class="heading" id="4.2_Áreas_que_Requieren_Alineamiento_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.2 Áreas que Requieren Alineamiento</h3></div><div class="el-p"><p dir="auto">Para asegurar que ambas partes operan con un entendimiento compartido del alcance del servicio CTI, las siguientes áreas se beneficiarían de una discusión conjunta:</p></div><div class="el-h4"><h4 data-heading="4.2.1 Definición del Alcance del Servicio" dir="auto" class="heading" id="4.2.1_Definición_del_Alcance_del_Servicio_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.2.1 Definición del Alcance del Servicio</h4></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Área</th>
+<th dir="ltr">Pregunta para Alineamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Protección de marca</td>
+<td dir="ltr">¿Se encuentra dentro del alcance esperado la monitorización de suplantación de dominios, suplantación en redes sociales y aplicaciones no autorizadas?</td>
+</tr>
+<tr>
+<td dir="ltr">Protección VIP/Ejecutivos</td>
+<td dir="ltr">¿Se encuentra dentro del alcance esperado la monitorización de exposición digital de ejecutivos, infraestructura BEC y menciones en foros underground del personal VIP?</td>
+</tr>
+<tr>
+<td dir="ltr">Inteligencia de vulnerabilidades</td>
+<td dir="ltr">Más allá de la gestión estándar de vulnerabilidades, ¿se espera la priorización CTI de vulnerabilidades (contexto de explotación activa, correlación con actores de amenazas) como entregable CTI?</td>
+</tr>
+<tr>
+<td dir="ltr">Gestión de superficie de ataque</td>
+<td dir="ltr">¿Se espera la evaluación periódica de activos corporativos expuestos a Internet como parte del servicio CTI?</td>
+</tr>
+<tr>
+<td dir="ltr">Evidencia de cumplimiento NIS2</td>
+<td dir="ltr">¿Se espera que el equipo CTI produzca paquetes de evidencia específicos para cumplimiento NIS2 (Artículos 21, 23)?</td>
+</tr>
+</tbody>
+</table></div><div class="el-h4"><h4 data-heading="4.2.2 Parámetros Operativos" dir="auto" class="heading" id="4.2.2_Parámetros_Operativos_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.2.2 Parámetros Operativos</h4></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Parámetro</th>
+<th dir="ltr">Pregunta para Alineamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Requisitos de inteligencia</td>
+<td dir="ltr">¿Desearía CLIENTE participar en un proceso estructurado para definir y priorizar requisitos de inteligencia (PIRs)?</td>
+</tr>
+<tr>
+<td dir="ltr">Cadencia de reporting</td>
+<td dir="ltr">¿Cuál es la frecuencia y formato preferidos para los entregables CTI (digest diario, boletines semanales, informes mensuales, evaluaciones estratégicas trimestrales)?</td>
+</tr>
+<tr>
+<td dir="ltr">Reuniones de gobernanza</td>
+<td dir="ltr">¿Qué estructura de gobernanza contempla CLIENTE para el servicio CTI (frecuencia de revisión, participantes, rutas de escalado)?</td>
+</tr>
+<tr>
+<td dir="ltr">Acceso a plataforma</td>
+<td dir="ltr">¿Requiere CLIENTE acceso directo a la plataforma CTI (OpenCTI) para consultar datos de inteligencia?</td>
+</tr>
+<tr>
+<td dir="ltr">Lista de VIPs</td>
+<td dir="ltr">Si la monitorización VIP está dentro del alcance, ¿quiénes son las personas a monitorizar y cuál es el proceso de notificación preferido?</td>
+</tr>
+<tr>
+<td dir="ltr">Inventario tecnológico</td>
+<td dir="ltr">¿Puede CLIENTE proporcionar un inventario tecnológico completo para la priorización de inteligencia de vulnerabilidades?</td>
+</tr>
+</tbody>
+</table></div><div class="el-h4"><h4 data-heading="4.2.3 Niveles de Servicio" dir="auto" class="heading" id="4.2.3_Niveles_de_Servicio_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.2.3 Niveles de Servicio</h4></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Parámetro</th>
+<th dir="ltr">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">SLAs específicos CTI</td>
+<td dir="ltr">Pendiente de definición y acuerdo</td>
+</tr>
+<tr>
+<td dir="ltr">KPIs específicos CTI</td>
+<td dir="ltr">Pendiente de definición y acuerdo</td>
+</tr>
+<tr>
+<td dir="ltr">Tiempos de respuesta para hallazgos de inteligencia críticos</td>
+<td dir="ltr">Por proponer y acordar</td>
+</tr>
+<tr>
+<td dir="ltr">Objetivos de entrega de productos de inteligencia</td>
+<td dir="ltr">Por proponer y acordar</td>
+</tr>
+</tbody>
+</table></div><div class="el-h4"><h4 data-heading="4.2.4 Modelo de Colaboración" dir="auto" class="heading" id="4.2.4_Modelo_de_Colaboración_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.2.4 Modelo de Colaboración</h4></div><div class="el-p"><p dir="auto">El diseño del Programa CTI propone un modelo de intercambio de información entre el servicio CTI y diversas funciones de seguridad de CLIENTE (SOC, CSIRT, Gestión de Vulnerabilidades, Fraude, GRC, Arquitectura). Este modelo se presenta como propuesta y se beneficiaría de:</p></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span>
+<p>Validación de qué equipos de CLIENTE están disponibles para participar</p>
+</li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span>
+<p>Acuerdo sobre frecuencia y formato del intercambio de información</p>
+</li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span>
+<p>Definición de mecanismos de escalado y retroalimentación</p>
+</li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span>
+<p>Identificación de contactos clave en ambas partes</p>
+</li>
+</ul></div><div class="el-h3"><h3 data-heading="4.3 Próximos Pasos Propuestos" dir="auto" class="heading" id="4.3_Próximos_Pasos_Propuestos_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>4.3 Próximos Pasos Propuestos</h3></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p><strong>Taller conjunto de alineamiento de alcance</strong> — Revisar los límites del servicio CTI y confirmar qué capacidades están dentro del alcance</p>
+</li>
+<li data-line="2" dir="auto">
+<p><strong>Sesión de requisitos de inteligencia</strong> — Definir y priorizar las necesidades de inteligencia de CLIENTE mediante un proceso estructurado de PIR</p>
+</li>
+<li data-line="4" dir="auto">
+<p><strong>Definición de SLA/KPI</strong> — Proponer, discutir y acordar niveles de servicio medibles para CTI</p>
+</li>
+<li data-line="6" dir="auto">
+<p><strong>Acuerdo del modelo de gobernanza</strong> — Definir la cadencia de reuniones, participantes y ciclo de revisión para los servicios CTI</p>
+</li>
+<li data-line="8" dir="auto">
+<p><strong>Validación del modelo de colaboración</strong> — Confirmar el modelo de intercambio de información entre CTI y la organización de seguridad de CLIENTE</p>
+</li>
+<li data-line="10" dir="auto">
+<p><strong>Alineamiento de herramientas y plataformas</strong> — Confirmar el stack de herramientas CTI y los requisitos de acceso de CLIENTE</p>
+</li>
+</ol></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="5. ANEXO: PREGUNTAS ABIERTAS" dir="auto" class="heading" id="5._ANEXO_PREGUNTAS_ABIERTAS_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>5. ANEXO: PREGUNTAS ABIERTAS</h2></div><div class="el-h3"><h3 data-heading="Preguntas para Resolución Interna (MSSP)" dir="auto" class="heading" id="Preguntas_para_Resolución_Interna_(MSSP)_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas para Resolución Interna (MSSP)</h3></div><div class="el-table" dir="auto" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="auto">#</th>
+<th dir="ltr">Pregunta</th>
+<th dir="ltr">Prioridad</th>
+<th dir="ltr">Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Q-INT-01</td>
+<td dir="ltr">¿Cuál es la asignación real de FTE para CTI? ¿Los 3 roles del Documento A están dotados, planificados o son aspiracionales?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Gestión de Recursos</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-02</td>
+<td dir="ltr">¿Se está ejecutando actualmente alguna de las 44 actividades definidas en el Documento A? En caso afirmativo, ¿cuáles?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Operaciones CTI</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-03</td>
+<td dir="ltr">¿Cuál es el estado de adquisición y cronograma para la plataforma TIP? ¿Cumple OpenCTI con RF-01?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Tecnología</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-04</td>
+<td dir="ltr">¿Cuál es el estado de adquisición/activación de fuentes de inteligencia premium (darknet, marca, infostealer, vulnerabilidades)?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Tecnología</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-05</td>
+<td dir="ltr">¿Se han discutido o presentado servicios de protección de marca y/o prevención de fraude VIP al cliente fuera de estos dos documentos?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Gestión de Cuenta</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-06</td>
+<td dir="ltr">¿Cuál es la plataforma SOAR — CrowdStrike SOAR (Doc A) o Swimlane (Doc B)?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Tecnología</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-07</td>
+<td dir="ltr">¿Es aplicable el modelo de cobertura 24/7 a la monitorización CTI, o CTI opera bajo modelo de horario laboral?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Operaciones</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-08</td>
+<td dir="ltr">¿Siguen activos los proveedores externos existentes de protección de marca y fraude VIP? ¿Cuál es el plan de transición?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Gestión de Cuenta</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-09</td>
+<td dir="ltr">¿Es la certificación CREST (RO-02) una obligación contractual o un objetivo de mejora interno?</td>
+<td dir="ltr">Baja</td>
+<td dir="ltr">Calidad</td>
+</tr>
+<tr>
+<td dir="ltr">Q-INT-10</td>
+<td dir="ltr">¿Qué herramientas de IA, si alguna, están planificadas para ampliar la capacidad de los analistas CTI?</td>
+<td dir="ltr">Baja</td>
+<td dir="ltr">Innovación</td>
+</tr>
+</tbody>
+</table></div><div class="el-h3"><h3 data-heading="Preguntas para Resolución con el Cliente" dir="auto" class="heading" id="Preguntas_para_Resolución_con_el_Cliente_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Preguntas para Resolución con el Cliente</h3></div><div class="el-table" dir="auto" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="auto">#</th>
+<th dir="ltr">Pregunta</th>
+<th dir="ltr">Prioridad</th>
+<th dir="ltr">Área Relacionada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Q-CLI-01</td>
+<td dir="ltr">¿Cuáles de los siguientes servicios espera CLIENTE dentro del alcance CTI: protección de marca, protección VIP/ejecutivos, gestión de superficie de ataque?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Alcance</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-02</td>
+<td dir="ltr">¿Dispone CLIENTE de una lista definida de VIPs/ejecutivos para fines de monitorización?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Alcance</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-03</td>
+<td dir="ltr">¿Qué equipos organizativos del lado de CLIENTE están disponibles para participar en un modelo de colaboración CTI (SOC, CSIRT, VM, Fraude, GRC, Arquitectura)?</td>
+<td dir="ltr">Alta</td>
+<td dir="ltr">Colaboración</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-04</td>
+<td dir="ltr">¿Requiere CLIENTE acceso directo a la plataforma CTI (OpenCTI o equivalente) y/o a dashboards de monitorización de dark web?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Plataforma</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-05</td>
+<td dir="ltr">¿Cuál es la cadencia preferida de CLIENTE para el reporting CTI (diario, semanal, mensual, trimestral)?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Entrega</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-06</td>
+<td dir="ltr">¿Espera CLIENTE sesiones de formación CTI para el personal de seguridad interno?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Alcance</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-07</td>
+<td dir="ltr">¿Se espera que el servicio CTI produzca evidencia específica de cumplimiento NIS2, o esto corresponde al lote GRC (Lote 1)?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Alcance</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-08</td>
+<td dir="ltr">¿Cuál es la expectativa de CLIENTE respecto a la distribución de inteligencia a entidades del grupo Geopost?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Alcance</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-09</td>
+<td dir="ltr">¿Cómo gestiona CLIENTE actualmente la protección de marca y la monitorización de fraude VIP (proveedores externos existentes)? ¿Se espera continuidad o reemplazo?</td>
+<td dir="ltr">Media</td>
+<td dir="ltr">Transición</td>
+</tr>
+<tr>
+<td dir="ltr">Q-CLI-10</td>
+<td dir="ltr">¿Qué mecanismos de retroalimentación contempla CLIENTE para evaluar la calidad y relevancia de los productos CTI?</td>
+<td dir="ltr">Baja</td>
+<td dir="ltr">Gobernanza</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-p"><p dir="auto"><em>Este informe se basa exclusivamente en el contenido de los dos documentos analizados. No se han introducido suposiciones más allá de lo declarado en los materiales fuente. Las áreas de ambigüedad se señalan como tales y se presentan como preguntas para resolución por las partes correspondientes.</em></p></div><div class="el-hr"><hr></div><div class="el-p"><p dir="auto"><strong>Preparado por:</strong> Equipo de Reconciliación CTI</p></div><div class="el-p"><p dir="auto"><strong>Estado de revisión:</strong> Pendiente de revisión interna</p></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-cti-articulos-y-casos-de-estudio" href="themes/tema-cti-articulos-y-casos-de-estudio.html" class="internal-link" target="_self" rel="noopener nofollow">tema-cti-articulos-y-casos-de-estudio</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#CTI_Reconciliaton_0" data-path="#CTI_Reconciliaton_0"><div class="tree-item-inner heading-link" heading-name="CTI Reconciliaton">CTI Reconciliaton</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#CTI_Reconciliaton_1" data-path="#CTI_Reconciliaton_1"><div class="tree-item-inner heading-link" heading-name="CTI Reconciliaton">CTI Reconciliaton</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/cti/cti-reconciliation.html#Informe_de_Reconciliación_del_Programa_CTI_0" data-path="#Informe_de_Reconciliación_del_Programa_CTI_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Informe de Reconciliación del Programa CTI">Informe de Reconciliación del Programa CTI</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#CLIENTE_programa_CTI_corporativo_—_Análisis_de_Alineamiento_entre_el_Diseño_del_Programa_CTI_y_el_Alcance_Contractual_0" data-path="#CLIENTE_programa_CTI_corporativo_—_Análisis_de_Alineamiento_entre_el_Diseño_del_Programa_CTI_y_el_Alcance_Contractual_0"><div class="tree-item-inner heading-link" heading-name="CLIENTE programa CTI corporativo — Análisis de Alineamiento entre el Diseño del Programa CTI y el Alcance Contractual">CLIENTE programa CTI corporativo — Análisis de Alineamiento entre el Diseño del Programa CTI y el Alcance Contractual</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/cti/cti-reconciliation.html#1._RESUMEN_EJECUTIVO_0" data-path="#1._RESUMEN_EJECUTIVO_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="1. RESUMEN EJECUTIVO">1. RESUMEN EJECUTIVO</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#1.1_Contexto_0" data-path="#1.1_Contexto_0"><div class="tree-item-inner heading-link" heading-name="1.1 Contexto">1.1 Contexto</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#1.2_Propósito_de_Este_Informe_0" data-path="#1.2_Propósito_de_Este_Informe_0"><div class="tree-item-inner heading-link" heading-name="1.2 Propósito de Este Informe">1.2 Propósito de Este Informe</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#1.3_Resumen_de_Hallazgos_0" data-path="#1.3_Resumen_de_Hallazgos_0"><div class="tree-item-inner heading-link" heading-name="1.3 Resumen de Hallazgos">1.3 Resumen de Hallazgos</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/cti/cti-reconciliation.html#2._ANÁLISIS_DE_DISCREPANCIAS_0" data-path="#2._ANÁLISIS_DE_DISCREPANCIAS_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="2. ANÁLISIS DE DISCREPANCIAS">2. ANÁLISIS DE DISCREPANCIAS</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#2.1_Estructura_del_Equipo_y_Recursos_0" data-path="#2.1_Estructura_del_Equipo_y_Recursos_0"><div class="tree-item-inner heading-link" heading-name="2.1 Estructura del Equipo y Recursos">2.1 Estructura del Equipo y Recursos</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#2.2_Requisitos_de_Inteligencia_y_Actividades_Operativas_0" data-path="#2.2_Requisitos_de_Inteligencia_y_Actividades_Operativas_0"><div class="tree-item-inner heading-link" heading-name="2.2 Requisitos de Inteligencia y Actividades Operativas">2.2 Requisitos de Inteligencia y Actividades Operativas</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#2.3_Herramientas_y_Plataformas_0" data-path="#2.3_Herramientas_y_Plataformas_0"><div class="tree-item-inner heading-link" heading-name="2.3 Herramientas y Plataformas">2.3 Herramientas y Plataformas</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#2.4_Acuerdos_de_Nivel_de_Servicio_y_KPIs_0" data-path="#2.4_Acuerdos_de_Nivel_de_Servicio_y_KPIs_0"><div class="tree-item-inner heading-link" heading-name="2.4 Acuerdos de Nivel de Servicio y KPIs">2.4 Acuerdos de Nivel de Servicio y KPIs</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#2.5_Gobernanza_y_Modelo_de_Colaboración_0" data-path="#2.5_Gobernanza_y_Modelo_de_Colaboración_0"><div class="tree-item-inner heading-link" heading-name="2.5 Gobernanza y Modelo de Colaboración">2.5 Gobernanza y Modelo de Colaboración</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#2.6_Límites_de_Alcance_0" data-path="#2.6_Límites_de_Alcance_0"><div class="tree-item-inner heading-link" heading-name="2.6 Límites de Alcance">2.6 Límites de Alcance</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#2.7_Dependencias_y_Habilitadores_0" data-path="#2.7_Dependencias_y_Habilitadores_0"><div class="tree-item-inner heading-link" heading-name="2.7 Dependencias y Habilitadores">2.7 Dependencias y Habilitadores</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/cti/cti-reconciliation.html#3._ELEVACIÓN_INTERNA_—_Para_Dirección_del_MSSP_0" data-path="#3._ELEVACIÓN_INTERNA_—_Para_Dirección_del_MSSP_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="3. ELEVACIÓN INTERNA — Para Dirección del MSSP">3. ELEVACIÓN INTERNA — Para Dirección del MSSP</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#3.1_Actividades_con_Aparente_Cobertura_Contractual_0" data-path="#3.1_Actividades_con_Aparente_Cobertura_Contractual_0"><div class="tree-item-inner heading-link" heading-name="3.1 Actividades con Aparente Cobertura Contractual">3.1 Actividades con Aparente Cobertura Contractual</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#3.2_Actividades_Sin_Aparente_Referencia_Contractual_0" data-path="#3.2_Actividades_Sin_Aparente_Referencia_Contractual_0"><div class="tree-item-inner heading-link" heading-name="3.2 Actividades Sin Aparente Referencia Contractual">3.2 Actividades Sin Aparente Referencia Contractual</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#3.3_Consideraciones_de_Recursos_0" data-path="#3.3_Consideraciones_de_Recursos_0"><div class="tree-item-inner heading-link" heading-name="3.3 Consideraciones de Recursos">3.3 Consideraciones de Recursos</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#3.4_Consideraciones_para_la_Toma_de_Decisión_0" data-path="#3.4_Consideraciones_para_la_Toma_de_Decisión_0"><div class="tree-item-inner heading-link" heading-name="3.4 Consideraciones para la Toma de Decisión">3.4 Consideraciones para la Toma de Decisión</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/cti/cti-reconciliation.html#4._ELEVACIÓN_AL_CLIENTE_—_Propuesta_de_Alineamiento_0" data-path="#4._ELEVACIÓN_AL_CLIENTE_—_Propuesta_de_Alineamiento_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="4. ELEVACIÓN AL CLIENTE — Propuesta de Alineamiento">4. ELEVACIÓN AL CLIENTE — Propuesta de Alineamiento</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#4.1_Capacidades_del_Servicio_0" data-path="#4.1_Capacidades_del_Servicio_0"><div class="tree-item-inner heading-link" heading-name="4.1 Capacidades del Servicio">4.1 Capacidades del Servicio</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="3"><a class="tree-item-self is-clickable mod-collapsible" href="projects/cti/cti-reconciliation.html#4.2_Áreas_que_Requieren_Alineamiento_0" data-path="#4.2_Áreas_que_Requieren_Alineamiento_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="4.2 Áreas que Requieren Alineamiento">4.2 Áreas que Requieren Alineamiento</div></a><div class="tree-item-children"><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#4.2.1_Definición_del_Alcance_del_Servicio_0" data-path="#4.2.1_Definición_del_Alcance_del_Servicio_0"><div class="tree-item-inner heading-link" heading-name="4.2.1 Definición del Alcance del Servicio">4.2.1 Definición del Alcance del Servicio</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#4.2.2_Parámetros_Operativos_0" data-path="#4.2.2_Parámetros_Operativos_0"><div class="tree-item-inner heading-link" heading-name="4.2.2 Parámetros Operativos">4.2.2 Parámetros Operativos</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#4.2.3_Niveles_de_Servicio_0" data-path="#4.2.3_Niveles_de_Servicio_0"><div class="tree-item-inner heading-link" heading-name="4.2.3 Niveles de Servicio">4.2.3 Niveles de Servicio</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="4"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#4.2.4_Modelo_de_Colaboración_0" data-path="#4.2.4_Modelo_de_Colaboración_0"><div class="tree-item-inner heading-link" heading-name="4.2.4 Modelo de Colaboración">4.2.4 Modelo de Colaboración</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#4.3_Próximos_Pasos_Propuestos_0" data-path="#4.3_Próximos_Pasos_Propuestos_0"><div class="tree-item-inner heading-link" heading-name="4.3 Próximos Pasos Propuestos">4.3 Próximos Pasos Propuestos</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="projects/cti/cti-reconciliation.html#5._ANEXO_PREGUNTAS_ABIERTAS_0" data-path="#5._ANEXO_PREGUNTAS_ABIERTAS_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="5. ANEXO: PREGUNTAS ABIERTAS">5. ANEXO: PREGUNTAS ABIERTAS</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#Preguntas_para_Resolución_Interna_(MSSP)_0" data-path="#Preguntas_para_Resolución_Interna_(MSSP)_0"><div class="tree-item-inner heading-link" heading-name="Preguntas para Resolución Interna (MSSP)">Preguntas para Resolución Interna (MSSP)</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#Preguntas_para_Resolución_con_el_Cliente_0" data-path="#Preguntas_para_Resolución_con_el_Cliente_0"><div class="tree-item-inner heading-link" heading-name="Preguntas para Resolución con el Cliente">Preguntas para Resolución con el Cliente</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/cti/cti-reconciliation.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>

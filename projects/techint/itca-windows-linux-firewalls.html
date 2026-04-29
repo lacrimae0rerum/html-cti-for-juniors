@@ -1,0 +1,210 @@
+<!DOCTYPE html> <html lang="es"><head>
+<title>ITCA - Windows and Linux OS Firewalls</title>
+<base href="../..">
+<meta name="pathname" content="projects/techint/itca-windows-linux-firewalls.html">
+<meta name="description" content="CTI-Juniors - ITCA - Windows and Linux OS Firewalls">
+<meta property="og:title" content="ITCA - Windows and Linux OS Firewalls">
+<meta property="og:description" content="CTI-Juniors - ITCA - Windows and Linux OS Firewalls">
+<meta property="og:type" content="website">
+<meta property="og:url" content="projects/techint/itca-windows-linux-firewalls.html">
+<meta property="og:image" content="https://labondemand.blob.core.windows.net/content/lab81043/giruvdf9.jpg">
+<meta charset="UTF-8"><meta property="og:site_name" content="CTI-Juniors"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager styled-scrollbars show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">type</span><span class="token punctuation">:</span> guide
+<span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"ITCA - Windows and Linux OS Firewalls"</span>
+<span class="token key atrule">source</span><span class="token punctuation">:</span> <span class="token string">"Inbox import"</span>
+<span class="token key atrule">tags</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> topic/techint
+  <span class="token punctuation">-</span> topic/osint
+  <span class="token punctuation">-</span> method/review
+<span class="token key atrule">processed</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">status</span><span class="token punctuation">:</span> seedling</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="ITCA_-_Windows_and_Linux_OS_Firewalls_0">ITCA - Windows and Linux OS Firewalls</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="ITCA - Windows and Linux OS Firewalls" dir="auto" class="heading" id="ITCA_-_Windows_and_Linux_OS_Firewalls_1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>ITCA - Windows and Linux OS Firewalls</h1></div><div class="el-blockquote"><blockquote dir="auto">
+<p>Nota importada desde Inbox durante consolidacion bulk.</p>
+</blockquote></div><div class="el-h1"><h1 data-heading="Scenario" dir="auto" class="heading" id="Scenario_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Scenario</h1></div><div class="el-p"><p dir="auto">The first part of this lab will demonstrate how to implement Windows firewall rules, and how to verify the rule was created.</p></div><div class="el-p"><p dir="auto">The second part of this lab will involve two Kali Linux VM's being used to test our firewall configurations. IPTables is the standard command utility for the configuration of Linux operating system firewall rules on the local host, and will be used in this exercise.</p></div><div class="el-h1"><h1 data-heading="Video" dir="auto" class="heading" id="Video_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Video</h1></div><div class="el-p"><p dir="auto">Before attempting the performance-based labs, we recommend watching the lab walk-through videos. These videos are designed to help give you the best user experience and prepare you to achieve 100% on the labs. Knowing how to successfully complete the labs is key in passing the certificate exam.</p></div><div class="el-h1"><h1 data-heading="Windows Firewall" dir="auto" class="heading" id="Windows_Firewall_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Windows Firewall</h1></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>The Windows Firewall application is called "Windows Firewall with Advanced Security" (WFAS).</p>
+<p>Click the windows button and type&nbsp;<strong>Firewall</strong>, then select&nbsp;<strong>Firewall &amp; network protection</strong>. From that page, select&nbsp;<strong>Advanced settings</strong>&nbsp;then click&nbsp;<strong>Yes</strong>.</p>
+<p><img alt="giruvdf9.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/giruvdf9.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="6" dir="auto">
+<p>To create a new rule, select&nbsp;<strong>Outbound Rules</strong>&nbsp;then&nbsp;<strong>New Rule</strong>&nbsp;on the right-hand side of the window.</p>
+<p>This will launch a new window labeled&nbsp;<strong>Rule Type</strong></p>
+<p><img alt="2heuxl0t.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/2heuxl0t.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="12" dir="auto">
+<p>Note that we have 4 rule creation options - rules for a port, program, customized rule or predefined rule. For the purpose of this lab, we will create port rules.</p>
+<p>Select the&nbsp;<strong>Port</strong>&nbsp;radio button and click&nbsp;<strong>Next</strong>.</p>
+<p><img alt="xv3m25lb.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/xv3m25lb.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="18" dir="auto">
+<p>On the&nbsp;<strong>Protocol and Port</strong>&nbsp;screen, ensure the&nbsp;<strong>TCP</strong>&nbsp;radio button is selected.</p>
+<p>On the lower-half of the screen, select&nbsp;<strong>Specific remote ports</strong>. Enter&nbsp;<strong>443</strong>&nbsp;as the port number. This is the&nbsp;<em>HTTPS</em>&nbsp;port.</p>
+<p>Click&nbsp;<strong>Next</strong>.</p>
+<p><img alt="b16wq2bf.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/b16wq2bf.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="26" dir="auto">
+<p>Now we need to decide the action to take when this rule is met. Select&nbsp;<strong>Allow the connection</strong>.</p>
+<p>Click&nbsp;<strong>Next</strong>.</p>
+</li>
+<li data-line="30" dir="auto">
+<p>Leave the defaults on the Profile page (apply the rule to all 3 profiles) and click&nbsp;<strong>Next</strong>.</p>
+<p><img alt="f6kur7re.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/f6kur7re.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="34" dir="auto">
+<p>Name the rule&nbsp;<strong>HTTPS Access</strong>. Leave the description field&nbsp;<em>blank</em>.</p>
+<p>Click&nbsp;<strong>Finish</strong>.</p>
+</li>
+<li data-line="38" dir="auto">
+<p>Locate and double-click our&nbsp;<strong>HTTPS Access</strong>&nbsp;rule to launch its specific properties.</p>
+<p><strong>Click</strong>&nbsp;on each tab to view the details.</p>
+<p><img alt="fwsmz8ji.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/fwsmz8ji.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved">&nbsp;<img alt="95dbpbl3.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/95dbpbl3.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+</ol></div><div class="el-h1"><h1 data-heading="IPTables" dir="auto" class="heading" id="IPTables_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>IPTables</h1></div><div class="el-ol"><ol>
+<li data-line="0" dir="auto">
+<p>Switch to the&nbsp;<a data-tooltip-position="top" aria-label="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" rel="noopener nofollow" class="external-link is-unresolved" href="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" target="_self">Kali Linux 2020.3 SOURCE</a>&nbsp;VM.</p>
+<p>Login as&nbsp;<strong>kali</strong>&nbsp;with the password&nbsp;<strong>Passw0rd!</strong></p>
+</li>
+<li data-line="4" dir="auto">
+<p>Open a Terminal by clicking the&nbsp;<strong>Terminal</strong>&nbsp;icon in the upper-left corner.</p>
+<p><img alt="tuzmsrdt.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/instructions192336/tuzmsrdt.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="8" dir="auto">
+<p>The&nbsp;<strong>ip</strong>&nbsp;command in Linux is used to show or change our routing configurations, network devices and interfaces.</p>
+<p>View the commands manual page to learn more about this command by running&nbsp;<strong>man ip</strong></p>
+<p>Press&nbsp;<strong>q</strong>&nbsp;when you're fininshed to exit the manual page.</p>
+<p><img alt="3b1qocvu.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/3b1qocvu.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="16" dir="auto">
+<p>Check your IP address by executing&nbsp;<strong>ip addr</strong></p>
+<p>Note the eth0 IP address on&nbsp;<em>Kali Source</em>&nbsp;is&nbsp;<em>192.168.1.8/24</em></p>
+<p><img alt="f4biie2w.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/f4biie2w.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="22" dir="auto">
+<p>Now switch to the&nbsp;<a data-tooltip-position="top" aria-label="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" rel="noopener nofollow" class="external-link is-unresolved" href="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" target="_self">Kali Linux 2020.3 DESTINATION</a>&nbsp;VM.</p>
+<p>Login as&nbsp;<strong>kali</strong>&nbsp;with the password&nbsp;<strong>Passw0rd!</strong></p>
+</li>
+<li data-line="26" dir="auto">
+<p>Open a&nbsp;<strong>Terminal</strong>&nbsp;and execute&nbsp;<strong>ip addr</strong></p>
+<p>This will show you the IP address on&nbsp;<em>Kali Destination</em>&nbsp;is&nbsp;<em>192.168.1.25/24</em></p>
+<p><img alt="jgs2cg1n.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/jgs2cg1n.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="32" dir="auto">
+<p>From the&nbsp;<strong>Destination</strong>&nbsp;VM, ping the Source VM&nbsp;<em>5 times</em>&nbsp;by using the -c option (short for "count"). You should see replies.</p>
+<p><strong>ping 192.168.1.8 -c 5</strong></p>
+<p><img alt="r4kerqs0.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/r4kerqs0.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="38" dir="auto">
+<p>Switch back to the&nbsp;<a data-tooltip-position="top" aria-label="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" rel="noopener nofollow" class="external-link is-unresolved" href="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" target="_self">Kali Linux 2020.3 SOURCE</a>&nbsp;VM.</p>
+<p>Send&nbsp;<em>5 pings</em>&nbsp;to the&nbsp;<em>Destination</em>&nbsp;VM.</p>
+<p><strong>ping 192.168.1.25 -c 5</strong></p>
+<p><img alt="n56gihsu.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/n56gihsu.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="46" dir="auto">
+<p>Now that we've ensured our two machines can communicate, let's learn more about&nbsp;<em>IPTables</em>.</p>
+<p>Execute&nbsp;<strong>man iptables</strong>&nbsp;and read through the manual.</p>
+</li>
+<li data-line="50" dir="auto">
+<p>In the&nbsp;<em>Source</em>&nbsp;machine, display the current firewall rule settings by executing&nbsp;<strong>sudo iptables -L</strong>&nbsp;and entering the sudo password&nbsp;<strong>Passw0rd!</strong></p>
+<p>Recall from the manual that the&nbsp;<strong>-L</strong>&nbsp;option is short for "list", and will list all of our rules.</p>
+<p><img alt="s6rb50tk.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/s6rb50tk.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="56" dir="auto">
+<p>Note that the current rule is set to accept all policies to the&nbsp;<em>Dstination</em>&nbsp;address. In other words, no rules are established - it is displaying the default configuration policies; INPUT, FORWARD, and OUTPUT chain.</p>
+<p>The&nbsp;<strong>INPUT</strong>&nbsp;chain is used for incoming connections.</p>
+<p>The&nbsp;<strong>FORWARD</strong>&nbsp;chain is used for incoming connections that are not destined for the device itself. This chain is rarely used on a client machine.</p>
+<p>The&nbsp;<strong>OUTPUT</strong>&nbsp;chain is used for outgoing connections.</p>
+<p>The&nbsp;<em>INPUT</em>&nbsp;policies will be the focus of this exercise as we will work the block traffic flow from the source to&nbsp;<em>Destination</em>&nbsp;VM.</p>
+</li>
+<li data-line="66" dir="auto">
+<p>We will now go through 4 different scenarios to create policies on the&nbsp;<em>Source</em>&nbsp;VM and attempt to communicate with the&nbsp;<em>Destination</em>&nbsp;VM.</p>
+<p><strong>Scenario A</strong>: Create a rule to block the Source Machine from communicating with the Destination address.</p>
+</li>
+<li data-line="70" dir="auto">
+<p>To suffice the scenario, enter the following rule:</p>
+<p><strong>sudo iptables -A INPUT -s 192.168.1.25 -j DROP</strong></p>
+<p>This rules specifies that any packets coming from the IP address&nbsp;<em>192.168.1.25</em>&nbsp;sould be&nbsp;<em>dropped</em>. The&nbsp;<strong>-A</strong>&nbsp;option tells IPTables to append the rule to the specified chain, which is the&nbsp;<em>INPUT</em>&nbsp;chain. The&nbsp;<strong>-j</strong>&nbsp;tells IPTables which action to take when the rule is met, which in this scenario is to&nbsp;<em>drop the packet</em>.</p>
+<p><img alt="fsca3okm.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/fsca3okm.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="78" dir="auto">
+<p>Make sure the rule was created by executing&nbsp;<strong>sudo iptables -L</strong></p>
+<p>You should see a&nbsp;<strong>DROP</strong>&nbsp;entry for all protocols with a source of&nbsp;<em>192.168.1.25</em>.</p>
+<p><img alt="qksfuqar.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/qksfuqar.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="84" dir="auto">
+<p>Attempt to communicate with the&nbsp;<em>Destination</em>&nbsp;VM by running&nbsp;<strong>ping 192.168.1.25 -c 5</strong></p>
+<p>You should not recieve any replies from the&nbsp;<em>Destination</em>&nbsp;VM - packet loss should be&nbsp;<strong>100%</strong>.</p>
+<p><img alt="hmx60meo.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/hmx60meo.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="90" dir="auto">
+<p><strong>Scenario B</strong>: Modify the default chain FORWARD setting to change&nbsp;<em>Accept</em>&nbsp;to&nbsp;<em>Drop</em>.</p>
+<p>To accomplish this, type&nbsp;<strong>sudo iptables -P FORWARD DROP</strong>&nbsp;and press&nbsp;<strong>Enter</strong>.</p>
+<p>Then run&nbsp;<strong>sudo iptables -L</strong>&nbsp;to verify it worked.</p>
+<p><img alt="u13uadxd.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/instructions192336/u13uadxd.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="98" dir="auto">
+<p>Try sending a ping to the&nbsp;<em>Destination</em>&nbsp;VM with&nbsp;<strong>ping 192.168.1.25 -c 5</strong></p>
+<p><em>Note that the Source VM still cannot communicate with the Destination VM.</em></p>
+</li>
+<li data-line="102" dir="auto">
+<p><strong>Scenario C</strong>: Enable port 22 (SSH), port 80 (HTTP), and port 443 (HTTPS) for the purposes of connectivity from the Source VM to the Destination VM in the firewall ruleset.</p>
+<p>To suffice these conditions we will have to create three separate rules - one for each port. We will also be using the&nbsp;<em>-I</em>&nbsp;option (uppercase i) to add them at the top of the rule chain.</p>
+<p>Create the first rule by executing&nbsp;<strong>sudo iptables -I INPUT -p tcp --dport 22 -j ACCEPT</strong></p>
+<p><img alt="p22zru1u.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/p22zru1u.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="110" dir="auto">
+<p>Now create the rules for HTTP/HTTPS:</p>
+<p><strong>sudo iptables -I INPUT -p tcp --dport 80 -j ACCEPT</strong></p>
+<p><strong>sudo iptables -I INPUT -p tcp --dport 443 -j ACCEPT</strong></p>
+<p><img alt="c3z2adu4.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/c3z2adu4.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="118" dir="auto">
+<p>Verify the rules were create by executing&nbsp;<strong>sudo iptables -L -n</strong></p>
+<p><em>Note that ports 22, 80 and 443 have been augmented to the ruleset</em>.</p>
+<p><img alt="q92llki7.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/q92llki7.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="124" dir="auto">
+<p>Switch back to the&nbsp;<a data-tooltip-position="top" aria-label="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" rel="noopener nofollow" class="external-link is-unresolved" href="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" target="_self">Kali Linux 2020.3 DESTINATION</a>&nbsp;VM.</p>
+<p>If our rules are working, we shouldn't be able to send pings to the Source VM, but we should be able to connect via SSH due to the SSH rule we created.</p>
+<p>First, trying sending pings to the&nbsp;<em>Source</em>&nbsp;VM with&nbsp;<strong>ping 192.168.1.8 -c 5</strong></p>
+<p><img alt="sp6xorz1.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/sp6xorz1.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="132" dir="auto">
+<p>Then, attempt connecting to the VM via SSH with&nbsp;<strong>ssh <a data-tooltip-position="top" aria-label="mailto:kali@192.168.1.8" rel="noopener nofollow" class="external-link is-unresolved" href="mailto:kali@192.168.1.8" target="_self">kali@192.168.1.8</a></strong></p>
+<p>We are asked if we want to continue connecting, indicating our packets weren't rejected by the Source VM.</p>
+<p>Type&nbsp;<strong>yes</strong>&nbsp;and press&nbsp;<strong>Enter</strong>.</p>
+<p>Enter the password&nbsp;<strong>Passw0rd!</strong></p>
+<p>Note we were able to SSH into the Source VM. Verify this by running&nbsp;<strong>ip addr</strong>&nbsp;- you will notice we are returned the&nbsp;<em>Source</em>&nbsp;VM's IP, since we are logged into it.</p>
+<p>Type&nbsp;<strong>exit</strong>&nbsp;then press&nbsp;<strong>Enter</strong>&nbsp;to close the connection, then switch back to the&nbsp;<a data-tooltip-position="top" aria-label="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" rel="noopener nofollow" class="external-link is-unresolved" href="https://labclient.labondemand.com/Instructions/8099aea9-1a82-45af-aa5c-c40380c48dd6?rc=10#" target="_self">Kali Linux 2020.3 SOURCE</a></p>
+<p><img alt="vilvbsub.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/vilvbsub.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="146" dir="auto">
+<p><strong>Scenario D</strong>: Remove firewall rules from the IPTables configuration.</p>
+<p>To do this, we will use the&nbsp;<strong>-D</strong>&nbsp;option.</p>
+</li>
+<li data-line="150" dir="auto">
+<p>In your terminal, delete the rules by executing:</p>
+<p><strong>sudo iptables -D INPUT 4</strong></p>
+<p><strong>sudo iptables -D INPUT 3</strong></p>
+<p><strong>sudo iptables -D INPUT 2</strong></p>
+<p><strong>sudo iptables -D INPUT 1</strong></p>
+<p><img alt="s0kh81of.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/s0kh81of.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="162" dir="auto">
+<p>Verify the rules have been deleted with&nbsp;<strong>sudo iptables -L</strong></p>
+<p>Ping the&nbsp;<em>Destination</em>&nbsp;VM with&nbsp;<strong>ping 192.168.1.25 -c 5</strong>.</p>
+<p><em>Note that we can now communicate with it</em>.</p>
+<p><img alt="3on59tgo.jpg" src="https://labondemand.blob.core.windows.net/content/lab81043/3on59tgo.jpg" referrerpolicy="no-referrer" target="_self" class="is-unresolved"></p>
+</li>
+<li data-line="170" dir="auto">
+<p><strong>Make sure to close your terminal window prior to submitting for your grade</strong>.</p>
+</li>
+<li data-line="172" dir="auto">
+<p>Click&nbsp;<strong>Submit</strong>&nbsp;to grade and exit the lab.</p>
+</li>
+</ol></div><div class="el-h2"><h2 data-heading="Themes" dir="auto" class="heading" id="Themes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Themes</h2></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a data-href="tema-cti-articulos-y-casos-de-estudio" href="themes/tema-cti-articulos-y-casos-de-estudio.html" class="internal-link" target="_self" rel="noopener nofollow">tema-cti-articulos-y-casos-de-estudio</a></li>
+</ul></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/itca-windows-linux-firewalls.html#ITCA_-_Windows_and_Linux_OS_Firewalls_0" data-path="#ITCA_-_Windows_and_Linux_OS_Firewalls_0"><div class="tree-item-inner heading-link" heading-name="ITCA - Windows and Linux OS Firewalls">ITCA - Windows and Linux OS Firewalls</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/itca-windows-linux-firewalls.html#ITCA_-_Windows_and_Linux_OS_Firewalls_1" data-path="#ITCA_-_Windows_and_Linux_OS_Firewalls_1"><div class="tree-item-inner heading-link" heading-name="ITCA - Windows and Linux OS Firewalls">ITCA - Windows and Linux OS Firewalls</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/itca-windows-linux-firewalls.html#Scenario_0" data-path="#Scenario_0"><div class="tree-item-inner heading-link" heading-name="Scenario">Scenario</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/itca-windows-linux-firewalls.html#Video_0" data-path="#Video_0"><div class="tree-item-inner heading-link" heading-name="Video">Video</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="projects/techint/itca-windows-linux-firewalls.html#Windows_Firewall_0" data-path="#Windows_Firewall_0"><div class="tree-item-inner heading-link" heading-name="Windows Firewall">Windows Firewall</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="projects/techint/itca-windows-linux-firewalls.html#IPTables_0" data-path="#IPTables_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="IPTables">IPTables</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="projects/techint/itca-windows-linux-firewalls.html#Themes_0" data-path="#Themes_0"><div class="tree-item-inner heading-link" heading-name="Themes">Themes</div></a><div class="tree-item-children"></div></div></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>
